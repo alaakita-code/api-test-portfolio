@@ -9,6 +9,8 @@ Automated API tests for the `/posts` resource of [JSONPlaceholder](https://jsonp
 
 The project also contains a small meeting room booking service (`app/`, SQLite) as a second system under test. It covers business rules, data stored in the database and concurrent requests, which the demo API cannot support.
 
+Latest test results: [status page](https://alaakita-code.github.io/api-test-portfolio/)
+
 中文說明：[README.zh-TW.md](README.zh-TW.md)
 
 ## Purpose
