@@ -3,7 +3,7 @@
 [![API tests](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/tests.yml)
 [![AlaAkita Gate](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/alaakita-gate.yml/badge.svg)](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/alaakita-gate.yml)
 
-![專案概覽：設計、觀察、自動化與驗證四個步驟，並於 Python 3.11 與 3.13 以 CI 執行](docs/overview.png)
+![專案概覽：兩個被測對象共 54 個自動化測試、追溯對照，並於 Python 3.11 與 3.13 以 CI 執行](docs/overview_v2.png)
 
 本專案以 pytest 與 requests 撰寫 API 自動化測試，被測對象為 [JSONPlaceholder](https://jsonplaceholder.typicode.com) 之 `/posts` 資源。各項預期值皆可追溯至對實際 API 之觀察紀錄。
 
@@ -16,7 +16,7 @@ English: [README.md](README.md)
 本專案呈現 API 測試之設計與自動化方法：
 
 - 先設計、後實作。每個測試皆對應[測試計畫](docs/test_plan.md)所列之案例。
-- 預期值以證據為依據，取自[實際回應之紀錄](docs/api_observed.md)，而非出於假設。
+- 預期值以證據為依據：JSONPlaceholder 取自[實際回應之紀錄](docs/api_observed.md)，訂位服務依訂位規則訂定。
 - 驗證內容不以狀態碼為限，並涵蓋欄位、資料型別、內容與標頭。
 - 已知限制均如實記載。
 

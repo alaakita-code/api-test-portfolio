@@ -3,7 +3,7 @@
 [![API tests](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/tests.yml)
 [![AlaAkita Gate](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/alaakita-gate.yml/badge.svg)](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/alaakita-gate.yml)
 
-![Overview: design, observe, automate and verify, with CI on Python 3.11 and 3.13](docs/overview.png)
+![Overview: two systems under test with 54 automated tests, traceability, and CI on Python 3.11 and 3.13](docs/overview_v2.png)
 
 Automated API tests for the `/posts` resource of [JSONPlaceholder](https://jsonplaceholder.typicode.com), written with pytest and requests. Every expected value is traced to a recorded observation of the real API.
 
@@ -16,7 +16,7 @@ The project also contains a small meeting room booking service (`app/`, SQLite) 
 This project demonstrates an evidence-based approach to designing and automating API tests:
 
 - Test design precedes implementation. Each test maps to a case in the [test plan](docs/test_plan.md).
-- Expected values are derived from evidence. They are taken from [recorded API responses](docs/api_observed.md), not from assumptions.
+- Expected values are derived from evidence. For JSONPlaceholder they are taken from [recorded API responses](docs/api_observed.md); for the booking service they follow the stated booking rules.
 - Assertions cover more than the status code: fields, data types, content and headers are verified.
 - Known limitations are documented, not hidden.
 
@@ -84,7 +84,8 @@ api-test-portfolio/
 │   ├── api_observed.md           Initial recorded responses
 │   ├── api_notes.md              Exploration summary and known limitations
 │   ├── observations/             Timestamped observation records and index
-│   ├── overview.png              Overview diagram shown in the README
+│   ├── overview_v2.png           Overview diagram shown in the README
+│   ├── overview.png              Earlier version, kept for reference (25 tests)
 │   └── USAGE.zh-TW.md            User manual (Traditional Chinese)
 ├── pytest.ini
 └── requirements.txt
