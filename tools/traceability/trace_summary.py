@@ -1,6 +1,6 @@
 """Compare Test IDs in the test plan with Test IDs in the tests and print a summary.
 
-Test IDs have the form POS-01, BND-03, NEG-02, ERR-01, REP-02. They are read from:
+Test IDs have the form POS-01, BND-03, NEG-02, ERR-01, REP-02, BKG-01. They are read from:
   - the test plan: table rows that start with a Test ID
   - the tests: the first words of a test function's docstring ("POS-01 (P0): ...",
     or a range such as "BND-03 to BND-06") and pytest.param(..., id="BND-03-...")
@@ -35,6 +35,7 @@ CATEGORIES = [
     ("NEG", "Negative"),
     ("ERR", "Error handling"),
     ("REP", "Repeat"),
+    ("BKG", "Booking"),
 ]
 PREFIXES = [prefix for prefix, _ in CATEGORIES]
 ID_PATTERN = "(?:{})-\\d{{2}}".format("|".join(PREFIXES))

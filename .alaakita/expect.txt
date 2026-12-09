@@ -3,13 +3,22 @@
 # - 檔案 :: 標記   修改後次數須減少
 # = 檔案 :: 標記   修改前後次數須相同(用來確認沒有誤改)
 
-# 本次:文件更新(README、使用手冊、測試計畫 v1.5)並納入觀察紀錄
-+ README.md :: traceability
-+ README.zh-TW.md :: 追溯對照
-+ docs/USAGE.zh-TW.md :: 變更工作室
-+ docs/test_plan.md :: v1.5
-+ docs/observations/INDEX.md :: observed_
+# 本次:新增會議室訂位服務(SQLite)與 BKG 測試,測試計畫 v2.0
++ app/booking_service.py :: BEGIN IMMEDIATE
++ app/booking_server.py :: running_server
++ tests/test_booking_api.py :: BKG-14
++ tests/test_booking_db.py :: BKG-19
++ tests/test_booking_rules.py :: BKG-15
++ tests/conftest.py :: booking_server
++ utils/api_client.py :: base_url
++ tools/traceability/trace_summary.py :: BKG
++ docs/test_plan.md :: BKG-22
++ docs/USAGE.zh-TW.md :: booking_server
++ README.md :: booking
++ README.zh-TW.md :: 訂位
++ .gitignore :: *.db
 = README.md :: ## Limitations
 = README.zh-TW.md :: ## 已知限制
 = docs/USAGE.zh-TW.md :: ## 8. 失敗分析流程
 = docs/test_plan.md :: ## 3. 測試案例
+= tests/conftest.py :: ALLOWED_REPORT_ENVIRONMENT_ROWS =

@@ -23,20 +23,24 @@ from utils.config import BASE_URL, TIMEOUT_SECONDS
 logger = logging.getLogger("api_client")
 
 
-def send_request(method, path, json=None, timeout=TIMEOUT_SECONDS):
+def send_request(method, path, json=None, timeout=TIMEOUT_SECONDS, base_url=None):
     """Send one HTTP request and return the requests.Response object.
 
     method:  "GET", "POST", "PUT", "PATCH" or "DELETE"
     path:    the part after the base URL, e.g. "/posts/1"
     json:    optional request body (a dict)
     timeout: seconds to wait; defaults to TIMEOUT_SECONDS in utils/config.py
+    base_url: another host to call, e.g. the local booking service;
+              defaults to BASE_URL
 
     Raises requests.exceptions.Timeout if no response arrives in time.
     """
-    url = BASE_URL + path
+    url = (base_url or BASE_URL) + path
     logger.info("Request: %s %s body=%s", method, url, json)
 
-    response = requests.request(method, url, json=json, timeout=timeout)
+    # A local service must not be reached through a system or CI proxy.
+    proxies = {"http": None} if url.startswith("http://127.0.0.1:") else None
+    response = requests.request(method, url, json=json, timeout=timeout, proxies=proxies)
 
     # Log only the first 500 characters to keep long list responses readable.
     logger.info("Response: status=%s body=%s", response.status_code, response.text[:500])

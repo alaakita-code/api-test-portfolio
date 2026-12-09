@@ -22,6 +22,7 @@ PLAN_ROWS = {
     "NEG-01": "| NEG-01 | title | P1 | GET /x | 404 | none | #14 |",
     "ERR-01": "| ERR-01 | title | P1 | GET /posts | timeout | none | n/a |",
     "REP-01": "| REP-01 | title | P1 | GET /posts/1 x3 | same | id=1 | #2 |",
+    "BKG-01": "| BKG-01 | title | P0 | POST /bookings | 201 |",
 }
 
 TEST_SOURCE = '''
@@ -57,6 +58,10 @@ def test_e():
 
 def test_f():
     """REP-01 (P1): fifth."""
+
+
+def test_g():
+    """BKG-01 (P0): sixth."""
 
 
 def test_smoke():
@@ -118,7 +123,7 @@ class Comparison(Workspace):
         code, out, err = self.run_main()
         self.assertEqual(code, 0, err)
         self.assertIn("Traceability: **OK**", out)
-        self.assertIn("| **Total** | **7** | **7** |", out)
+        self.assertIn("| **Total** | **8** | **8** |", out)
         self.assertIn("Tests without a Test ID: 1", out)
 
     def test_id_missing_from_tests_fails(self):
@@ -137,7 +142,7 @@ class Comparison(Workspace):
         self.assertIn("NEG-01 is covered by a test but is not in the test plan.", err)
 
     def test_gap_in_numbering_fails(self):
-        self.write_plan(["POS-01", "POS-02", "BND-01", "BND-02", "NEG-01", "ERR-01", "REP-01"])
+        self.write_plan(["POS-01", "POS-02", "BND-01", "BND-02", "NEG-01", "ERR-01", "REP-01", "BKG-01"])
         self.write_tests(TEST_SOURCE.replace("POS-02 (P0): second.", "POS-03 (P0): second."))
         code, out, err = self.run_main()
         self.assertEqual(code, 1)
@@ -177,6 +182,7 @@ class Results(Workspace):
         '<testcase classname="tests.test_sample" name="test_d"/>'
         '<testcase classname="tests.test_sample" name="test_e"/>'
         '<testcase classname="tests.test_sample" name="test_f"/>'
+        '<testcase classname="tests.test_sample" name="test_g"/>'
         '<testcase classname="tests.test_sample" name="test_smoke"/>'
         '</testsuite></testsuites>'
     )
@@ -204,7 +210,7 @@ class Results(Workspace):
         self.assertIn("### Traceability and results (Python 3.11)", out)
         self.assertIn("| Positive (POS) | 2 | 2 | 1 | 1 |", out)
         self.assertIn("| Boundary (BND) | 2 | 2 | 1 | 1 |", out)
-        self.assertIn("| **Total** | **7** | **7** | **5** | **2** |", out)
+        self.assertIn("| **Total** | **8** | **8** | **6** | **2** |", out)
 
     def test_summary_is_appended_to_the_job_summary_file(self):
         self.write_plan(list(PLAN_ROWS))

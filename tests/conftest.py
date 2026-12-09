@@ -1,5 +1,7 @@
 """Shared pytest settings. pytest loads this file automatically.
 
+It also provides the booking_server fixture used by the booking tests.
+
 Purpose: control which environment details appear in the HTML report.
 
 By default pytest-html writes details of the machine that ran the tests
@@ -26,8 +28,11 @@ Usage:
 """
 
 import os
+from types import SimpleNamespace
 
 import pytest
+
+from app.booking_server import running_server
 
 # pytest-metadata is installed as a dependency of pytest-html and collects
 # the data shown in the report's "Environment" table.
@@ -80,3 +85,11 @@ def pytest_sessionfinish(session, exitstatus):
     if metadata is None:
         return
     filter_report_environment(metadata, keep_full=full_environment_requested())
+
+
+@pytest.fixture
+def booking_server(tmp_path):
+    """A booking service with its own empty database, one per test."""
+    db_path = tmp_path / "bookings.db"
+    with running_server(db_path) as base_url:
+        yield SimpleNamespace(base_url=base_url, db_path=db_path)
