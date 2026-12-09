@@ -9,7 +9,7 @@
 |---|---|
 | 被測對象 | JSONPlaceholder 之 `/posts` 資源（REST API）；自建之會議室訂位服務（見第 16 節） |
 | 測試類型 | API 功能測試：正向、邊界、負向、錯誤處理、重複請求 |
-| 測試數量 | 54 個（JSONPlaceholder 25 個、訂位服務 29 個，見第 16 節） |
+| 測試數量 | 67 個（JSONPlaceholder 25 個、訂位服務 42 個，見第 16 節） |
 | 技術堆疊 | Python、pytest、requests、pytest-html、GitHub Actions |
 | 產出 | 單一檔案之 HTML 測試報告 |
 | 測試依據 | `docs/test_plan.md`；JSONPlaceholder 之預期值源自 `docs/api_observed.md`，訂位服務依訂位規則 |
@@ -55,7 +55,7 @@ python -m venv .venv
 全部通過時，終端機最後一行之格式如下，秒數依網路狀況而異：
 
 ```
-54 passed in ...s
+67 passed in ...s
 ```
 
 結束代碼（exit code）為 0 表示全部通過；非 0 表示有測試未通過或發生執行錯誤。
@@ -105,7 +105,7 @@ Remove-Item Env:REPORT_FULL_ENVIRONMENT
 | `tests/test_error_handling.py` | 錯誤處理測試 2 個（ERR-01、ERR-02） |
 | `tests/test_repeat_requests.py` | 重複請求測試 2 個（REP-01、REP-02） |
 | `app/booking_service.py`、`app/booking_server.py` | 訂位服務之規則與 HTTP 層（見第 16 節） |
-| `tests/test_booking_api.py`、`test_booking_rules.py`、`test_booking_db.py` | 訂位服務測試 29 個（BKG-01 至 BKG-22） |
+| `tests/test_booking_api.py`、`test_booking_rules.py`、`test_booking_db.py` | 訂位服務測試 42 個（BKG-01 至 BKG-33） |
 | `tests/conftest.py` | pytest 共用設定：報告環境資訊之過濾與開關 |
 | `utils/config.py` | 設定值：被測對象網址、逾時秒數 |
 | `utils/api_client.py` | 請求封裝：統一網址、逾時與請求紀錄 |
@@ -550,6 +550,7 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | 2026-12-10 | README 概覽圖改用 `docs/overview_v2.png`（54 個測試）；`docs/overview.png` 為訂位服務新增前之版本，保留備查 |
 | 2026-12-10 | 第 13 節新增「狀態頁」小節（尚未於 GitHub 執行驗證） |
 | 2026-12-10 | 第 13 節「狀態頁」補記合併後之驗證紀錄；README 加入狀態頁網址 |
+| 2026-12-10 | 新增修改訂位：第 16 節增列 16.3，原 16.3、16.4 順延為 16.4、16.5；第 1、4、6 節之測試數量更新為 67；概覽圖改用 `docs/overview_v3.png`，`overview_v2.png` 保留 |
 
 ## 16. 會議室訂位服務
 
@@ -582,7 +583,28 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/bookings -Body $body -
 
 第一次回傳訂位內容；再執行一次相同指令將回報 409（時段已被訂走）。資料存於專案根目錄之 `bookings.db`，不納入版本控制。
 
-### 16.3 問題排除
+### 16.3 修改訂位（2026-12-10 新增）
+
+`PUT /bookings/{id}` 以新的會議室與時段取代原訂位，id 不變。
+
+```text
+BookingHandler.do_PUT() → update_booking() → validate()
+  → BEGIN IMMEDIATE → 是否存在（否：404）→ find_conflict(ignore_id=自身)（重疊：409）→ UPDATE → COMMIT
+```
+
+| 情況（自身原為 10:00–11:00，他人為 11:00–12:00） | 結果 |
+|---|---|
+| 改為 10:30–11:00 | 200（僅與自身重疊） |
+| 改為 09:00–10:00 | 200 |
+| 改為 10:30–11:30 | 409，原訂位不變 |
+
+手動操作（服務啟動中，將編號 1 改為 10:30）：
+
+```
+Invoke-RestMethod -Method Put -Uri http://127.0.0.1:8000/bookings/1 -ContentType "application/json" -Body '{"room":"A","start":"2026-12-10T10:30","end":"2026-12-10T11:00"}'
+```
+
+### 16.4 問題排除
 
 | 現象 | 可能原因與處理 |
 |---|---|
@@ -590,7 +612,7 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/bookings -Body $body -
 | 啟動時回報位址已使用 | 該埠被占用；改用其他 `--port` |
 | 手動測試時第一次即得 409 | `bookings.db` 保有先前資料；停止服務後刪除該檔 |
 
-### 16.4 限制
+### 16.5 限制
 
 僅供測試，不部署；無身分驗證；不處理時區。測試案例與有效性驗證紀錄見 `docs/test_plan.md` 第 8 節。
 

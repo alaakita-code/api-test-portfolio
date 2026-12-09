@@ -62,11 +62,15 @@ def validate(payload):
     return room.strip(), start, end
 
 
-def find_conflict(connection, room, start, end):
-    """Return True if the room already has a booking that overlaps [start, end)."""
+def find_conflict(connection, room, start, end, ignore_id=None):
+    """Return True if the room already has a booking that overlaps [start, end).
+
+    `ignore_id` is the booking being changed, which must not conflict with itself.
+    """
     row = connection.execute(
-        "SELECT 1 FROM bookings WHERE room = ? AND start_at < ? AND end_at > ? LIMIT 1",
-        (room, end, start),
+        "SELECT 1 FROM bookings WHERE room = ? AND start_at < ? AND end_at > ?"
+        " AND id IS NOT ? LIMIT 1",
+        (room, end, start, ignore_id),
     ).fetchone()
     return row is not None
 
@@ -101,6 +105,30 @@ class BookingStore:
                 connection.execute("ROLLBACK")
                 raise
         return {"id": cursor.lastrowid, "room": room, "start": start, "end": end}
+
+    def update_booking(self, booking_id, payload):
+        """Replace room, start and end of one booking. The id does not change."""
+        room, start, end = validate(payload)
+        with closing(self._connect()) as connection:
+            # Same locking as create_booking: check and write in one transaction.
+            connection.execute("BEGIN IMMEDIATE")
+            try:
+                exists = connection.execute(
+                    "SELECT 1 FROM bookings WHERE id = ?", (booking_id,)
+                ).fetchone()
+                if exists is None:
+                    raise BookingError(404, "booking not found")
+                if find_conflict(connection, room, start, end, ignore_id=booking_id):
+                    raise BookingError(409, "the room is already booked for this period")
+                connection.execute(
+                    "UPDATE bookings SET room = ?, start_at = ?, end_at = ? WHERE id = ?",
+                    (room, start, end, booking_id),
+                )
+                connection.execute("COMMIT")
+            except BaseException:
+                connection.execute("ROLLBACK")
+                raise
+        return {"id": booking_id, "room": room, "start": start, "end": end}
 
     def get_booking(self, booking_id):
         with closing(self._connect()) as connection:

@@ -160,3 +160,84 @@ def test_ten_simultaneous_identical_requests_create_exactly_one_booking(booking_
         statuses = sorted(pool.map(request_after_all_are_ready, range(10)))
 
     assert statuses == [201] + [409] * 9
+
+
+def update(server, booking_id, body):
+    path = "/bookings/{}".format(booking_id)
+    return send_request("PUT", path, json=body, base_url=server.base_url)
+
+
+def test_update_overlapping_only_its_own_period_returns_200(booking_server):
+    """BKG-23 (P0): a booking does not conflict with itself."""
+    booking_id = create(booking_server, booking("10:00", "11:00")).json()["id"]
+
+    updated = update(booking_server, booking_id, booking("10:30", "11:00"))
+
+    assert updated.status_code == 200
+    assert updated.json() == {"id": booking_id, **booking("10:30", "11:00")}
+    assert fetch(booking_server, booking_id).json() == updated.json()
+
+
+def test_update_to_a_free_adjacent_period_returns_200(booking_server):
+    """BKG-24 (P1): a booking may move next to another one."""
+    booking_id = create(booking_server, booking("10:00", "11:00")).json()["id"]
+    create(booking_server, booking("11:00", "12:00"))
+
+    assert update(booking_server, booking_id, booking("09:00", "11:00")).status_code == 200
+
+
+def test_update_into_another_booking_returns_409_and_keeps_the_original(booking_server):
+    """BKG-25 (P0): a rejected change leaves the booking as it was."""
+    first = create(booking_server, booking("10:00", "11:00")).json()
+    create(booking_server, booking("11:00", "12:00"))
+
+    rejected = update(booking_server, first["id"], booking("10:30", "11:30"))
+
+    assert rejected.status_code == 409
+    assert fetch(booking_server, first["id"]).json() == first
+
+
+def test_update_to_another_room_frees_the_old_period(booking_server):
+    """BKG-26 (P1): the room can be changed and the old period becomes free."""
+    booking_id = create(booking_server, booking(room="A")).json()["id"]
+
+    assert update(booking_server, booking_id, booking(room="B")).status_code == 200
+    assert create(booking_server, booking(room="A")).status_code == 201
+
+
+def test_update_unknown_booking_returns_404(booking_server):
+    """BKG-27 (P1): an unknown id is not created by an update."""
+    assert update(booking_server, 999, booking()).status_code == 404
+    assert fetch(booking_server, 999).status_code == 404
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        pytest.param(booking("11:00", "10:00"), id="BKG-28-reversed"),
+        pytest.param({"room": "A", "start": "2027-01-04T10:00"}, id="BKG-28-missing"),
+    ],
+)
+def test_invalid_update_returns_422_and_keeps_the_original(booking_server, body):
+    """BKG-28 (P1): updates are validated like new bookings."""
+    first = create(booking_server, booking()).json()
+
+    assert update(booking_server, first["id"], body).status_code == 422
+    assert fetch(booking_server, first["id"]).json() == first
+
+
+def test_ten_simultaneous_moves_into_one_period_allow_exactly_one(booking_server):
+    """BKG-31 (P0): concurrent updates cannot double-book a room."""
+    ids = [
+        create(booking_server, booking(room="R{}".format(n))).json()["id"] for n in range(10)
+    ]
+    barrier = threading.Barrier(10, timeout=10)
+
+    def move_after_all_are_ready(booking_id):
+        barrier.wait()
+        return update(booking_server, booking_id, booking(room="TARGET")).status_code
+
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        statuses = sorted(pool.map(move_after_all_are_ready, ids))
+
+    assert statuses == [200] + [409] * 9

@@ -3,11 +3,19 @@
 # - 檔案 :: 標記   修改後次數須減少
 # = 檔案 :: 標記   修改前後次數須相同(用來確認沒有誤改)
 
-# 本次:加入狀態頁網址、補記驗證紀錄
-+ README.md :: alaakita-code.github.io/api-test-portfolio
-+ README.zh-TW.md :: alaakita-code.github.io/api-test-portfolio
-+ docs/USAGE.zh-TW.md :: #### 驗證紀錄
-+ docs/USAGE.zh-TW.md :: 9ab7043
-= docs/USAGE.zh-TW.md :: **本項尚未於 GitHub 執行驗證。**
+# 本次:新增修改訂位(PUT /bookings/{id})
++ app/booking_service.py :: def update_booking
++ app/booking_service.py :: ignore_id
++ app/booking_server.py :: def do_PUT
++ tests/test_booking_api.py :: BKG-31
++ tests/test_booking_db.py :: BKG-33
++ tests/test_booking_rules.py :: BKG-32
++ docs/test_plan.md :: BKG-33
++ docs/USAGE.zh-TW.md :: ### 16.3 修改訂位
++ README.md :: overview_v3.png
++ README.zh-TW.md :: overview_v3.png
++ README.md :: 67 automated tests
++ README.zh-TW.md :: 67 個自動化測試
+= docs/test_plan.md :: BKG-22
 = README.md :: ## Limitations
 = README.zh-TW.md :: ## 已知限制
