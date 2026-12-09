@@ -446,6 +446,17 @@ git push -u origin main
 ```text
 test（3.11、3.13）→ junit 結果檔 → Status page：build_status.py → GitHub Pages
 ```
+#### 驗證紀錄（2026-12-10 補記）
+
+上述「尚未於 GitHub 執行驗證」為合併前之狀態。合併後（PR #13，`9ab7043`）之驗證結果如下。網址：<https://alaakita-code.github.io/api-test-portfolio/>
+
+| 項目 | 結果 |
+|---|---|
+| `API tests` #50（`main`，push） | 成功，含 `Status page` 工作 |
+| 頁面內容 | 全部通過；Python 3.11 與 3.13 各 54 / 54 |
+| 版面 | 電腦瀏覽器與手機瀏覽器各檢視一次，正常 |
+| 每週排程觸發之發布 | 尚未觀察 |
+| 未通過時之頁面 | 僅以單元測試與本機模擬驗證，未於 GitHub 上發生 |
 
 ## 14. 治理與驗證工具
 
@@ -538,6 +549,7 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | 2026-12-10 | 第 1 節之被測對象與測試依據補列訂位服務 |
 | 2026-12-10 | README 概覽圖改用 `docs/overview_v2.png`（54 個測試）；`docs/overview.png` 為訂位服務新增前之版本，保留備查 |
 | 2026-12-10 | 第 13 節新增「狀態頁」小節（尚未於 GitHub 執行驗證） |
+| 2026-12-10 | 第 13 節「狀態頁」補記合併後之驗證紀錄；README 加入狀態頁網址 |
 
 ## 16. 會議室訂位服務
 

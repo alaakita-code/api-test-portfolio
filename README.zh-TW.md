@@ -3,6 +3,8 @@
 [![API tests](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/tests.yml)
 [![AlaAkita Gate](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/alaakita-gate.yml/badge.svg)](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/alaakita-gate.yml)
 
+最近一次測試結果：[狀態頁](https://alaakita-code.github.io/api-test-portfolio/)
+
 ![專案概覽：兩個被測對象共 54 個自動化測試、追溯對照，並於 Python 3.11 與 3.13 以 CI 執行](docs/overview_v2.png)
 
 本專案以 pytest 與 requests 撰寫 API 自動化測試，被測對象為 [JSONPlaceholder](https://jsonplaceholder.typicode.com) 之 `/posts` 資源。各項預期值皆可追溯至對實際 API 之觀察紀錄。
