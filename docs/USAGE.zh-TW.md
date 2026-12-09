@@ -7,12 +7,12 @@
 
 | 項目 | 內容 |
 |---|---|
-| 被測對象 | JSONPlaceholder 之 `/posts` 資源（REST API） |
+| 被測對象 | JSONPlaceholder 之 `/posts` 資源（REST API）；自建之會議室訂位服務（見第 16 節） |
 | 測試類型 | API 功能測試：正向、邊界、負向、錯誤處理、重複請求 |
 | 測試數量 | 54 個（JSONPlaceholder 25 個、訂位服務 29 個，見第 16 節） |
 | 技術堆疊 | Python、pytest、requests、pytest-html、GitHub Actions |
 | 產出 | 單一檔案之 HTML 測試報告 |
-| 測試依據 | `docs/test_plan.md`；預期值源自 `docs/api_observed.md` 所載之實際觀察 |
+| 測試依據 | `docs/test_plan.md`；JSONPlaceholder 之預期值源自 `docs/api_observed.md`，訂位服務依訂位規則 |
 
 被測對象之寫入操作（POST、PUT、PATCH、DELETE）僅回傳模擬結果而不保存資料，
 故各測試之間無狀態相依，得單獨執行或以任意順序執行。
@@ -516,6 +516,8 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 |---|---|
 | 2026-11-17 | 第 6 節新增四列；13.1 之步驟說明由「取出程式碼、安裝指定版本之 Python、安裝相依套件、執行測試、上傳報告」更新為現行七個步驟；新增第 14 節；新增本節。其餘內容未變更 |
 | 2026-12-10 | 新增第 16 節（訂位服務）；第 1、4、6、9 節配合更新測試數量與檔案清單 |
+| 2026-12-10 | 第 1 節之被測對象與測試依據補列訂位服務 |
+| 2026-12-10 | README 概覽圖改用 `docs/overview_v2.png`（54 個測試）；`docs/overview.png` 為訂位服務新增前之版本，保留備查 |
 
 ## 16. 會議室訂位服務
 

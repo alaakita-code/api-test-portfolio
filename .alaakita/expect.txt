@@ -3,22 +3,15 @@
 # - 檔案 :: 標記   修改後次數須減少
 # = 檔案 :: 標記   修改前後次數須相同(用來確認沒有誤改)
 
-# 本次:新增會議室訂位服務(SQLite)與 BKG 測試,測試計畫 v2.0
-+ app/booking_service.py :: BEGIN IMMEDIATE
-+ app/booking_server.py :: running_server
-+ tests/test_booking_api.py :: BKG-14
-+ tests/test_booking_db.py :: BKG-19
-+ tests/test_booking_rules.py :: BKG-15
-+ tests/conftest.py :: booking_server
-+ utils/api_client.py :: base_url
-+ tools/traceability/trace_summary.py :: BKG
-+ docs/test_plan.md :: BKG-22
-+ docs/USAGE.zh-TW.md :: booking_server
-+ README.md :: booking
-+ README.zh-TW.md :: 訂位
-+ .gitignore :: *.db
+# 本次:更新概覽圖、補入驗證紀錄(測試計畫 v2.1)、修正預期值依據之說明
++ docs/test_plan.md :: v2.1
++ docs/test_plan.md :: b4f0100
++ docs/USAGE.zh-TW.md :: 訂位規則
++ README.md :: 54 automated tests
++ README.zh-TW.md :: 54 個自動化測試
++ README.md :: overview_v2.png
++ README.zh-TW.md :: overview_v2.png
+= docs/test_plan.md :: ## 3. 測試案例
+= docs/test_plan.md :: BKG-22
 = README.md :: ## Limitations
 = README.zh-TW.md :: ## 已知限制
-= docs/USAGE.zh-TW.md :: ## 8. 失敗分析流程
-= docs/test_plan.md :: ## 3. 測試案例
-= tests/conftest.py :: ALLOWED_REPORT_ENVIRONMENT_ROWS =
