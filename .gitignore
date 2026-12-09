@@ -1,5 +1,7 @@
 # Generated test reports
 reports/
+# Database files created when the booking service is run locally
+*.db
 # Full local observation records (contain machine and network details)
 observations_local/
 # Python cache and virtual environments

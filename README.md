@@ -7,6 +7,8 @@
 
 Automated API tests for the `/posts` resource of [JSONPlaceholder](https://jsonplaceholder.typicode.com), written with pytest and requests. Every expected value is traced to a recorded observation of the real API.
 
+The project also contains a small meeting room booking service (`app/`, SQLite) as a second system under test. It covers business rules, data stored in the database and concurrent requests, which the demo API cannot support.
+
 中文說明：[README.zh-TW.md](README.zh-TW.md)
 
 ## Purpose
@@ -20,7 +22,9 @@ This project demonstrates an evidence-based approach to designing and automating
 
 ## Test Coverage
 
-25 tests: 24 planned test cases and 1 smoke test.
+25 tests: 24 planned test cases and 1 smoke test. These run against JSONPlaceholder.
+
+29 further tests run against the local booking service (BKG-01 to BKG-22). Their expected values come from the stated booking rules.
 
 | Group | Tests | What it checks |
 |---|---|---|
@@ -30,12 +34,16 @@ This project demonstrates an evidence-based approach to designing and automating
 | Error handling | 2 | A slow or silent API causes a clear failure instead of a hang |
 | Repeat requests | 2 | Sending the same request again gives the same result |
 | Smoke | 1 | The environment and connection work |
+| Booking API | 20 | Overlap rule, input validation, cancellation, 10 simultaneous requests |
+| Booking rules | 1 | 500 generated requests compared with a reference model |
+| Booking database | 8 | Stored rows checked with SQL, constraints, persistence |
 
 ## Tech Stack
 
 | Tool | Version | Role |
 |---|---|---|
 | Python | 3.11, 3.13 | Language |
+| SQLite | built into Python | Storage of the booking service |
 | pytest | 9.1.1 | Test framework |
 | requests | 2.34.2 | HTTP client |
 | pytest-html | 4.2.0 | HTML report |
@@ -49,6 +57,9 @@ api-test-portfolio/
 ├── .github/workflows/
 │   ├── tests.yml                 CI workflow: API tests
 │   └── alaakita-gate.yml         CI workflow: AlaAkita Gate (merge gate)
+├── app/
+│   ├── booking_service.py        Booking rules and SQLite storage
+│   └── booking_server.py         HTTP layer (testing only)
 ├── tests/
 │   ├── conftest.py               Shared settings: report environment filter
 │   ├── test_smoke.py             Smoke test
@@ -56,7 +67,10 @@ api-test-portfolio/
 │   ├── test_posts_boundary.py    BND-01 to BND-06
 │   ├── test_posts_negative.py    NEG-01 to NEG-05
 │   ├── test_error_handling.py    ERR-01, ERR-02
-│   └── test_repeat_requests.py   REP-01, REP-02
+│   ├── test_repeat_requests.py   REP-01, REP-02
+│   ├── test_booking_api.py       BKG-01 to BKG-14
+│   ├── test_booking_rules.py     BKG-15
+│   └── test_booking_db.py        BKG-16 to BKG-22
 ├── utils/
 │   ├── api_client.py             Request wrapper: base URL, timeout, logging
 │   └── config.py                 Settings
@@ -81,7 +95,9 @@ api-test-portfolio/
 - Python 3.11 or later
 - Network access to `https://jsonplaceholder.typicode.com`
 
-No account, API key or database is required.
+No account or API key is required. SQLite is part of Python, so no database server is needed.
+
+The booking tests use only the local machine and do not need network access.
 
 ## Setup
 
@@ -108,6 +124,8 @@ All variables are optional.
 | Goal | Command |
 |---|---|
 | Run all tests | `.\.venv\Scripts\python.exe -m pytest` |
+| Run the booking tests only | `.\.venv\Scripts\python.exe -m pytest tests/test_booking_api.py tests/test_booking_rules.py tests/test_booking_db.py` |
+| Start the booking service by hand | `.\.venv\Scripts\python.exe -m app.booking_server --port 8000` |
 | Run the smoke test only | `.\.venv\Scripts\python.exe -m pytest -m smoke` |
 | Run one file | `.\.venv\Scripts\python.exe -m pytest tests/test_posts_positive.py` |
 | Record current API behavior | `.\.venv\Scripts\python.exe tools/explore_api.py` |
@@ -117,7 +135,7 @@ All variables are optional.
 A successful run ends with a line like:
 
 ```
-25 passed in 25.00s
+54 passed in ...s
 ```
 
 ## Reports
@@ -146,12 +164,20 @@ The committed public records in `docs/observations/` are listed in `docs/observa
 
 ## Limitations
 
+Booking service:
+
+- For testing only. It has no authentication, ignores time zones and is not deployed.
+- SQLite allows one writer at a time, so the results say nothing about high-concurrency systems.
+- Concurrency defects are probabilistic. A passing run does not prove there is no race condition.
+
+JSONPlaceholder:
+
 - JSONPlaceholder fakes all write operations. POST, PUT, PATCH and DELETE return a realistic response but save nothing, so read-after-write consistency cannot be tested.
 - The API has no authentication and does not validate input. Permission tests and input validation tests are out of scope.
 - For an id that does not exist, PUT returns 404 whereas DELETE returns 200. The tests record this behavior as observed (NEG-04, NEG-05).
 - GET responses are served from a CDN cache. The repeat-request test for GET may verify the cache rather than the origin server.
 - The suite depends on a third-party service. A failure caused by an outage is an environment problem, not a defect in the tests.
-- Concurrency and load tests are not included.
+- Concurrency and load tests are not run against this third-party service.
 
 A passing run indicates that the covered behavior matches the recorded expectations. It does not demonstrate that the API is free of defects.
 

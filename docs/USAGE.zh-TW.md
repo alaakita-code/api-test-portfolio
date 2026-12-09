@@ -9,7 +9,7 @@
 |---|---|
 | 被測對象 | JSONPlaceholder 之 `/posts` 資源（REST API） |
 | 測試類型 | API 功能測試：正向、邊界、負向、錯誤處理、重複請求 |
-| 測試數量 | 25 個（24 個測試案例及 1 個冒煙測試） |
+| 測試數量 | 54 個（JSONPlaceholder 25 個、訂位服務 29 個，見第 16 節） |
 | 技術堆疊 | Python、pytest、requests、pytest-html、GitHub Actions |
 | 產出 | 單一檔案之 HTML 測試報告 |
 | 測試依據 | `docs/test_plan.md`；預期值源自 `docs/api_observed.md` 所載之實際觀察 |
@@ -55,7 +55,7 @@ python -m venv .venv
 全部通過時，終端機最後一行之格式如下，秒數依網路狀況而異：
 
 ```
-25 passed in 25.00s
+54 passed in ...s
 ```
 
 結束代碼（exit code）為 0 表示全部通過；非 0 表示有測試未通過或發生執行錯誤。
@@ -104,6 +104,8 @@ Remove-Item Env:REPORT_FULL_ENVIRONMENT
 | `tests/test_posts_negative.py` | 負向測試 5 個（NEG-01 至 NEG-05） |
 | `tests/test_error_handling.py` | 錯誤處理測試 2 個（ERR-01、ERR-02） |
 | `tests/test_repeat_requests.py` | 重複請求測試 2 個（REP-01、REP-02） |
+| `app/booking_service.py`、`app/booking_server.py` | 訂位服務之規則與 HTTP 層（見第 16 節） |
+| `tests/test_booking_api.py`、`test_booking_rules.py`、`test_booking_db.py` | 訂位服務測試 29 個（BKG-01 至 BKG-22） |
 | `tests/conftest.py` | pytest 共用設定：報告環境資訊之過濾與開關 |
 | `utils/config.py` | 設定值：被測對象網址、逾時秒數 |
 | `utils/api_client.py` | 請求封裝：統一網址、逾時與請求紀錄 |
@@ -210,6 +212,8 @@ Linux 與 macOS 採用 LF；統一格式後，各作業系統所取得之檔案�
   可能為快取之一致性，而非來源伺服器之行為。
 - 測試依賴第三方服務之可用性；因服務中斷所致之失敗屬環境問題。
 - 未包含併發與負載測試。
+
+以上各項適用於 JSONPlaceholder；訂位服務之限制見第 16 節。
 
 完整之範圍說明詳見 `docs/test_plan.md` 第 1 節。
 
@@ -511,3 +515,48 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | 日期 | 內容 |
 |---|---|
 | 2026-11-17 | 第 6 節新增四列；13.1 之步驟說明由「取出程式碼、安裝指定版本之 Python、安裝相依套件、執行測試、上傳報告」更新為現行七個步驟；新增第 14 節；新增本節。其餘內容未變更 |
+| 2026-12-10 | 新增第 16 節（訂位服務）；第 1、4、6、9 節配合更新測試數量與檔案清單 |
+
+## 16. 會議室訂位服務
+
+### 16.1 架構
+
+```text
+pytest → booking_server fixture → 127.0.0.1 隨機埠
+         HTTP → BookingHandler → create_booking() → validate()
+                                   → BEGIN IMMEDIATE → find_conflict() → INSERT → COMMIT
+                                                                          ↓
+                                              測試以唯讀 SQL 查驗 ← SQLite 檔案
+```
+
+每個測試使用獨立之暫存資料庫，測試之間互不影響。
+
+### 16.2 手動操作
+
+終端機一（啟動服務，按 Ctrl+C 結束）：
+
+```
+.\.venv\Scripts\python.exe -m app.booking_server --port 8000
+```
+
+終端機二（建立訂位）：
+
+```
+$body = @{ room = "A"; start = "2027-01-04T10:00"; end = "2027-01-04T11:00" } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/bookings -Body $body -ContentType "application/json"
+```
+
+第一次回傳訂位內容；再執行一次相同指令將回報 409（時段已被訂走）。資料存於專案根目錄之 `bookings.db`，不納入版本控制。
+
+### 16.3 問題排除
+
+| 現象 | 可能原因與處理 |
+|---|---|
+| `No module named 'app'` | 未於專案根目錄執行 |
+| 啟動時回報位址已使用 | 該埠被占用；改用其他 `--port` |
+| 手動測試時第一次即得 409 | `bookings.db` 保有先前資料；停止服務後刪除該檔 |
+
+### 16.4 限制
+
+僅供測試，不部署；無身分驗證；不處理時區。測試案例與有效性驗證紀錄見 `docs/test_plan.md` 第 8 節。
+
