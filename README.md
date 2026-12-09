@@ -78,6 +78,7 @@ api-test-portfolio/
 ├── tools/
 │   ├── explore_api.py            Observation tool: records real API responses
 │   ├── traceability/             Test ID comparison between the test plan and the tests
+│   ├── status_page/              Builds the test status page published with GitHub Pages
 │   └── alaakita/                 AlaAkita Gate, change studio, ship flow, environment check, repeated-error counter
 ├── docs/
 │   ├── test_plan.md              Scope, priorities, test cases and their basis
@@ -144,6 +145,7 @@ A successful run ends with a line like:
 - **Local:** each run writes `reports/report.html`, a single file that opens offline.
 - **CI:** the workflow runs on every push and pull request, and once a week. Each run publishes one report per Python version. Open a run on the [Actions page](https://github.com/alaakita-code/api-test-portfolio/actions) and download it from the **Artifacts** section.
 - **Traceability summary:** each CI run compares the Test IDs in `docs/test_plan.md` with the Test IDs in `tests/` and writes a table to the job summary. The step fails when an ID exists on only one side.
+- **Status page:** on `main`, the workflow builds a page with the pass and fail counts of the latest run and publishes it with GitHub Pages. Test names, failure messages and file paths are not included.
 - **Merge gate:** `main` accepts changes only through pull requests. A pull request can be merged only after the API tests pass on both Python versions and the AlaAkita Gate passes. The gate checks that each change lands where `.alaakita/expect.txt` says it should.
 
 The report keeps version information only. Details of the machine that ran the tests are filtered out by default.

@@ -3,15 +3,17 @@
 # - 檔案 :: 標記   修改後次數須減少
 # = 檔案 :: 標記   修改前後次數須相同(用來確認沒有誤改)
 
-# 本次:更新概覽圖、補入驗證紀錄(測試計畫 v2.1)、修正預期值依據之說明
-+ docs/test_plan.md :: v2.1
-+ docs/test_plan.md :: b4f0100
-+ docs/USAGE.zh-TW.md :: 訂位規則
-+ README.md :: 54 automated tests
-+ README.zh-TW.md :: 54 個自動化測試
-+ README.md :: overview_v2.png
-+ README.zh-TW.md :: overview_v2.png
-= docs/test_plan.md :: ## 3. 測試案例
-= docs/test_plan.md :: BKG-22
+# 本次:新增測試狀態頁(GitHub Pages)
++ tools/status_page/build_status.py :: def read_counts
++ tools/status_page/test_build_status.py :: class StatusPageTest
++ .github/workflows/tests.yml :: status-page:
++ .github/workflows/tests.yml :: build_status.py
++ .github/workflows/tests.yml :: deploy-pages
++ docs/USAGE.zh-TW.md :: ### 狀態頁
++ README.md :: status_page/
++ README.md :: **Status page:**
+= .github/workflows/tests.yml :: name: Python ${{ matrix.python-version }}
+= .github/workflows/tests.yml :: Traceability summary
 = README.md :: ## Limitations
++ README.zh-TW.md :: **狀態頁**
 = README.zh-TW.md :: ## 已知限制

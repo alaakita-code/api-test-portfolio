@@ -428,6 +428,25 @@ git push -u origin main
 
 推送完成後，工作流程即自動執行。
 
+### 狀態頁（2026-12-10 新增）
+
+`tests.yml` 新增 `Status page` 工作，將 `main` 最近一次自動測試之結果發布至 GitHub Pages。**本項尚未於 GitHub 執行驗證。**
+
+| 項目 | 設定 |
+|---|---|
+| 執行條件 | 分支為 `main` 且非 pull request（push、每週排程、手動執行）；測試失敗時仍發布 |
+| 頁面內容 | 通過與未通過之數量、Python 版本、執行時間、執行紀錄與原始碼連結 |
+| 不含內容 | 測試名稱、錯誤訊息、檔案路徑 |
+| 產生程式 | `tools/status_page/build_status.py`；單元測試為同目錄之 `test_build_status.py` |
+| 權限 | 僅此工作另加 `pages: write` 與 `id-token: write` |
+| 前置設定 | GitHub 之 Settings → Pages → Source 選擇「GitHub Actions」 |
+
+與本節上述內容之差異：`test` 工作另增「檢查狀態頁工具」、「依 Python 版本命名結果檔」及「上傳測試結果」（保存 1 天）三個步驟。
+
+```text
+test（3.11、3.13）→ junit 結果檔 → Status page：build_status.py → GitHub Pages
+```
+
 ## 14. 治理與驗證工具
 
 本節說明合併前之檢查機制與輔助工具。各工具之詳細用法見 `tools/alaakita/README.zh-TW.md`。
@@ -518,6 +537,7 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | 2026-12-10 | 新增第 16 節（訂位服務）；第 1、4、6、9 節配合更新測試數量與檔案清單 |
 | 2026-12-10 | 第 1 節之被測對象與測試依據補列訂位服務 |
 | 2026-12-10 | README 概覽圖改用 `docs/overview_v2.png`（54 個測試）；`docs/overview.png` 為訂位服務新增前之版本，保留備查 |
+| 2026-12-10 | 第 13 節新增「狀態頁」小節（尚未於 GitHub 執行驗證） |
 
 ## 16. 會議室訂位服務
 
