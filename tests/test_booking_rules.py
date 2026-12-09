@@ -48,3 +48,49 @@ def test_random_periods_are_judged_the_same_as_by_the_reference_model(tmp_path):
 
     # Guard against a data set that only exercises one outcome.
     assert 0 < accepted_count < 500
+
+
+def test_random_updates_are_judged_the_same_as_by_the_reference_model(tmp_path):
+    """BKG-32 (P1): 500 generated changes match the minute-set model."""
+    generator = random.Random(SEED)
+    store = BookingStore(tmp_path / "bookings.db")
+    rooms = ["A", "B"]
+    held = {}  # booking id -> (room, set of occupied minutes)
+
+    def taken(room, ignore=None):
+        return set().union(*(m for i, (r, m) in held.items() if r == room and i != ignore))
+
+    def random_period():
+        start = generator.randrange(0, 23 * 60, 15)
+        end = start + generator.choice([15, 30, 45, 60])
+        return generator.choice(rooms), start, end
+
+    # Fill part of the day so that changes have something to collide with.
+    while len(held) < 20:
+        room, start, end = random_period()
+        if not set(range(start, end)) & taken(room):
+            body = {"room": room, "start": to_time(start), "end": to_time(end)}
+            held[store.create_booking(body)["id"]] = (room, set(range(start, end)))
+
+    accepted_count = 0
+    for number in range(500):
+        booking_id = generator.choice(sorted(held))
+        room, start, end = random_period()
+        expected = not set(range(start, end)) & taken(room, ignore=booking_id)
+        body = {"room": room, "start": to_time(start), "end": to_time(end)}
+
+        try:
+            store.update_booking(booking_id, body)
+            accepted = True
+        except BookingError as error:
+            assert error.status == 409
+            accepted = False
+
+        assert accepted == expected, "change {}: id {} to {} {}-{}".format(
+            number, booking_id, room, start, end
+        )
+        if accepted:
+            held[booking_id] = (room, set(range(start, end)))
+            accepted_count += 1
+
+    assert 0 < accepted_count < 500

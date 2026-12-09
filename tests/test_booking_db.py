@@ -137,3 +137,63 @@ def test_room_name_with_sql_characters_is_stored_as_text(booking_server):
 
     assert response.status_code == 201
     assert query(booking_server.db_path, "SELECT room FROM bookings") == [(room,)]
+
+
+def update(base_url, booking_id, body):
+    path = "/bookings/{}".format(booking_id)
+    return send_request("PUT", path, json=body, base_url=base_url)
+
+
+def test_update_changes_the_same_row_and_adds_none(booking_server):
+    """BKG-29 (P0): an update rewrites exactly one row."""
+    booking_id = create(booking_server.base_url, BODY).json()["id"]
+    new = {"room": "B", "start": "2027-01-04T14:00", "end": "2027-01-04T15:00"}
+
+    update(booking_server.base_url, booking_id, new)
+
+    rows = query(booking_server.db_path, "SELECT id, room, start_at, end_at FROM bookings")
+    assert rows == [(booking_id, new["room"], new["start"], new["end"])]
+
+
+@pytest.mark.parametrize(
+    "change, status",
+    [
+        pytest.param({"start": "2027-01-04T11:30", "end": "2027-01-04T12:30"}, 409, id="BKG-30-conflict"),
+        pytest.param({"end": BODY["start"]}, 422, id="BKG-30-invalid"),
+    ],
+)
+def test_rejected_update_does_not_change_the_table(booking_server, change, status):
+    """BKG-30 (P0): a rejected update writes nothing."""
+    booking_id = create(booking_server.base_url, BODY).json()["id"]
+    create(booking_server.base_url, {**BODY, "start": "2027-01-04T12:00", "end": "2027-01-04T13:00"})
+    before = query(booking_server.db_path, "SELECT * FROM bookings")
+
+    response = update(booking_server.base_url, booking_id, {**BODY, **change})
+
+    assert response.status_code == status
+    assert query(booking_server.db_path, "SELECT * FROM bookings") == before
+
+
+def test_no_overlapping_pairs_after_concurrent_updates(tmp_path):
+    """BKG-33 (P0): the table holds no overlap after competing changes."""
+    db_path = tmp_path / "bookings.db"
+    store = BookingStore(db_path)
+    ids = [store.create_booking({**BODY, "room": "R{}".format(n)})["id"] for n in range(60)]
+
+    def attempt(item):
+        n, booking_id = item
+        body = {
+            "room": "AB"[n % 2],
+            "start": "2027-01-04T{:02d}:{:02d}".format(8 + n % 8, 30 * (n % 3 % 2)),
+            "end": "2027-01-04T{:02d}:00".format(10 + n % 8),
+        }
+        try:
+            store.update_booking(booking_id, body)
+        except BookingError as error:
+            assert error.status == 409
+
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        list(pool.map(attempt, enumerate(ids)))
+
+    assert query(db_path, "SELECT COUNT(*) FROM bookings WHERE room IN ('A', 'B')")[0][0] > 0
+    assert query(db_path, OVERLAPPING_PAIRS) == []

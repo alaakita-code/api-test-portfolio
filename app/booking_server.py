@@ -35,6 +35,14 @@ class BookingHandler(BaseHTTPRequestHandler):
             return
         self._handle(lambda: (201, self.server.store.create_booking(self._read_json())))
 
+    def do_PUT(self):
+        self._with_booking_id(
+            lambda booking_id: (
+                200,
+                self.server.store.update_booking(booking_id, self._read_json()),
+            )
+        )
+
     def do_DELETE(self):
         def delete(booking_id):
             self.server.store.delete_booking(booking_id)

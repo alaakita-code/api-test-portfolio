@@ -3,7 +3,7 @@
 [![API tests](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/tests.yml)
 [![AlaAkita Gate](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/alaakita-gate.yml/badge.svg)](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/alaakita-gate.yml)
 
-![Overview: two systems under test with 54 automated tests, traceability, and CI on Python 3.11 and 3.13](docs/overview_v2.png)
+![Overview: two systems under test with 67 automated tests, traceability, and CI on Python 3.11 and 3.13](docs/overview_v3.png)
 
 Automated API tests for the `/posts` resource of [JSONPlaceholder](https://jsonplaceholder.typicode.com), written with pytest and requests. Every expected value is traced to a recorded observation of the real API.
 
@@ -26,7 +26,7 @@ This project demonstrates an evidence-based approach to designing and automating
 
 25 tests: 24 planned test cases and 1 smoke test. These run against JSONPlaceholder.
 
-29 further tests run against the local booking service (BKG-01 to BKG-22). Their expected values come from the stated booking rules.
+42 further tests run against the local booking service (BKG-01 to BKG-33). Their expected values come from the stated booking rules.
 
 | Group | Tests | What it checks |
 |---|---|---|
@@ -36,9 +36,9 @@ This project demonstrates an evidence-based approach to designing and automating
 | Error handling | 2 | A slow or silent API causes a clear failure instead of a hang |
 | Repeat requests | 2 | Sending the same request again gives the same result |
 | Smoke | 1 | The environment and connection work |
-| Booking API | 20 | Overlap rule, input validation, cancellation, 10 simultaneous requests |
-| Booking rules | 1 | 500 generated requests compared with a reference model |
-| Booking database | 8 | Stored rows checked with SQL, constraints, persistence |
+| Booking API | 28 | Overlap rule, input validation, change, cancellation, simultaneous requests |
+| Booking rules | 2 | 500 generated bookings and 500 changes compared with a reference model |
+| Booking database | 12 | Stored rows checked with SQL, constraints, persistence |
 
 ## Tech Stack
 
@@ -70,9 +70,9 @@ api-test-portfolio/
 │   ├── test_posts_negative.py    NEG-01 to NEG-05
 │   ├── test_error_handling.py    ERR-01, ERR-02
 │   ├── test_repeat_requests.py   REP-01, REP-02
-│   ├── test_booking_api.py       BKG-01 to BKG-14
-│   ├── test_booking_rules.py     BKG-15
-│   └── test_booking_db.py        BKG-16 to BKG-22
+│   ├── test_booking_api.py       BKG-01 to 14, 23 to 28, 31
+│   ├── test_booking_rules.py     BKG-15, 32
+│   └── test_booking_db.py        BKG-16 to 22, 29, 30, 33
 ├── utils/
 │   ├── api_client.py             Request wrapper: base URL, timeout, logging
 │   └── config.py                 Settings
@@ -87,7 +87,8 @@ api-test-portfolio/
 │   ├── api_observed.md           Initial recorded responses
 │   ├── api_notes.md              Exploration summary and known limitations
 │   ├── observations/             Timestamped observation records and index
-│   ├── overview_v2.png           Overview diagram shown in the README
+│   ├── overview_v3.png           Overview diagram shown in the README
+│   ├── overview_v2.png           Earlier version, kept for reference (54 tests)
 │   ├── overview.png              Earlier version, kept for reference (25 tests)
 │   └── USAGE.zh-TW.md            User manual (Traditional Chinese)
 ├── pytest.ini
@@ -139,7 +140,7 @@ All variables are optional.
 A successful run ends with a line like:
 
 ```
-54 passed in ...s
+67 passed in ...s
 ```
 
 ## Reports
