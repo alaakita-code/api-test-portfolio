@@ -1,4 +1,4 @@
-# Runs the API test suite and publishes the HTML report.
+# Runs the API test suite, publishes the HTML report and, on main, the status page.
 #
 # Triggers:
 #   - every push and pull request
@@ -20,7 +20,7 @@ on:
     - cron: "17 18 * * 0"
   workflow_dispatch:
 
-# Least privilege: the workflow only needs to read the repository.
+# Least privilege: read only. The status-page job adds what GitHub Pages needs.
 permissions:
   contents: read
 
@@ -54,6 +54,9 @@ jobs:
       - name: Check the traceability tool
         run: python -m unittest discover -s tools/traceability -p "test_*.py"
 
+      - name: Check the status page tool
+        run: python -m unittest discover -s tools/status_page -p "test_*.py"
+
       - name: Run tests
         run: python -m pytest --junitxml=reports/junit.xml
 
@@ -74,3 +77,71 @@ jobs:
           path: reports/report.html
           if-no-files-found: error
           retention-days: 30
+
+      # One file per Python version, so the status page can tell them apart.
+      - name: Name the results by Python version
+        if: ${{ always() && hashFiles('reports/junit.xml') != '' }}
+        run: cp reports/junit.xml "reports/junit-${{ matrix.python-version }}.xml"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-python-${{ matrix.python-version }}
+          path: reports/junit-${{ matrix.python-version }}.xml
+          if-no-files-found: warn
+          retention-days: 1
+
+  # Publishes counts of the latest run on main to GitHub Pages, also when tests
+  # fail. Requires Settings > Pages > Source: "GitHub Actions".
+  status-page:
+    name: Status page
+    needs: test
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Download test results
+        uses: actions/download-artifact@v8
+        with:
+          pattern: test-results-python-*
+          path: results
+          merge-multiple: true
+
+      # --versions must list the same versions as the matrix above.
+      - name: Build the page
+        run: >
+          python tools/status_page/build_status.py
+          --results results
+          --versions 3.11 3.13
+          --job-result "${{ needs.test.result }}"
+          --repo-url "${{ github.server_url }}/${{ github.repository }}"
+          --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          --out site
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v5
