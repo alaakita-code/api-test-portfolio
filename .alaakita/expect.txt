@@ -3,19 +3,7 @@
 # - 檔案 :: 標記   修改後次數須減少
 # = 檔案 :: 標記   修改前後次數須相同(用來確認沒有誤改)
 
-# 本次:新增修改訂位(PUT /bookings/{id})
-+ app/booking_service.py :: def update_booking
-+ app/booking_service.py :: ignore_id
-+ app/booking_server.py :: def do_PUT
-+ tests/test_booking_api.py :: BKG-31
-+ tests/test_booking_db.py :: BKG-33
-+ tests/test_booking_rules.py :: BKG-32
-+ docs/test_plan.md :: BKG-33
-+ docs/USAGE.zh-TW.md :: ### 16.3 修改訂位
-+ README.md :: overview_v3.png
-+ README.zh-TW.md :: overview_v3.png
-+ README.md :: 67 automated tests
-+ README.zh-TW.md :: 67 個自動化測試
-= docs/test_plan.md :: BKG-22
-= README.md :: ## Limitations
-= README.zh-TW.md :: ## 已知限制
+# 本次:.gitignore 註解改為英文
+- .gitignore :: 變更工作室的本機紀錄
++ .gitignore :: Local records of the change studio
+= .gitignore :: .alaakita/local/
