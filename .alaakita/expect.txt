@@ -3,11 +3,18 @@
 # - 檔案 :: 標記   修改後次數須減少
 # = 檔案 :: 標記   修改前後次數須相同(用來確認沒有誤改)
 
-# 本次:更正 README.zh-TW.md 之訂位測試數量表,使之與英文版及 67 個測試一致
-- README.zh-TW.md :: 訂位 API | 20
-+ README.zh-TW.md :: 訂位 API | 28
-- README.zh-TW.md :: 訂位規則 | 1
-+ README.zh-TW.md :: 訂位規則 | 2
-- README.zh-TW.md :: 訂位資料庫 | 8
-+ README.zh-TW.md :: 訂位資料庫 | 12
-= README.zh-TW.md :: 正向 | 9
+# 本次:補齊 README 之固定章節(架構、CI/CD、成果、未來改善),並使中英文版章節對稱
++ README.md :: ## Architecture
++ README.md :: ## CI/CD
++ README.md :: ## Results
++ README.md :: ## Future Improvements
++ README.zh-TW.md :: ## 系統架構
++ README.zh-TW.md :: ## 專案結構
++ README.zh-TW.md :: ## 先決條件
++ README.zh-TW.md :: ## 環境變數
++ README.zh-TW.md :: ## CI/CD
++ README.zh-TW.md :: ## 成果
++ README.zh-TW.md :: ## API 觀察紀錄
++ README.zh-TW.md :: ## 未來改善
+= README.md :: ## Tech Stack
+= README.zh-TW.md :: ## 技術堆疊
