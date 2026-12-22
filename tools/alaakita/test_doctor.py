@@ -113,5 +113,24 @@ class NotInRepo(unittest.TestCase):
             shutil.rmtree(d, ignore_errors=True)
 
 
+class TokenBoundary(unittest.TestCase):
+    def tearDown(self):
+        doctor.ROOT = None
+
+    def test_dr09_plain_words_containing_sk_are_unchanged(self):
+        doctor.ROOT = None
+        with patched_home("/unrelated-home-dir"):
+            for text in ("fix/doctor-mask-repo-path", "task-12345678", "risk-assessment-notes"):
+                self.assertEqual(doctor.mask(text), text)
+
+    def test_dr10_keys_with_sk_prefix_are_still_masked(self):
+        doctor.ROOT = None
+        with patched_home("/unrelated-home-dir"):
+            for text in ("sk-abcdefgh12345", "key=sk-abcdefgh12345", "use sk-abcdefgh12345 here", "(sk-abcdefgh12345)"):
+                out = doctor.mask(text)
+                self.assertNotIn("abcdefgh", out)
+                self.assertIn("****", out)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
