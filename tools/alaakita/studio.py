@@ -297,6 +297,7 @@ def main(argv=None):
         print("[停止] 請在已安裝擋關包的 repo 根目錄執行")
         return 2
     token = secrets.token_urlsafe(16)
+    doctor.set_root(root)
     studio = Studio(root, token)
     try:
         srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(studio, a.port))

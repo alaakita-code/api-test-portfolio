@@ -505,7 +505,7 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 |---|---|
 | `tools/alaakita/ship.py` | 子命令 `start`、`submit`、`finish`。`submit` 執行本機擋關後，以 `git add -A` 加入變更、提交、推送、建立合併請求，並輪詢檢查結果；必要檢查缺漏或未完成者視為未通過。不會自動合併 |
 | `tools/alaakita/studio.py`（變更工作室） | 以介面包裝提交流程；操作紀錄寫入 `.alaakita/local/history.jsonl`（已列入 `.gitignore`；該檔未被忽略時，工具拒絕執行） |
-| `tools/alaakita/doctor.py` | 環境檢查；輸出時遮蔽使用者目錄與權杖 |
+| `tools/alaakita/doctor.py` | 環境檢查；輸出時遮蔽專案路徑（顯示為 `<repo>`）、使用者目錄與權杖 |
 
 使用 `ship.py submit` 前，應先以 `git status` 確認無不應提交之未追蹤檔案，因 `git add -A` 會一併加入。
 
@@ -554,6 +554,7 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | 2026-12-10 | 新增修改訂位：第 16 節增列 16.3，原 16.3、16.4 順延為 16.4、16.5；第 1、4、6 節之測試數量更新為 67；概覽圖改用 `docs/overview_v3.png`，`overview_v2.png` 保留 |
 | 2026-12-23 | 第 13 節「狀態頁」驗證紀錄補記每週排程觸發之執行結果；14.6 補記排程執行之 CI 摘要。其餘內容未變更 |
 | 2026-12-23 | 14.5 補記 `doctor.py` 之實際執行結果與 `lesson_counter.py` 之未執行原因。其餘內容未變更 |
+| 2026-12-23 | 第 14 節 `doctor.py` 之說明改為輸出遮蔽專案路徑（顯示為 `<repo>`）；原先專案位於使用者資料夾之外時，專案路徑以原值輸出。`doctor.py` 新增 `set_root`，`studio.py` 啟動時登記專案根目錄。其餘內容未變更 |
 
 ## 16. 會議室訂位服務
 

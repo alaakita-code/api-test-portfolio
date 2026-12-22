@@ -57,7 +57,7 @@ git switch -c 改動名稱
 
 ## 四、變更工作室(studio.py)與工具檢查(doctor.py)
 
-**與 Claude 配合前先跑工具檢查**(任何資料夾都能跑,輸出已遮蔽使用者資料夾與 token,可直接貼給 Claude):
+**與 Claude 配合前先跑工具檢查**(任何資料夾都能跑,輸出已遮蔽專案路徑(顯示為 `<repo>`)、使用者資料夾與 token,可直接貼給 Claude):
 
 ```
 python tools/alaakita/doctor.py
@@ -74,7 +74,7 @@ python tools/alaakita/studio.py
 - 瀏覽器會自動打開;網址帶一次性通行碼,只在這台電腦有效。按 Ctrl+C 結束。
 - 六步:開始 → 預期(人工確認,可套範本)→ 修改 → 送出 → 審查(人工確認,在 GitHub 合併)→ 收尾
 - 工作室沒有合併按鈕;預期檔還有 `<…>` 範本欄位時不能送出。
-- 紀錄存在 `.alaakita/local/history.jsonl`,已遮蔽使用者資料夾與 token;此資料夾必須被 `.gitignore` 排除,否則工作室拒絕執行。
+- 紀錄存在 `.alaakita/local/history.jsonl`,已遮蔽專案路徑(顯示為 `<repo>`)、使用者資料夾與 token;此資料夾必須被 `.gitignore` 排除,否則工作室拒絕執行。
 
 ## 五、一鍵流程(ship.py)
 

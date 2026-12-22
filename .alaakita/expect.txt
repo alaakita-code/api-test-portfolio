@@ -3,10 +3,11 @@
 # - 檔案 :: 標記   修改後次數須減少
 # = 檔案 :: 標記   修改前後次數須相同(用來確認沒有誤改)
 
-# 本次:使用手冊與工具說明補記 Windows 本機實際執行結果
-+ docs/USAGE.zh-TW.md :: 2026-12-23
-+ docs/USAGE.zh-TW.md :: 11 項檢查中 10 項通過
-= docs/USAGE.zh-TW.md :: 實際執行紀錄待確認
-= docs/USAGE.zh-TW.md :: 僅通過單元測試
-+ tools/alaakita/README.zh-TW.md :: 2026-12-23
-= tools/alaakita/README.zh-TW.md :: Windows 本機尚未實測
+# 本次:專案路徑遮蔽補強(doctor.py 與變更工作室),新增測試與說明
++ tools/alaakita/doctor.py :: REPO_PLACEHOLDER
++ tools/alaakita/doctor.py :: set_root
++ tools/alaakita/studio.py :: set_root
++ docs/USAGE.zh-TW.md :: 專案路徑（顯示為
++ tools/alaakita/README.zh-TW.md :: 專案路徑(顯示為
+= docs/USAGE.zh-TW.md :: 2026-12-10
+= tools/alaakita/doctor.py :: TOKEN_RE
