@@ -3,10 +3,8 @@
 # - 檔案 :: 標記   修改後次數須減少
 # = 檔案 :: 標記   修改前後次數須相同(用來確認沒有誤改)
 
-# 本次:觀察工具之標頭比對改為不分大小寫,並更新測試計畫第 7 節
-+ tools/explore_api.py :: headers_by_lower
-- tools/explore_api.py :: for name in RECORDED_HEADERS if name in record
-= tools/explore_api.py :: RECORDED_HEADERS
-+ docs/test_plan.md :: v2.3
-+ docs/test_plan.md :: 原因已確認
-= docs/test_plan.md :: ## 8. 會議室訂位服務
+# 本次:使用手冊補記每週排程與 CI 追溯摘要之實際執行結果
++ docs/USAGE.zh-TW.md :: 2026-12-23
++ docs/USAGE.zh-TW.md :: 計畫 57、已實作 57
+= docs/USAGE.zh-TW.md :: 計畫 24、已實作 24、通過 24
+= docs/USAGE.zh-TW.md :: ## 16. 會議室訂位服務
