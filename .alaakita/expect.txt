@@ -3,8 +3,10 @@
 # - 檔案 :: 標記   修改後次數須減少
 # = 檔案 :: 標記   修改前後次數須相同(用來確認沒有誤改)
 
-# 本次:使用手冊補記每週排程與 CI 追溯摘要之實際執行結果
+# 本次:使用手冊與工具說明補記 Windows 本機實際執行結果
 + docs/USAGE.zh-TW.md :: 2026-12-23
-+ docs/USAGE.zh-TW.md :: 計畫 57、已實作 57
-= docs/USAGE.zh-TW.md :: 計畫 24、已實作 24、通過 24
-= docs/USAGE.zh-TW.md :: ## 16. 會議室訂位服務
++ docs/USAGE.zh-TW.md :: 11 項檢查中 10 項通過
+= docs/USAGE.zh-TW.md :: 實際執行紀錄待確認
+= docs/USAGE.zh-TW.md :: 僅通過單元測試
++ tools/alaakita/README.zh-TW.md :: 2026-12-23
+= tools/alaakita/README.zh-TW.md :: Windows 本機尚未實測

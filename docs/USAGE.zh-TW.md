@@ -518,8 +518,8 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | `ship.py submit`、`finish` | 2026-11-15 經變更工作室各執行一次，均成功（`ok=True`、代碼 0）；必要檢查之名稱比對於當時已啟用 |
 | `ship.py start` | 無執行紀錄 |
 | 變更工作室 | 已執行（見上列之紀錄） |
-| `doctor.py` | 無對應之單元測試；實際執行紀錄待確認 |
-| `lesson_counter.py` | 僅通過單元測試，未以實際資料執行 |
+| `doctor.py` | 無對應之單元測試；原記載：實際執行紀錄待確認。2026-12-23 補記：於 Windows 本機執行一次（Python 3.13，`main` 無未提交修改），結束代碼 0；11 項檢查中 10 項通過、1 項提醒（`winget` 未安裝，工具說明為不影響使用） |
+| `lesson_counter.py` | 僅通過單元測試，未以實際資料執行。2026-12-23 補記：本儲存庫無 `journal` 與 `lessons.md`，故仍未以實際資料執行；未使用模擬資料充作實測 |
 | `tools/alaakita` 單元測試 | 2026-11-16 於 Python 3.11 與 3.13 各 77 項通過 |
 
 ### 14.6 追溯工具
@@ -553,6 +553,7 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | 2026-12-10 | 第 13 節「狀態頁」補記合併後之驗證紀錄；README 加入狀態頁網址 |
 | 2026-12-10 | 新增修改訂位：第 16 節增列 16.3，原 16.3、16.4 順延為 16.4、16.5；第 1、4、6 節之測試數量更新為 67；概覽圖改用 `docs/overview_v3.png`，`overview_v2.png` 保留 |
 | 2026-12-23 | 第 13 節「狀態頁」驗證紀錄補記每週排程觸發之執行結果；14.6 補記排程執行之 CI 摘要。其餘內容未變更 |
+| 2026-12-23 | 14.5 補記 `doctor.py` 之實際執行結果與 `lesson_counter.py` 之未執行原因。其餘內容未變更 |
 
 ## 16. 會議室訂位服務
 
