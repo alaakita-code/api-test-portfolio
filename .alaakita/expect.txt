@@ -3,9 +3,11 @@
 # - 檔案 :: 標記   修改後次數須減少
 # = 檔案 :: 標記   修改前後次數須相同(用來確認沒有誤改)
 
-# 本次:修正 doctor.py token 遮蔽規則誤遮蔽一般字串,補測試與修訂紀錄
-+ tools/alaakita/doctor.py :: (?<![A-Za-z0-9])sk-
-+ tools/alaakita/test_doctor.py :: test_dr
-+ docs/USAGE.zh-TW.md :: sk-
-= docs/USAGE.zh-TW.md :: 2026-12-10
-= tools/alaakita/doctor.py :: TOKEN_RE
+# 本次:更正 README.zh-TW.md 之訂位測試數量表,使之與英文版及 67 個測試一致
+- README.zh-TW.md :: 訂位 API | 20
++ README.zh-TW.md :: 訂位 API | 28
+- README.zh-TW.md :: 訂位規則 | 1
++ README.zh-TW.md :: 訂位規則 | 2
+- README.zh-TW.md :: 訂位資料庫 | 8
++ README.zh-TW.md :: 訂位資料庫 | 12
+= README.zh-TW.md :: 正向 | 9
