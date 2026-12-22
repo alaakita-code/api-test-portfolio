@@ -7,7 +7,7 @@ AlaAkita 工具基本檢查 doctor.py v1.0 — 與 Claude 配合前，先確認�
   python doctor.py            在任何資料夾執行;在 repo 內會多檢查 repo 狀態
   python doctor.py --json     給變更工作室使用
 
-輸出已遮蔽：使用者資料夾顯示為 ~，長得像 token 的字串顯示為 ****,
+輸出已遮蔽：專案路徑顯示為 <repo>，使用者資料夾顯示為 ~，長得像 token 的字串顯示為 ****,
 可以直接整段貼給 Claude。
 
 exit code:0 沒有 ❌(可以開始) / 1 至少一項 ❌
@@ -25,21 +25,33 @@ OK, WARN, FAIL = "ok", "warn", "fail"
 MARK = {OK: "✅", WARN: "⚠️", FAIL: "❌"}
 CWD = None  # 變更工作室指定 repo 根目錄;單獨執行時為目前資料夾
 
+REPO_PLACEHOLDER = "<repo>"
+ROOT = None  # repository root registered for masking; None until set_root() is called
+
 TOKEN_RE = re.compile(r"(gh[pousr]_[A-Za-z0-9]{8,}|github_pat_[A-Za-z0-9_]{8,}|sk-[A-Za-z0-9_\-]{8,}"
                       r"|(?i:bearer)\s+[A-Za-z0-9._\-]{8,}|(?i:token|password|passwd|secret)\s*[=:]\s*\S+)")
 
 
 def mask(text):
-    """遮蔽使用者資料夾與 token。變更工作室的紀錄也用這個函式。"""
+    """遮蔽專案路徑、使用者資料夾與 token。變更工作室的紀錄也用這個函式。"""
     if not text:
         return text
     home = os.path.expanduser("~")
     out = str(text)
+    if ROOT and len(ROOT) > 3:
+        for r in {ROOT, ROOT.replace("\\", "/"), ROOT.replace("/", "\\")}:
+            out = re.sub(re.escape(r), REPO_PLACEHOLDER, out, flags=re.I)
     if home and len(home) > 3:
         for h in {home, home.replace("\\", "/"), home.replace("/", "\\")}:
             out = re.sub(re.escape(h), "~", out, flags=re.I)
     out = TOKEN_RE.sub("****", out)
     return out
+
+
+def set_root(path):
+    """Register the repository root so mask() replaces it with a placeholder."""
+    global ROOT
+    ROOT = os.path.abspath(path) if path else None
 
 
 def _fix_console():
@@ -132,13 +144,14 @@ def check_repo():
     if code != 0:
         return [(WARN, "目前資料夾", "不在 git repo 內", "要檢查 repo 狀態，請 cd 到專案資料夾再執行")]
     top = first_line(top)
+    set_root(top)
     rows = []
     home = os.path.expanduser("~")
     if os.path.normcase(os.path.abspath(top)).startswith(os.path.normcase(os.path.abspath(home))):
         rows.append((WARN, "專案路徑", mask(top),
                      "路徑含使用者名稱;貼給 AI 前請用本工具的遮蔽輸出，或把專案搬到 C:\\dev\\ 這類路徑"))
     else:
-        rows.append((OK, "專案路徑", top, ""))
+        rows.append((OK, "專案路徑", mask(top), ""))
     _, br = run(["git", "branch", "--show-current"])
     _, st = run(["git", "status", "--porcelain"])
     dirty = len([l for l in st.splitlines() if l.strip()])
