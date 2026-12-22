@@ -28,7 +28,7 @@ CWD = None  # 變更工作室指定 repo 根目錄;單獨執行時為目前資�
 REPO_PLACEHOLDER = "<repo>"
 ROOT = None  # repository root registered for masking; None until set_root() is called
 
-TOKEN_RE = re.compile(r"(gh[pousr]_[A-Za-z0-9]{8,}|github_pat_[A-Za-z0-9_]{8,}|sk-[A-Za-z0-9_\-]{8,}"
+TOKEN_RE = re.compile(r"(gh[pousr]_[A-Za-z0-9]{8,}|github_pat_[A-Za-z0-9_]{8,}|(?<![A-Za-z0-9])sk-[A-Za-z0-9_\-]{8,}"
                       r"|(?i:bearer)\s+[A-Za-z0-9._\-]{8,}|(?i:token|password|passwd|secret)\s*[=:]\s*\S+)")
 
 

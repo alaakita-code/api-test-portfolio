@@ -3,11 +3,9 @@
 # - 檔案 :: 標記   修改後次數須減少
 # = 檔案 :: 標記   修改前後次數須相同(用來確認沒有誤改)
 
-# 本次:專案路徑遮蔽補強(doctor.py 與變更工作室),新增測試與說明
-+ tools/alaakita/doctor.py :: REPO_PLACEHOLDER
-+ tools/alaakita/doctor.py :: set_root
-+ tools/alaakita/studio.py :: set_root
-+ docs/USAGE.zh-TW.md :: 專案路徑（顯示為
-+ tools/alaakita/README.zh-TW.md :: 專案路徑(顯示為
+# 本次:修正 doctor.py token 遮蔽規則誤遮蔽一般字串,補測試與修訂紀錄
++ tools/alaakita/doctor.py :: (?<![A-Za-z0-9])sk-
++ tools/alaakita/test_doctor.py :: test_dr
++ docs/USAGE.zh-TW.md :: sk-
 = docs/USAGE.zh-TW.md :: 2026-12-10
 = tools/alaakita/doctor.py :: TOKEN_RE
