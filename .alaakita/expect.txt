@@ -3,7 +3,10 @@
 # - 檔案 :: 標記   修改後次數須減少
 # = 檔案 :: 標記   修改前後次數須相同(用來確認沒有誤改)
 
-# 本次:.gitignore 註解改為英文
-- .gitignore :: 變更工作室的本機紀錄
-+ .gitignore :: Local records of the change studio
-= .gitignore :: .alaakita/local/
+# 本次:觀察工具之標頭比對改為不分大小寫,並更新測試計畫第 7 節
++ tools/explore_api.py :: headers_by_lower
+- tools/explore_api.py :: for name in RECORDED_HEADERS if name in record
+= tools/explore_api.py :: RECORDED_HEADERS
++ docs/test_plan.md :: v2.3
++ docs/test_plan.md :: 原因已確認
+= docs/test_plan.md :: ## 8. 會議室訂位服務

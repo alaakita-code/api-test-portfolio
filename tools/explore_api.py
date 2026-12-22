@@ -152,8 +152,10 @@ def to_public_record(record):
     """
     public = {key: record[key] for key in
               ("number", "group", "method", "path", "sent", "question", "status", "seconds", "summary")}
+    # Servers differ in header name case, so match names case-insensitively.
+    headers_by_lower = {key.lower(): value for key, value in record["headers"].items()}
     public["headers"] = {
-        name: record["headers"][name] for name in RECORDED_HEADERS if name in record["headers"]
+        name: headers_by_lower[name.lower()] for name in RECORDED_HEADERS if name.lower() in headers_by_lower
     }
     body = record["body"]
     public["body"] = body if len(body) <= MAX_BODY_CHARS else body[:MAX_BODY_CHARS] + "\n... (truncated)"
