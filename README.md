@@ -40,6 +40,29 @@ This project demonstrates an evidence-based approach to designing and automating
 | Booking rules | 2 | 500 generated bookings and 500 changes compared with a reference model |
 | Booking database | 12 | Stored rows checked with SQL, constraints, persistence |
 
+## Architecture
+
+Each test file reaches its system under test in one of three ways. JSONPlaceholder tests go through the request wrapper `utils/api_client.py`. Booking tests start the booking server for each test (the `booking_server` fixture in `tests/conftest.py`) and call it over HTTP; the database tests also read the SQLite file with SQL. The booking rules tests call the booking store directly, without HTTP.
+
+```mermaid
+flowchart LR
+    subgraph T["tests/ (pytest)"]
+        J["JSONPlaceholder tests<br/>smoke, POS, BND, NEG, ERR, REP"]
+        BA["Booking API tests<br/>test_booking_api.py"]
+        BD["Booking database tests<br/>test_booking_db.py"]
+        BR["Booking rules tests<br/>test_booking_rules.py"]
+    end
+    J -->|"utils/api_client.py"| API["JSONPlaceholder /posts<br/>(third party, HTTPS)"]
+    BA -->|"HTTP"| SRV["app/booking_server.py<br/>(started per test)"]
+    BD -->|"HTTP"| SRV
+    SRV --> SVC["app/booking_service.py<br/>BookingStore"]
+    SVC --> DB[("SQLite")]
+    BD -. "SQL checks" .-> DB
+    BR -->|"direct calls"| SVC
+```
+
+Supporting tools sit beside the suite: `tools/explore_api.py` records real API responses, `tools/traceability/` compares the Test IDs in `docs/test_plan.md` with those in `tests/`, and `tools/status_page/` builds the status page. See [Project Structure](#project-structure) for the folder layout.
+
 ## Tech Stack
 
 | Tool | Version | Role |
@@ -153,6 +176,30 @@ A successful run ends with a line like:
 
 The report keeps version information only. Details of the machine that ran the tests are filtered out by default.
 
+## CI/CD
+
+[![API tests](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/tests.yml)
+[![AlaAkita Gate](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/alaakita-gate.yml/badge.svg)](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/alaakita-gate.yml)
+
+| Workflow | File | Runs on | Content |
+|---|---|---|---|
+| API tests | `.github/workflows/tests.yml` | every push, every pull request, weekly schedule | Jobs `Python 3.11` and `Python 3.13` (ubuntu-latest): install dependencies, run the unit tests of the traceability and status page tools, run pytest with a JUnit file, write the traceability summary, upload the HTML report and the test results as artifacts. Job `Status page`: runs only on `main`, after the tests, and publishes the page with GitHub Pages |
+| AlaAkita Gate | `.github/workflows/alaakita-gate.yml` | pull requests and pushes to `main` | Runs `tools/alaakita/gate.py` against the base commit and checks the change against `.alaakita/expect.txt` |
+
+`main` accepts changes only through pull requests. The required checks are `API tests / Python 3.11`, `API tests / Python 3.13` and `AlaAkita Gate / gate`. See [Reports](#reports) for the artifacts, the traceability summary and the status page.
+
+## Results
+
+| Result | Value | Source |
+|---|---|---|
+| Automated tests | 67 (25 JSONPlaceholder, 42 booking service) | [Test Coverage](#test-coverage) |
+| Test IDs in the test plan | 57 planned, 57 implemented, 57 passed, 0 not passed; 1 further test (smoke) has no Test ID | Traceability summary of the CI run on 2026-12-23 |
+| Pass rate on Python 3.11 and 3.13 | 67 / 67 on each | [Status page](https://alaakita-code.github.io/api-test-portfolio/) |
+| Generated cases compared with a reference model | 500 generated bookings and 500 generated changes | [Test Coverage](#test-coverage) |
+| Scheduled weekly runs | The runs of 2026-12-14 and 2026-12-21 succeeded in all jobs | [Actions page](https://github.com/alaakita-code/api-test-portfolio/actions) |
+| Duration of one Python job | about 30 to 45 seconds in recent runs | [Actions page](https://github.com/alaakita-code/api-test-portfolio/actions) |
+| Required checks before a merge | 3 | [CI/CD](#cicd) |
+
 ## API Observation Records
 
 `tools/explore_api.py` records the actual responses of the API and compares them with the previous run, so that a change in API behavior is detected rather than assumed.
@@ -186,6 +233,14 @@ JSONPlaceholder:
 - Concurrency and load tests are not run against this third-party service.
 
 A passing run indicates that the covered behavior matches the recorded expectations. It does not demonstrate that the API is free of defects.
+
+## Future Improvements
+
+Candidates. None of them is scheduled.
+
+- Measure the code coverage of `app/`. No coverage tool is configured, so no coverage figure is reported.
+- Provide a Docker option for running the tests. The project has no Dockerfile.
+- Add screenshots of the HTML report and the status page to this README.
 
 ## Documentation
 
