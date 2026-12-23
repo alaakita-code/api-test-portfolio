@@ -170,7 +170,7 @@ A successful run ends with a line like:
 ## Reports
 
 - **Local:** each run writes `reports/report.html`, a single file that opens offline.
-- **CI:** the workflow runs on every push and pull request, and once a week. Each run publishes one report per Python version. Open a run on the [Actions page](https://github.com/alaakita-code/api-test-portfolio/actions) and download it from the **Artifacts** section.
+- **CI:** the workflow runs on every push and pull request and once a week, and it can be started by hand. Each run publishes one report per Python version. Open a run on the [Actions page](https://github.com/alaakita-code/api-test-portfolio/actions) and download it from the **Artifacts** section.
 - **Traceability summary:** each CI run compares the Test IDs in `docs/test_plan.md` with the Test IDs in `tests/` and writes a table to the job summary. The step fails when an ID exists on only one side.
 - **Status page:** on `main`, the workflow builds a page with the pass and fail counts of the latest run and publishes it with GitHub Pages. Test names, failure messages and file paths are not included.
 - **Merge gate:** `main` accepts changes only through pull requests. A pull request can be merged only after the API tests pass on both Python versions and the AlaAkita Gate passes. The gate checks that each change lands where `.alaakita/expect.txt` says it should.
@@ -184,8 +184,8 @@ The report keeps version information only. Details of the machine that ran the t
 
 | Workflow | File | Runs on | Content |
 |---|---|---|---|
-| API tests | `.github/workflows/tests.yml` | every push, every pull request, weekly schedule | Jobs `Python 3.11` and `Python 3.13` (ubuntu-latest): install dependencies, run the unit tests of the traceability tool, the status page tool and `tools/explore_api.py`, run pytest with a JUnit file, write the traceability summary, upload the HTML report and the test results as artifacts. Job `Status page`: runs only on `main`, after the tests, and publishes the page with GitHub Pages. Job `Tool tests (observe)`: runs the unit tests of `tools/alaakita` (ubuntu-latest, Python 3.13); it is for observation only, is not a required check, and a failing test does not fail the run |
-| AlaAkita Gate | `.github/workflows/alaakita-gate.yml` | pull requests and pushes to `main` | Runs `tools/alaakita/gate.py` against the base commit and checks the change against `.alaakita/expect.txt` |
+| API tests | `.github/workflows/tests.yml` | every push, every pull request, weekly schedule, manual run | Jobs `Python 3.11` and `Python 3.13` (ubuntu-latest): install dependencies, run the unit tests of the traceability tool, the status page tool and `tools/explore_api.py`, run pytest with a JUnit file, write the traceability summary, upload the HTML report and the test results as artifacts. Job `Status page`: runs only on `main`, after the tests, and publishes the page with GitHub Pages. Job `Tool tests (observe)`: runs the unit tests of `tools/alaakita` (ubuntu-latest, Python 3.13); it is for observation only, is not a required check, and a failing test does not fail the run |
+| AlaAkita Gate | `.github/workflows/alaakita-gate.yml` | pull requests, pushes to `main`, manual run | Runs `tools/alaakita/gate.py` against the base commit and checks the change against `.alaakita/expect.txt` |
 
 `main` accepts changes only through pull requests. The required checks are `API tests / Python 3.11`, `API tests / Python 3.13` and `AlaAkita Gate / gate`. See [Reports](#reports) for the artifacts, the traceability summary and the status page.
 

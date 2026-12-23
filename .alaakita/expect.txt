@@ -8,6 +8,10 @@
 # = pytest.ini :: testpaths = tests
 #
 # While this file has no rules, submit is refused.
-# This change: record the CI result of the explore_api tests in the usage guide
-+ docs/USAGE.zh-TW.md :: API tests #113
-= docs/USAGE.zh-TW.md :: tools/test_explore_api.py
+# This change: document the manual trigger of both workflows in the READMEs
++ README.md :: started by hand
++ README.md :: weekly schedule, manual run
++ README.md :: pushes to `main`, manual run
++ README.zh-TW.md :: 手動執行
+= README.md :: Tool tests (observe)
+= README.zh-TW.md :: Tool tests (observe)
