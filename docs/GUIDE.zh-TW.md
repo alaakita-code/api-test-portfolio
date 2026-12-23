@@ -67,7 +67,7 @@ flowchart TB
   S2["2. 寫下預期變更<br/>編輯 expect.txt"]:::manual
   S3["3. 修改檔案<br/>依預期清單修改"]:::manual
   S4["4. submit：擋關通過才送出<br/>cmd_submit、local_gate"]:::auto
-  subgraph CI["GitHub 自動檢查（三項皆需通過）"]
+  subgraph CI["5. GitHub 自動檢查（三項皆需通過）"]
     K1["Python 3.11<br/>tests.yml"]:::auto
     K2["Python 3.13<br/>tests.yml"]:::auto
     K3["gate<br/>run_gate"]:::auto
