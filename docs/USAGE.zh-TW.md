@@ -589,6 +589,7 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | 2026-12-23 | 第 14 節 14.4 補記 `ship.py` 之範本與合併請求描述改為英文。其餘內容未變更 |
 | 2026-12-23 | 第 6 節 `tools/explore_api.py` 列補記單元測試；第 13 節補記 `test` 工作新增「檢查探索工具」步驟及 `tools/test_explore_api.py`；README 之 CI/CD 與 `AGENTS.md` 之測試指令配合更新。其餘內容未變更 |
 | 2026-12-23 | 第 13 節補記「檢查探索工具」步驟之 CI 驗證結果（合併請求 #33 之 API tests #113）。其餘內容未變更 |
+| 2026-12-23 | 第 14 節 `studio.py` 啟動時之終端機輸出改為遮蔽網址中之一次性通行碼（`#t=****`），通行碼僅由瀏覽器開啟之網址帶入；移除 `--no-browser` 選項，改由程式自行開啟瀏覽器，無法開啟時輸出不含通行碼之提醒；`tools/alaakita/README.zh-TW.md` 配合更新。其餘內容未變更 |
 
 ## 16. 會議室訂位服務
 
