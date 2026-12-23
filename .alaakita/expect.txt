@@ -8,6 +8,14 @@
 # = pytest.ini :: testpaths = tests
 #
 # While this file has no rules, submit is refused.
-# This change: add a dated note on the Windows run of ship.py start to the tool README
-+ tools/alaakita/README.zh-TW.md :: 同日再補記
-= docs/USAGE.zh-TW.md :: ### 14.5 執行狀況
+# This change: translate the comments of the gate configuration and workflow files to English and test them
+- .alaakita/gate.txt :: 擋關設定
+- .alaakita/required_checks.txt :: 必須出現且通過
+- .github/workflows/alaakita-gate.yml :: 需要比較基準
++ .alaakita/gate.txt :: gate settings
++ .alaakita/required_checks.txt :: must be present and pass
++ .github/workflows/alaakita-gate.yml :: needs the base commit
++ tools/alaakita/test_conventions.py :: ConfigCommentLanguage
+= .alaakita/gate.txt :: unittest discover
+= .alaakita/required_checks.txt :: Python 3.13
+= .github/workflows/alaakita-gate.yml :: gate.py --base

@@ -1,4 +1,4 @@
-# submit 時這些檢查都必須出現且通過(名稱與 Ruleset 的必要檢查一致)
+# Every check listed here must be present and pass on submit (names match the required checks of the ruleset)
 gate
 Python 3.11
 Python 3.13
