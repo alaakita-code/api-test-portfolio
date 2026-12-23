@@ -528,6 +528,7 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 
 - `ship.py start` 將 `.alaakita/expect.txt` 整份改寫為範本（僅含註解，無規則），並非僅替換「本次」區段；範本註明沒有任何規則時，`submit` 會被擋下。
 - `ship.py submit` 建立合併請求時，標題為傳入之提交訊息；描述固定為「Expected changes」、`expect.txt` 全文及「Local AlaAkita Gate: passed」，`expect.txt` 為中文時描述即為中文。本專案之合併請求描述為英文，故建立後於 GitHub 頁面手動改寫。是否調整 `ship.py` 之描述產生方式：待確認。
+- 2026-12-23 補記：`ship.py` 之範本文字改為英文；`submit` 建立合併請求時，描述中之 `expect.txt` 內容不含範本固定行，僅含該次之標題行與規則。規則之標記為中文時（例如修改中文文件），描述中仍為中文。上一項「是否調整描述產生方式」依此處理。
 
 ### 14.5 執行狀況
 
@@ -581,6 +582,7 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | 2026-12-23 | 第 14 節 14.4 補記 `ship.py start`、`submit` 之實際行為；14.5 補記 `ship.py` 於終端機直接執行之紀錄。其餘內容未變更 |
 | 2026-12-23 | 第 13 節新增「工具測試觀察工作」小節（尚未於 GitHub 執行驗證）；README 之 CI/CD 與未來改善配合更新。其餘內容未變更 |
 | 2026-12-23 | 第 13 節「工具測試觀察工作」補記驗證紀錄（PR #28 之執行結果）。其餘內容未變更 |
+| 2026-12-23 | 第 14 節 14.4 補記 `ship.py` 之範本與合併請求描述改為英文。其餘內容未變更 |
 
 ## 16. 會議室訂位服務
 

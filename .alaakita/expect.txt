@@ -1,16 +1,19 @@
-# 這次改動的預期(先寫這裡,再改內容)
-# + 檔案 :: 標記   修改後次數必須比修改前多
-# - 檔案 :: 標記   修改前存在、修改後必須為 0
-# = 檔案 :: 標記   修改前後都必須存在(防誤刪)
+# Expected changes for this change (write this first, then edit the files)
+# + file :: marker   the count must be higher after the change than before
+# - file :: marker   must exist before the change and be 0 after it
+# = file :: marker   must exist both before and after (guards against accidental deletion)
 #
-# 例:
-# + README.md :: 新增的那句話
+# Example:
+# + README.md :: the added sentence
 # = pytest.ini :: testpaths = tests
 #
-# 本檔沒有任何規則時,submit 會被擋下。
-# This change: add AGENTS.md with rules for coding agents and list it in the project structure of both READMEs
-+ AGENTS.md :: ## Change flow
-+ README.md :: Rules for coding agents working in this repository
-+ README.zh-TW.md :: 給程式代理使用之作業規則
-= README.md :: ## Project Structure
-= README.zh-TW.md :: ## 專案結構
+# While this file has no rules, submit is refused.
+# This change: produce English pull request descriptions from ship.py
++ tools/alaakita/ship.py :: template_lines = set(TEMPLATE.splitlines())
+- tools/alaakita/ship.py :: 這次改動的預期
+= tools/alaakita/ship.py :: def cmd_submit
++ tools/alaakita/test_ship.py :: def test_s07a_pr_body_is_english_without_template_lines
+- tools/alaakita/test_ship.py :: 先寫這裡
+- tools/alaakita/studio.py :: 本次：修改文件
++ tools/alaakita/studio.py :: # This change: edit documents
++ docs/USAGE.zh-TW.md :: 範本文字改為英文
