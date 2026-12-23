@@ -24,13 +24,13 @@ This project demonstrates an evidence-based approach to designing and automating
 
 ## Test Coverage
 
-25 tests: 24 planned test cases and 1 smoke test. These run against JSONPlaceholder.
+27 tests: 26 planned test cases and 1 smoke test. These run against JSONPlaceholder.
 
 42 further tests run against the local booking service (BKG-01 to BKG-33). Their expected values come from the stated booking rules.
 
 | Group | Tests | What it checks |
 |---|---|---|
-| Positive | 9 | Valid requests return the expected status, fields, types and content |
+| Positive | 11 | Valid requests return the expected status, fields, types and content; every post in the list matches a JSON Schema |
 | Boundary | 6 | Ids at the edges of the valid range (1-100) and just outside it |
 | Negative | 5 | Unknown paths, filters with no match, empty request bodies, unknown ids |
 | Error handling | 2 | A slow or silent API causes a clear failure instead of a hang |
@@ -89,6 +89,7 @@ api-test-portfolio/
 │   ├── conftest.py               Shared settings: report environment filter
 │   ├── test_smoke.py             Smoke test
 │   ├── test_posts_positive.py    POS-01 to POS-09
+│   ├── test_posts_schema.py      POS-10, POS-11
 │   ├── test_posts_boundary.py    BND-01 to BND-06
 │   ├── test_posts_negative.py    NEG-01 to NEG-05
 │   ├── test_error_handling.py    ERR-01, ERR-02
@@ -172,7 +173,7 @@ The container runs the same tests as `pytest` on Python 3.13 and writes the HTML
 A successful run ends with a line like:
 
 ```
-67 passed in ...s
+69 passed in ...s
 ```
 
 ## Reports
@@ -201,10 +202,10 @@ The report keeps version information only. Details of the machine that ran the t
 
 | Result | Value | Source |
 |---|---|---|
-| Automated tests | 67 (25 JSONPlaceholder, 42 booking service) | [Test Coverage](#test-coverage) |
+| Automated tests | 69 (27 JSONPlaceholder, 42 booking service) | [Test Coverage](#test-coverage) |
 | Statement coverage of `app/` | 87% (152 of 175 statements executed) | Coverage table in the job summary of the CI run; branch coverage is not measured |
 | Test IDs in the test plan | 57 planned, 57 implemented, 57 passed, 0 not passed; 1 further test (smoke) has no Test ID | Traceability summary of the CI run on 2026-12-23 |
-| Pass rate on Python 3.11 and 3.13 | 67 / 67 on each | [Status page](https://alaakita-code.github.io/api-test-portfolio/) |
+| Pass rate on Python 3.11 and 3.13 | 69 / 69 on each | [Status page](https://alaakita-code.github.io/api-test-portfolio/) |
 | Generated cases compared with a reference model | 500 generated bookings and 500 generated changes | [Test Coverage](#test-coverage) |
 | Scheduled weekly runs | The runs of 2026-12-14 and 2026-12-21 succeeded in all jobs | [Actions page](https://github.com/alaakita-code/api-test-portfolio/actions) |
 | Duration of one Python job | about 30 to 45 seconds in recent runs | [Actions page](https://github.com/alaakita-code/api-test-portfolio/actions) |

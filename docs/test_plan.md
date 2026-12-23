@@ -1,8 +1,8 @@
-# 測試計畫（v2.2）
+# 測試計畫（v2.4）
 
 - 被測對象：JSONPlaceholder `/posts`（REST API）
 - Base URL：`https://jsonplaceholder.typicode.com`
-- 狀態：定案。24 個測試案例之預期結果均已確定，無待確認項目。
+- 狀態：定案。26 個測試案例之預期結果均已確定，無待確認項目。
 - 預期值之依據：`docs/api_observed.md` 之觀察 2（curl）與觀察 3（瀏覽器 `fetch`）。本文件以「#」加編號表示觀察 3 之請求編號。
 - 驗證紀錄：全部 24 個測試案例及 1 個冒煙測試，已以 Python requests 於 CI（Ubuntu，Python 3.11 與 3.13）執行並通過（2026-11-14）。另於本機（Windows，Python 3.13.1）執行最終版本，25 個測試全數通過（25 passed in 24.14s，2026-11-14）。每週排程已於 2026-11-16（臺灣時間 06:56）執行，Python 3.11 與 3.13 均通過。執行結果與瀏覽器觀察一致。觀察工具（`tools/explore_api.py`）已於 2026-11-16 執行兩次（UTC 09:44:13、16:45:51），各 20 個請求，兩次之狀態碼與回應結構一致，且 20 個請求之狀態碼與結構均與本計畫相符；唯一差異見第 7 節。CI 之追溯對照（Python 3.11）結果為：計畫 24 項、已實作 24 項、通過 24 項、未通過 0 項，另有 1 個未標示 Test ID 之測試（冒煙測試）。
 - 備註：第 4.3 節所述之 `Location` 標頭，於修正前之觀察工具紀錄中未出現，原因已確認為標頭名稱之大小寫比對，詳見第 7 節。
@@ -23,6 +23,7 @@
 | v2.1 | 2026-12-10 | 第 8 節補入本機與 CI 之驗證紀錄。測試案例之內容未變更 |
 | v2.2 | 2026-12-10 | 第 8 節新增修改訂位（PUT）之 BKG-23 至 BKG-33。既有案例之內容未變更 |
 | v2.3 | 2026-12-23 | 第 7 節 `Location` 標頭之差異已確認原因並更新狀態。測試案例之內容未變更 |
+| v2.4 | 2026-12-24 | 第 3 節正向新增 POS-10 與 POS-11：以 JSON Schema（data/post_schema.json）驗證清單中每筆文章之結構，並確認該 schema 會拒絕錯誤資料；第 5 節補列新增之檔案；標題版本號原為 v2.2，與前列之 v2.3 紀錄不符，一併更正。開頭之驗證紀錄為新增前之紀錄，維持原文，其測試數量不含 POS-10 與 POS-11；新增測試之執行結果待實際執行後另行記載 |
 
 ## 1. 測試範圍
 
@@ -45,8 +46,8 @@
 
 ## 3. 測試案例
 
-共 24 個測試案例。各案例之自動化可行性（Automation Feasibility）均為「可自動化」，故不另列欄位。
-另有 1 個冒煙測試（`tests/test_smoke.py`）用於確認環境可用，不列入本表；實際執行之測試共 25 個。
+共 26 個測試案例。各案例之自動化可行性（Automation Feasibility）均為「可自動化」，故不另列欄位。
+另有 1 個冒煙測試（`tests/test_smoke.py`）用於確認環境可用，不列入本表；實際執行之測試共 27 個。
 各案例之前置條件（Precondition）相同：網路可連線至 Base URL，無須帳號或金鑰。
 
 ### 正向（Positive）
@@ -62,6 +63,8 @@
 | POS-07 | 部分更新時僅變更指定欄位 | P1 | PATCH /posts/1 | 200；title 為 `patched`；userId、id、body 維持原值 | title="patched" | #7 |
 | POS-08 | 刪除文章時回傳成功 | P1 | DELETE /posts/1 | 200；內容為 `{}` | id=1 | #8 |
 | POS-09 | 回應標頭宣告為 JSON 格式 | P2 | GET /posts/1 | `Content-Type` 為 `application/json; charset=utf-8` | id=1 | 觀察 2；觀察 3 全部 20 筆 |
+| POS-10 | 取得全部文章時每筆之結構符合 JSON Schema | P1 | GET /posts | 200；共 100 筆；各筆均符合 data/post_schema.json（欄位恰為 userId、id、title、body；型別依序為整數、整數、字串、字串）；id 恰為 1 至 100 | data/post_schema.json | #1 |
+| POS-11 | JSON Schema 能辨識結構錯誤之文章 | P1 | GET /posts/1，再於副本上逐項破壞 | 原始回應符合 schema；多一個欄位、少一個欄位、userId 為字串、id 為布林值，四種副本均不符合 schema | data/post_schema.json | #2 |
 
 ### 邊界（Boundary）
 
@@ -154,6 +157,7 @@ api-test-portfolio/
 │   ├── conftest.py
 │   ├── test_smoke.py
 │   ├── test_posts_positive.py
+│   ├── test_posts_schema.py
 │   ├── test_posts_boundary.py
 │   ├── test_posts_negative.py
 │   ├── test_error_handling.py
@@ -163,6 +167,7 @@ api-test-portfolio/
 │   └── config.py
 ├── data/
 │   ├── new_post.json
+│   ├── post_schema.json
 │   └── updated_post.json
 ├── tools/
 │   ├── explore_api.py
