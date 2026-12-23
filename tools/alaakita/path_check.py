@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-alaakita-verify 路徑檢查器 path_check.py v1.2
+alaakita-verify 路徑檢查器 path_check.py v1.3
 
 目的:攔下「看起來全綠,其實沒改到該改的地方」。
 verify.py 檢查「結果合不合格」,本檔檢查「修改是不是真的發生在預期的位置」。
@@ -17,6 +17,8 @@ verify.py 檢查「結果合不合格」,本檔檢查「修改是不是真的發
   python3 path_check.py --before-git HEAD --after 專案資料夾 --expect 預期.txt
   python3 path_check.py --before 舊檔 --after https://網址 --expect 預期.txt
   加上 --ignore ".alaakita/*" 可排除不算「真正改動」的檔案(可重複指定)
+  加上 --shrink-ignore ".alaakita/expect.txt" 可讓指定檔案不受大小檢查(P-02)約束(可重複指定)
+    用於每次改動都會整份重寫、大小本來就會變動的檔案;其他檔案的縮水照樣會被攔下
 
 預期檔格式(UTF-8,一行一條,# 開頭為註解):
   + 標記            修改後出現次數必須「多於」修改前
@@ -36,7 +38,7 @@ import os
 import subprocess
 import sys
 
-VERSION = "1.2"
+VERSION = "1.3"
 SEP = " :: "
 DEFAULT_SHRINK = 0.5  # a new version smaller than 50% of the old one is treated as an abnormal shrink (P-02)
 
@@ -231,6 +233,8 @@ def run(args):
     else:
         bad = []
         for k in after:
+            if any(fnmatch.fnmatch(k, pat) for pat in args.shrink_ignore):
+                continue
             if k in before and len(before[k]) > 0 and float(len(after[k])) / len(before[k]) < args.shrink:
                 bad.append("{0}({1:.0%})".format(k, float(len(after[k])) / len(before[k])))
         rep.add("大小檢查(P-02)", not bad, "異常縮水:" + "、".join(bad) if bad else "無檔案異常縮水")
@@ -281,6 +285,8 @@ def main(argv=None):
     p.add_argument("--expect", required=True, help="預期檔")
     p.add_argument("--ignore", action="append", default=[],
                    help="資料夾模式下,不算進「內容確實有變動」的檔案樣式,可重複指定")
+    p.add_argument("--shrink-ignore", action="append", default=[],
+                   help="資料夾模式下,不受大小檢查(P-02)約束的檔案樣式,可重複指定")
     p.add_argument("--shrink", type=float, default=DEFAULT_SHRINK, help="縮水門檻,預設 0.5")
     try:
         args = p.parse_args(argv)

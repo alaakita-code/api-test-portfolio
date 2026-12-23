@@ -142,6 +142,18 @@ class GateCase(unittest.TestCase):
         code, out = self.gate(self.base)
         self.assertEqual(code, 1, out)
 
+    def test_g14_rewritten_expect_file_may_be_smaller(self):
+        """The expectation file is rewritten on every change; a much shorter one must not trip the size check"""
+        self.w(".alaakita/expect.txt", u"= dist/index.html :: function svgRoad(\n" * 20)
+        self.commit("long expect")
+        base2 = self.git("rev-parse", "HEAD").strip()
+        self.w("dist/index.html", NEW_HTML)
+        self.w(".alaakita/expect.txt", EXPECT)
+        self.commit("add arch")
+        code, out = self.gate(base2)
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("異常縮水", out)
+
     def test_g12_unknown_base_blocks(self):
         code, out = self.gate("1234567890abcdef1234567890abcdef12345678")
         self.assertEqual(code, 1, out)
