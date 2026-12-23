@@ -114,7 +114,8 @@ def run_gate(root, base, config_rel, verify_py, path_py):
                 rows.append(("path", base[:12], "失敗", "找不到比較基準 commit(checkout 需 fetch-depth: 0)"))
             else:
                 code, out = sh([py, "-I", path_py, "--before-git", base, "--after", root,
-                                "--expect", exp, "--ignore", ".alaakita/*"], root)
+                                "--expect", exp, "--ignore", ".alaakita/*",
+                                "--shrink-ignore", ".alaakita/expect.txt"], root)
                 rows.append(("path", "對照 " + base[:12], "通過" if code == 0 else "失敗",
                              "exit {0}".format(code)))
                 if code != 0:

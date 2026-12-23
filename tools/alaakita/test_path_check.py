@@ -162,6 +162,37 @@ class TreeMode(Base):
         self.assertEqual(code, 1, out)
         self.assertIn("沒有任何檔案變動", out)
 
+    def _shrink_args(self, extra):
+        return ["--before", os.path.join(self.d, "old"), "--after", os.path.join(self.d, "new"),
+                "--expect", self.w("expect.txt", "+ src/index.js :: route('/b')\n"),
+                "--ignore", ".alaakita/*"] + extra
+
+    def _shrink_trees(self):
+        self.make("old", "route('/a');\n", "old();\n")
+        self.make("new", "route('/a');\nroute('/b');\n", "old();\n")
+        self.w("old/.alaakita/expect.txt", "= src/index.js :: route('/a')\n" * 20)
+        self.w("new/.alaakita/expect.txt", "+ src/index.js :: route('/b')\n")
+        self.w("old/.alaakita/gate.txt", "test    python -c \"print('ok')\"\n" * 20)
+        self.w("new/.alaakita/gate.txt", "test    python -c \"print('ok')\"\n")
+
+    def test_t19_shrink_ignore_skips_the_listed_file(self):
+        """The expectation file is rewritten on every change, so its size may drop below the threshold"""
+        self._shrink_trees()
+        self.w("new/.alaakita/gate.txt", "test    python -c \"print('ok')\"\n" * 20)
+        code, out = run(*self._shrink_args([]))
+        self.assertEqual(code, 1, out)
+        self.assertIn("異常縮水:.alaakita/expect.txt", out)
+        code, out = run(*self._shrink_args(["--shrink-ignore", ".alaakita/expect.txt"]))
+        self.assertEqual(code, 0, out)
+
+    def test_t20_shrink_ignore_does_not_hide_other_files(self):
+        """Only the listed file is exempt: a shrunken gate configuration is still caught"""
+        self._shrink_trees()
+        code, out = run(*self._shrink_args(["--shrink-ignore", ".alaakita/expect.txt"]))
+        self.assertEqual(code, 1, out)
+        self.assertIn("異常縮水:.alaakita/gate.txt", out)
+        self.assertNotIn(".alaakita/expect.txt(", out)
+
     def test_t18_git_ignored_files_are_not_changes(self):
         """v1.2:被 .gitignore 排除的檔案(報告、虛擬環境)不算改動,也不讀取"""
         repo = os.path.join(self.d, "repo")
