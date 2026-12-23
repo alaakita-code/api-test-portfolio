@@ -159,6 +159,7 @@ All variables are optional.
 | Run all tests | `.\.venv\Scripts\python.exe -m pytest` |
 | Run all tests in a container | `docker build -t api-test-portfolio .` then `docker run --rm -v "${PWD}\reports:/work/reports" api-test-portfolio` |
 | Run the booking tests only | `.\.venv\Scripts\python.exe -m pytest tests/test_booking_api.py tests/test_booking_rules.py tests/test_booking_db.py` |
+| Run only the tests that need no internet | `.\.venv\Scripts\python.exe -m pytest -m "not external"` |
 | Start the booking service by hand | `.\.venv\Scripts\python.exe -m app.booking_server --port 8000` |
 | Run the smoke test only | `.\.venv\Scripts\python.exe -m pytest -m smoke` |
 | Run one file | `.\.venv\Scripts\python.exe -m pytest tests/test_posts_positive.py` |

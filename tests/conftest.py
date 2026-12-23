@@ -87,6 +87,24 @@ def pytest_sessionfinish(session, exitstatus):
     filter_report_environment(metadata, keep_full=full_environment_requested())
 
 
+LAYER_MARKERS = ("external", "booking")
+
+
+@pytest.hookimpl(tryfirst=True)
+def pytest_collection_modifyitems(config, items):
+    """Stop the run if a test does not say which layer it belongs to."""
+    unmarked = [
+        item.nodeid
+        for item in items
+        if not any(item.get_closest_marker(name) for name in LAYER_MARKERS)
+    ]
+    if unmarked:
+        raise pytest.UsageError(
+            "Tests without a layer marker (external or booking): "
+            + ", ".join(unmarked)
+        )
+
+
 @pytest.fixture
 def booking_server(tmp_path):
     """A booking service with its own empty database, one per test."""

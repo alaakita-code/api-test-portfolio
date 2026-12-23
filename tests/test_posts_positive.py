@@ -14,7 +14,11 @@ Usage (run only this file):
 import json
 from pathlib import Path
 
+import pytest
+
 from utils.api_client import send_request
+
+pytestmark = pytest.mark.external
 
 # Resolve data/ from this file's location so the tests work from any
 # working directory.

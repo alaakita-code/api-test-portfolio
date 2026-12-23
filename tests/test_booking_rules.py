@@ -10,7 +10,11 @@ Usage (run only this file):
 
 import random
 
+import pytest
+
 from app.booking_service import BookingError, BookingStore
+
+pytestmark = pytest.mark.booking
 
 SEED = 20261210  # fixed, so a failure can be reproduced
 

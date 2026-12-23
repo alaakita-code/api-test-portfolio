@@ -12,7 +12,11 @@ Usage (run only this file):
     .\\.venv\\Scripts\\python.exe -m pytest tests/test_posts_negative.py
 """
 
+import pytest
+
 from utils.api_client import send_request
+
+pytestmark = pytest.mark.external
 
 
 def test_get_unknown_path_returns_404_and_empty_object():

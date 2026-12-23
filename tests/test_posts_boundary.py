@@ -15,6 +15,8 @@ import pytest
 
 from utils.api_client import send_request
 
+pytestmark = pytest.mark.external
+
 
 def test_get_post_with_lowest_valid_id_returns_200_and_that_post():
     """BND-01 (P1): id 1 is the first valid post."""
