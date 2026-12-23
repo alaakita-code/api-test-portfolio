@@ -1,3 +1,13 @@
+# Expected changes for this change (write this first, then edit the files)
+# + file :: marker   the count must be higher after the change than before
+# - file :: marker   must exist before the change and be 0 after it
+# = file :: marker   must exist both before and after (guards against accidental deletion)
+#
+# Example:
+# + README.md :: the added sentence
+# = pytest.ini :: testpaths = tests
+#
+# While this file has no rules, submit is refused.
 # This change: measure statement coverage of app/ in CI and report it in the READMEs
 + requirements.txt :: pytest-cov==7.1.0
 + .github/workflows/tests.yml :: --cov=app
