@@ -239,5 +239,67 @@ class Masking(StudioCase):
         self.assertNotIn("someone", out.lower())
 
 
+class StartupOutput(unittest.TestCase):
+    """main() must not write the one-time passcode to the console."""
+
+    def test_startup_output_has_no_passcode(self):
+        from unittest import mock
+        import contextlib
+
+        secret = "startup-secret-654321"
+        d = tempfile.mkdtemp(prefix="studio_start_")
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+        subprocess.run(["git", "init", "-q", d], check=True)
+        os.makedirs(os.path.join(d, ".alaakita"))
+        with io.open(os.path.join(d, ".alaakita", "gate.txt"), "w", encoding="utf-8") as f:
+            f.write(u"# empty\n")
+
+        class FakeServer(object):
+            def __init__(self, *args, **kwargs):
+                pass
+
+            def serve_forever(self):
+                raise KeyboardInterrupt
+
+        class ImmediateTimer(object):
+            def __init__(self, interval, function):
+                self.function = function
+
+            def start(self):
+                self.function()
+
+        opened = []
+        out = io.StringIO()
+        cwd = os.getcwd()
+        os.chdir(d)
+        self.addCleanup(os.chdir, cwd)
+        with mock.patch.object(studio.secrets, "token_urlsafe", return_value=secret), \
+                mock.patch.object(studio, "Studio", lambda root, token: object()), \
+                mock.patch.object(studio, "make_handler", lambda *a, **k: None), \
+                mock.patch.object(studio, "ThreadingHTTPServer", FakeServer), \
+                mock.patch.object(studio.threading, "Timer", ImmediateTimer), \
+                mock.patch.object(studio.webbrowser, "open", lambda url: opened.append(url) or True), \
+                mock.patch.object(studio.doctor, "_fix_console", lambda: None), \
+                mock.patch.object(studio.doctor, "set_root", lambda root: None), \
+                contextlib.redirect_stdout(out):
+            code = studio.main(["--port", "0"])
+        self.assertEqual(code, 0)
+        self.assertNotIn(secret, out.getvalue())
+        self.assertIn("#t=****", out.getvalue())
+        self.assertEqual(len(opened), 1)
+        self.assertIn("#t=" + secret, opened[0])
+
+    def test_failed_browser_start_prints_no_passcode(self):
+        from unittest import mock
+        import contextlib
+
+        out = io.StringIO()
+        with mock.patch.object(studio.webbrowser, "open", lambda url: False), \
+                contextlib.redirect_stdout(out):
+            studio.open_browser("http://127.0.0.1:1/#t=secret-value")
+        self.assertIn("[", out.getvalue())
+        self.assertNotIn("secret-value", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

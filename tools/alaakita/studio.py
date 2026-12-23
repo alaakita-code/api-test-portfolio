@@ -5,7 +5,7 @@ AlaAkita 變更工作室 studio.py v1.0 — 一個本機網頁，把改動流程
 
 用法(在 repo 根目錄):
   python tools/alaakita/studio.py            啟動並自動打開瀏覽器
-  python tools/alaakita/studio.py --no-browser --port 8765
+  python tools/alaakita/studio.py --port 8765   指定連接埠
 
 設計原則：
   - 只在本機：綁定 127.0.0.1，網址帶一次性通行碼，其他網站無法呼叫
@@ -285,11 +285,16 @@ def make_handler(studio, port):
     return H
 
 
+def open_browser(url):
+    """Open the URL in the default browser; the message never includes the passcode."""
+    if not webbrowser.open(url):
+        print("[提醒] 無法自動開啟瀏覽器；通行碼不會顯示，請確認預設瀏覽器後重新啟動")
+
+
 def main(argv=None):
     doctor._fix_console()
     p = argparse.ArgumentParser(description="AlaAkita 變更工作室")
     p.add_argument("--port", type=int, default=8765)
-    p.add_argument("--no-browser", action="store_true")
     a = p.parse_args(argv)
     r = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
     root = r.stdout.strip()
@@ -305,10 +310,9 @@ def main(argv=None):
         print("[停止] 連接埠 {0} 已被使用，請改用 --port 其他號碼".format(a.port))
         return 2
     url = "http://127.0.0.1:{0}/#t={1}".format(a.port, token)
-    print("變更工作室已啟動：{0}".format(url))
-    print("(網址含一次性通行碼，只在這台電腦有效;按 Ctrl+C 結束)")
-    if not a.no_browser:
-        threading.Timer(0.6, lambda: webbrowser.open(url)).start()
+    print("變更工作室已啟動：http://127.0.0.1:{0}/#t=****".format(a.port))
+    print("(通行碼不顯示在終端機，由瀏覽器自動帶入，只在這台電腦有效;按 Ctrl+C 結束)")
+    threading.Timer(0.6, lambda: open_browser(url)).start()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
