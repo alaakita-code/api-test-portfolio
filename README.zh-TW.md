@@ -114,6 +114,7 @@ api-test-portfolio/
 │   ├── overview_v2.png           前一版，保留備查（54 個測試）
 │   ├── overview.png              更早版本，保留備查（25 個測試）
 │   └── USAGE.zh-TW.md            使用手冊（繁體中文）
+├── AGENTS.md                     給程式代理使用之作業規則
 ├── pytest.ini
 └── requirements.txt
 ```
