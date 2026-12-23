@@ -8,14 +8,13 @@
 # = pytest.ini :: testpaths = tests
 #
 # While this file has no rules, submit is refused.
-# This change: replace the README overview diagram with v4 (69 tests) and keep v3 for reference
-+ README.md :: overview_v4.png
-- README.md :: 67 automated tests
-+ README.md :: 69 automated tests
-+ README.md :: Earlier version, kept for reference (67 tests)
-= README.md :: overview_v3.png
-+ README.zh-TW.md :: overview_v4.png
-- README.zh-TW.md :: 67 個自動化測試
-+ README.zh-TW.md :: 69 個自動化測試
-+ README.zh-TW.md :: 前一版，保留備查（67 個測試）
-= README.zh-TW.md :: overview_v3.png
+# This change: add the submit flow diagram and a troubleshooting chapter to the project guide
++ docs/GUIDE.zh-TW.md :: ### submit 的內部順序
++ docs/GUIDE.zh-TW.md :: ## 十、疑難排解
++ docs/GUIDE.zh-TW.md :: ### 已踩過的情形
++ docs/GUIDE.zh-TW.md :: ### 特殊狀況
++ docs/GUIDE.zh-TW.md :: ## 十一、變更紀錄
++ docs/GUIDE.zh-TW.md :: 版本 1.1（2026-12-24）
+- docs/GUIDE.zh-TW.md :: 版本 1.0（2026-12-23）
+= docs/GUIDE.zh-TW.md :: ## 九、名詞
+= docs/GUIDE.zh-TW.md :: ## 四、一次變更如何進行

@@ -1,6 +1,6 @@
 # 專案導覽
 
-版本 1.0（2026-12-23）。本文件說明本儲存庫的組成與運作方式。細節見 `README.md` 與 `docs/USAGE.zh-TW.md`。文件內不列會隨變更而改變的測試數量，數量以最近一次 CI 結果為準。
+版本 1.1（2026-12-24）。本文件說明本儲存庫的組成與運作方式。細節見 `README.md` 與 `docs/USAGE.zh-TW.md`。文件內不列會隨變更而改變的測試數量，數量以最近一次 CI 結果為準。
 
 ## 一、概要
 
@@ -98,6 +98,35 @@ flowchart TB
 
 `studio.py` 將 start、submit、finish 做成本機網頁，功能相同，沒有合併按鈕。
 
+### submit 的內部順序
+
+`submit` 依序做四件事。第 1 步未通過時停止，不會 commit 與推送；第 4 步有檢查失敗時，修正後再執行一次 `submit`，會沿用同一個合併請求。失敗後的判斷與處理見第十章。
+
+```mermaid
+flowchart TB
+  P0["ship.py submit<br/>cmd_submit"]:::plain
+  P1["1. 本機擋關<br/>local_gate → run_gate"]:::auto
+  P1X["不通過：停止<br/>沒有 commit、沒有推送"]:::stop
+  P2["2. commit 並推送<br/>git add -A、commit、push"]:::auto
+  P3["3. 建立合併請求<br/>內文帶入 expect.txt 規則"]:::auto
+  P4["4. 等待 GitHub 檢查<br/>poll_checks"]:::auto
+  P4X["有檢查失敗<br/>修正後再執行 submit"]:::stop
+  P5["5. 人工合併，再執行 finish<br/>cmd_finish"]:::manual
+  P0 --> P1
+  P1 --> P2
+  P1 -->|"失敗"| P1X
+  P2 --> P3
+  P3 --> P4
+  P4 -->|"失敗"| P4X
+  P4 --> P5
+  classDef plain fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+  classDef auto fill:#E1F5EE,stroke:#0F6E56,color:#085041
+  classDef manual fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+  classDef stop fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+```
+
+青色為自動執行，紫色為人工操作，紅色為停止或失敗。
+
 ## 五、檢查與合併規則
 
 | 檢查 | 來源 | 內容 | 必要 |
@@ -148,3 +177,116 @@ flowchart TB
 | 必要檢查 | 未通過就不能合併的檢查 |
 | 觀察工作 | 只記錄結果、不阻擋合併的工作 |
 | 冒煙測試 | 快速確認基本功能可用的測試 |
+| 合併請求（Pull Request，PR） | 在 GitHub 上提出的合併申請，檢查結果與合併按鈕都在該頁面 |
+| 分支 | 與 `main` 分開的修改線；每一筆變更各開一條，合併後刪除 |
+
+## 十、疑難排解
+
+本章整理 `submit` 過程中出現的失敗與提醒。測試失敗的分類見 `docs/USAGE.zh-TW.md` 第 8 節與 13.3，本章只處理「提交流程」本身。
+
+### 失敗後的處理順序
+
+```mermaid
+flowchart TB
+  F0["submit 顯示失敗<br/>看訊息開頭是 [1/4] 還是 [4/4]"]:::plain
+  F1["[1/4] 本機擋關失敗<br/>沒有 commit、沒有推送"]:::stop
+  F2["[4/4] GitHub 檢查失敗<br/>已推送，合併請求已建立"]:::stop
+  F3["看標示失敗的那一列<br/>路徑檢查或測試指令"]:::manual
+  F4["點「失敗詳情」連結<br/>開啟 Actions 的紀錄"]:::manual
+  F5["找出原因，修正檔案<br/>特殊情形見「特殊狀況」"]:::manual
+  F6["再執行一次 submit<br/>沿用同一個合併請求"]:::auto
+  F0 --> F1 & F2
+  F1 --> F3
+  F2 --> F4
+  F3 --> F5
+  F4 --> F5
+  F5 --> F6
+  F6 -->|"仍失敗"| F0
+  classDef plain fill:#EFEFEF,stroke:#5E5E5E,color:#2C2C2C
+  classDef auto fill:#E1F5EE,stroke:#0F6E56,color:#085041
+  classDef manual fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+  classDef stop fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+```
+
+重新送出時，在專案根目錄執行與第一次相同的指令即可（提交訊息可沿用）：
+
+```
+.\.venv\Scripts\python.exe tools/alaakita/ship.py submit "<提交訊息>"
+```
+
+「失敗詳情」連結會印在 `submit` 的輸出中，複製到瀏覽器開啟。
+
+一般的失敗依下列各表處理。由環境或檢查本身造成、無法依一般方式處理者，列於本章「特殊狀況」，依當時的實際狀況決定處置並記錄，不視為一般流程的一部分。
+
+### 一開始就停止
+
+訊息開頭為 `[停止]`。
+
+| 訊息 | 原因 | 處理 |
+|---|---|---|
+| 找不到 GitHub CLI(gh) | 電腦沒有 `gh` | 依訊息安裝，重開 PowerShell 後執行 `gh auth login` |
+| 目前在 main，請先用 ship.py start 開分支 | 在 `main` 上直接送出 | 程式已停止，沒有提交。不要在 `main` 上提交；修改的處理方式待確認，見本章「待確認」 |
+| 請提供 commit 訊息 | 指令缺少訊息 | 例如 `submit "Update README"` |
+| 目前不在 git repo 裡 | 資料夾不對 | 回到專案根目錄 |
+| 這個 repo 沒有 .alaakita/gate.txt | 資料夾不對，或擋關設定不存在 | 確認位於專案根目錄 |
+
+### 本機擋關失敗
+
+訊息為 `[1/4]`，輸出為擋關報告，失敗的列標示 ❌。
+
+| 輸出中的字樣 | 代表什麼 | 處理 |
+|---|---|---|
+| 預期檔沒有任何規則 | `expect.txt` 仍是範本 | 先寫規則，再改檔案 |
+| 預期檔第 N 行格式錯誤、沒有標記內容 | 該行不是以 `+ `、`- `、`= ` 開頭，或後面沒有內容 | 依行號修正 |
+| 修改後找不到檔案 | 規則的檔案路徑有誤，或檔案未建立 | 核對路徑 |
+| 修改前就已存在，次數沒有增加 | 標記在修改前已存在，不能證明有改動 | 改用只會出現在本次新增內容的文字 |
+| 修改前就不存在，這條規則無法證明任何事 | `-` 規則的標記原本就沒有 | 修正或刪除該規則 |
+| 沒有任何檔案變動 | 只改了 `expect.txt`，其他檔案沒有變動 | 確認要改的檔案已存檔 |
+| 大小檢查：異常縮水 | 某個檔案縮到舊版的一半以下 | 先確認是否誤刪內容；確認屬正當縮減而檢查本身不合理時，屬特殊狀況，見「特殊狀況」 |
+| 找不到預期檔、有比較基準卻沒有預期檔 | `.alaakita/expect.txt` 不存在 | 補回 |
+| test … exit N | `gate.txt` 所列測試失敗 | 依輸出尾段修正；`cmd.exe` 無法解析 `python` 時見 `docs/USAGE.zh-TW.md` 14.3 |
+
+### 推送與 GitHub 檢查階段
+
+| 訊息 | 處理 |
+|---|---|
+| 指令失敗：git push、gh pr create | 本機擋關已通過，問題在推送或建立合併請求。程式只轉出 git 或 gh 的原文，原因待確認，依原文處理 |
+| 沿用既有 commit、沿用既有 PR、`Status page` 略過 | 正常訊息，不是問題 |
+| 逾時、缺少必要檢查 | 檢查沒有出現，不算通過。預設等待 900 秒，可由環境變數 `SHIP_TIMEOUT_SECONDS` 調整。到 Actions 頁面確認工作流程是否執行 |
+| 檢查失敗，連結為「失敗詳情」 | 開啟連結查看紀錄。`Python 3.11`、`Python 3.13` 依 `docs/USAGE.zh-TW.md` 13.3 判讀；`gate` 與本機擋關相同 |
+
+依程式碼，`submit` 在任何一項檢查失敗時都判定為未全綠，包含 `Tool tests (observe)`；GitHub 是否仍允許合併，以合併請求頁面為準，待確認。
+
+### 已踩過的情形
+
+| 情形 | 現象與處理 | 出處 |
+|---|---|---|
+| 未追蹤的檔案 | `start` 要求工作樹乾淨，未追蹤檔案也算；`git add -A` 會一併加入。要使用的外部檔案放在儲存庫之外 | USAGE 14.4 |
+| `start` 重設 `expect.txt` | 開分支後 `expect.txt` 只剩範本。要套用含 `expect.txt` 的修補檔時，先 `git restore .alaakita/expect.txt` | USAGE 14.4 |
+| `expect.txt` 規則變少 | 舊版大小檢查把每次重寫的 `expect.txt` 也納入，規則少於上一次的一半時被擋。`path_check.py` v1.3 起以 `--shrink-ignore` 排除該檔，其他檔案照常檢查 | 合併請求 #46 |
+| 分支落後 `main`，兩邊都改過 `expect.txt` | 接上最新 `main` 會衝突。改從最新 `main` 開新分支，以 `git checkout 舊分支 -- 檔案` 取回需要的檔案 | 本章 |
+| 中文亂碼 | 兩種情形。其一，設定檔含中文時，Windows 預設編碼非 UTF-8，安裝工具讀取會解碼錯誤，故 `requirements.txt`、`pytest.ini`、`.gitignore` 的註解只用英文。其二，終端機顯示中文為亂碼：`tools/alaakita` 的程式以 `_fix_console` 將自身輸出設為 UTF-8；自行撰寫的腳本需先執行 `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8`（此項為作業經驗，USAGE 未記載） | USAGE 7.3 |
+| 指令與路徑寫法 | 指令以 PowerShell 為例，皆於專案根目錄執行，並以 `.\.venv\Scripts\python.exe` 呼叫直譯器，路徑以 `.\` 起始；`submit` 的提交訊息須加引號 | USAGE 第 4 節 |
+| 送出順序 | 正確順序為 `start`、寫 `expect.txt`、改檔、`submit`、在 GitHub 合併、`finish`。合併前執行 `finish` 會停止並顯示「PR 還沒合併」；在 `main` 上執行 `submit` 或 `finish` 也會停止 | `ship.py` 的 `cmd_submit`、`cmd_finish` |
+| PATH 過長 | `cmd.exe` 無法解析 `python`，本機擋關失敗。處理：在目前的 PowerShell 視窗執行 USAGE 14.3 的去除重複指令（僅對該視窗生效，不改系統設定），再重新執行 `submit` | USAGE 14.3 |
+| 新增測試編號 | 追溯工具只認既有前綴（POS、BND、NEG、ERR、REP 加兩位數編號）；編號只出現在 `test_plan.md` 或只出現在測試其中一邊時，追溯檢查失敗。處理：兩邊補成一致 | USAGE 14.6 |
+| 本機通過、CI 失敗 | 測試隱含對環境的假設，例如網路。處理：開啟 Actions 紀錄，依 USAGE 13.3 判讀；屬連線或逾時類的失敗時，重新執行以確認 | `docs/test_plan.md` 第 4 節 ERR-01 修訂紀錄 |
+| `Status page` 部署失敗 | 發布步驟偶發失敗，次一次推送後恢復。不重新執行較舊的執行紀錄，因為會以較舊結果覆蓋較新頁面 | USAGE 13 節「狀態頁」 |
+
+### 特殊狀況
+
+下列情形不屬於一般流程：由環境因素（例如網路、編碼、工具版本）造成，或檢查結果與實際內容不符，無法依上列各表處理。處置依當時的實際狀況決定，不預設固定做法；處理後將原因與做法記錄於變更說明。
+
+### 待確認
+
+- 第三方 API 暫時無法連線造成的紅燈，USAGE 8.2 與 13.3 的處置為重新執行確認；在 GitHub 畫面上重新執行的操作位置尚未記錄。
+- `Tool tests (observe)` 失敗時，合併請求是否仍可合併，尚未實際觀察。
+- `git push`、`gh pr create` 失敗的常見原因尚未遇過，未列入。
+- 在 `main` 上已經修改檔案才執行 `submit` 被停止時，如何把修改移到新分支並接回 `start` 流程，尚未實際操作。
+
+## 十一、變更紀錄
+
+| 版本 | 日期 | 內容 |
+|---|---|---|
+| 1.0 | 2026-12-23 | 初版 |
+| 1.1 | 2026-12-24 | 第四章新增 submit 的內部順序；新增第十章疑難排解與本章；第九章新增「合併請求」「分支」 |
