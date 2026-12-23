@@ -8,12 +8,14 @@
 # = pytest.ini :: testpaths = tests
 #
 # While this file has no rules, submit is refused.
-# This change: let the size check skip the expectation file, which is rewritten on every change
-+ tools/alaakita/path_check.py :: --shrink-ignore
-+ tools/alaakita/path_check.py :: path_check.py v1.3
-- tools/alaakita/path_check.py :: path_check.py v1.2
-= tools/alaakita/path_check.py :: DEFAULT_SHRINK = 0.5
-+ tools/alaakita/gate.py :: --shrink-ignore
-+ tools/alaakita/test_path_check.py :: test_t19_shrink_ignore_skips_the_listed_file
-+ tools/alaakita/test_path_check.py :: test_t20_shrink_ignore_does_not_hide_other_files
-+ tools/alaakita/test_gate.py :: test_g14_rewritten_expect_file_may_be_smaller
+# This change: replace the README overview diagram with v4 (69 tests) and keep v3 for reference
++ README.md :: overview_v4.png
+- README.md :: 67 automated tests
++ README.md :: 69 automated tests
++ README.md :: Earlier version, kept for reference (67 tests)
+= README.md :: overview_v3.png
++ README.zh-TW.md :: overview_v4.png
+- README.zh-TW.md :: 67 個自動化測試
++ README.zh-TW.md :: 69 個自動化測試
++ README.zh-TW.md :: 前一版，保留備查（67 個測試）
+= README.zh-TW.md :: overview_v3.png

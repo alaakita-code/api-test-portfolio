@@ -5,7 +5,7 @@
 
 最近一次測試結果：[狀態頁](https://alaakita-code.github.io/api-test-portfolio/)
 
-![專案概覽：兩個被測對象共 67 個自動化測試、追溯對照，並於 Python 3.11 與 3.13 以 CI 執行](docs/overview_v3.png)
+![專案概覽：兩個被測對象共 69 個自動化測試、追溯對照，並於 Python 3.11 與 3.13 以 CI 執行](docs/overview_v4.png)
 
 本專案以 pytest 與 requests 撰寫 API 自動化測試，被測對象為 [JSONPlaceholder](https://jsonplaceholder.typicode.com) 之 `/posts` 資源。各項預期值皆可追溯至對實際 API 之觀察紀錄。
 
@@ -112,7 +112,8 @@ api-test-portfolio/
 │   ├── api_observed.md           初次記錄之 API 回應
 │   ├── api_notes.md              探索摘要與已知限制
 │   ├── observations/             附時間戳記之觀察紀錄與索引
-│   ├── overview_v3.png           README 所示之概覽圖
+│   ├── overview_v4.png           README 所示之概覽圖
+│   ├── overview_v3.png           前一版，保留備查（67 個測試）
 │   ├── overview_v2.png           前一版，保留備查（54 個測試）
 │   ├── overview.png              更早版本，保留備查（25 個測試）
 │   ├── GUIDE.zh-TW.md            專案導覽（繁體中文）
