@@ -8,12 +8,6 @@
 # = pytest.ini :: testpaths = tests
 #
 # While this file has no rules, submit is refused.
-# This change: add unit tests for tools/explore_api.py and run them in CI
-+ tools/test_explore_api.py :: class FindChangesTests
-+ .github/workflows/tests.yml :: Check the exploration tool
-+ README.md :: the status page tool and
-+ README.zh-TW.md :: tools/explore_api.py
-+ AGENTS.md :: Exploration tool tests
-+ docs/USAGE.zh-TW.md :: tools/test_explore_api.py
-= tools/explore_api.py :: def find_changes
-= .github/workflows/tests.yml :: Tool tests (observe)
+# This change: record the CI result of the explore_api tests in the usage guide
++ docs/USAGE.zh-TW.md :: API tests #113
+= docs/USAGE.zh-TW.md :: tools/test_explore_api.py
