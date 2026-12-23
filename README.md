@@ -102,6 +102,7 @@ api-test-portfolio/
 ├── data/                         Test data
 ├── tools/
 │   ├── explore_api.py            Observation tool: records real API responses
+│   ├── test_explore_api.py       Unit tests of explore_api.py
 │   ├── traceability/             Test ID comparison between the test plan and the tests
 │   ├── status_page/              Builds the test status page published with GitHub Pages
 │   └── alaakita/                 AlaAkita Gate, change studio, ship flow, environment check, repeated-error counter
@@ -113,6 +114,7 @@ api-test-portfolio/
 │   ├── overview_v3.png           Overview diagram shown in the README
 │   ├── overview_v2.png           Earlier version, kept for reference (54 tests)
 │   ├── overview.png              Earlier version, kept for reference (25 tests)
+│   ├── GUIDE.zh-TW.md            Project guide (Traditional Chinese)
 │   └── USAGE.zh-TW.md            User manual (Traditional Chinese)
 ├── AGENTS.md                     Rules for coding agents working in this repository
 ├── pytest.ini
@@ -187,7 +189,7 @@ The report keeps version information only. Details of the machine that ran the t
 | API tests | `.github/workflows/tests.yml` | every push, every pull request, weekly schedule, manual run | Jobs `Python 3.11` and `Python 3.13` (ubuntu-latest): install dependencies, run the unit tests of the traceability tool, the status page tool and `tools/explore_api.py`, run pytest with a JUnit file, write the traceability summary, upload the HTML report and the test results as artifacts. Job `Status page`: runs only on `main`, after the tests, and publishes the page with GitHub Pages. Job `Tool tests (observe)`: runs the unit tests of `tools/alaakita` (ubuntu-latest, Python 3.13); it is for observation only, is not a required check, and a failing test does not fail the run |
 | AlaAkita Gate | `.github/workflows/alaakita-gate.yml` | pull requests, pushes to `main`, manual run | Runs `tools/alaakita/gate.py` against the base commit and checks the change against `.alaakita/expect.txt` |
 
-`main` accepts changes only through pull requests. The required checks are `API tests / Python 3.11`, `API tests / Python 3.13` and `AlaAkita Gate / gate`. See [Reports](#reports) for the artifacts, the traceability summary and the status page.
+`main` accepts changes only through pull requests. The required checks are `API tests / Python 3.11`, `API tests / Python 3.13` and `AlaAkita Gate / gate`. See [Reports](#reports) for the artifacts, the traceability summary and the status page. For how a change moves from a branch to `main`, see the [project guide](docs/GUIDE.zh-TW.md) (Traditional Chinese).
 
 ## Results
 
@@ -246,6 +248,7 @@ Candidates. None of them is scheduled.
 
 ## Documentation
 
+- [Project guide (Traditional Chinese)](docs/GUIDE.zh-TW.md)
 - [Test plan](docs/test_plan.md)
 - [User manual (Traditional Chinese)](docs/USAGE.zh-TW.md)
 - [API exploration notes](docs/api_notes.md)

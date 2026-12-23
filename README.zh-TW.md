@@ -102,6 +102,7 @@ api-test-portfolio/
 ├── data/                         測試資料
 ├── tools/
 │   ├── explore_api.py            觀察工具：記錄實際 API 回應
+│   ├── test_explore_api.py       explore_api.py 之單元測試
 │   ├── traceability/             比對測試計畫與測試之 Test ID
 │   ├── status_page/              產生以 GitHub Pages 發布之測試狀態頁
 │   └── alaakita/                 AlaAkita 擋關、變更工作室、發布流程、環境檢查、重複錯誤計數器
@@ -113,6 +114,7 @@ api-test-portfolio/
 │   ├── overview_v3.png           README 所示之概覽圖
 │   ├── overview_v2.png           前一版，保留備查（54 個測試）
 │   ├── overview.png              更早版本，保留備查（25 個測試）
+│   ├── GUIDE.zh-TW.md            專案導覽（繁體中文）
 │   └── USAGE.zh-TW.md            使用手冊（繁體中文）
 ├── AGENTS.md                     給程式代理使用之作業規則
 ├── pytest.ini
@@ -124,7 +126,20 @@ api-test-portfolio/
 - Python 3.11 或更新版本
 - 可連線至 `https://jsonplaceholder.typicode.com`
 
+本專案無須帳號或金鑰；SQLite 為 Python 內建，無須另設資料庫伺服器。
+
 訂位測試僅使用本機，無須網路。
+
+## 安裝
+
+指令以 Windows PowerShell 為例，於專案根目錄執行。
+
+```
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+於 macOS 或 Linux，請以 `.venv/bin/python` 取代 `.\.venv\Scripts\python.exe`。
 
 ## 環境變數
 
@@ -137,23 +152,22 @@ api-test-portfolio/
 
 ## 快速開始
 
-指令以 Windows PowerShell 為例，於專案根目錄執行。
-
-```
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pytest
-```
+| 目的 | 指令 |
+|---|---|
+| 執行全部測試 | `.\.venv\Scripts\python.exe -m pytest` |
+| 僅執行訂位測試 | `.\.venv\Scripts\python.exe -m pytest tests/test_booking_api.py tests/test_booking_rules.py tests/test_booking_db.py` |
+| 手動啟動訂位服務 | `.\.venv\Scripts\python.exe -m app.booking_server --port 8000` |
+| 僅執行冒煙測試 | `.\.venv\Scripts\python.exe -m pytest -m smoke` |
+| 執行單一檔案 | `.\.venv\Scripts\python.exe -m pytest tests/test_posts_positive.py` |
+| 記錄目前 API 行為 | `.\.venv\Scripts\python.exe tools/explore_api.py` |
+| 比對測試計畫與測試之 Test ID | `.\.venv\Scripts\python.exe tools/traceability/trace_summary.py` |
+| 執行追溯工具之單元測試 | `.\.venv\Scripts\python.exe -m unittest discover -s tools/traceability -p "test_*.py"` |
 
 全部通過時，最後一行之格式如下：
 
 ```
 67 passed in ...s
 ```
-
-本專案無須帳號或金鑰；SQLite 為 Python 內建，無須另設資料庫伺服器。訂位測試僅使用本機，無須網路。
-
-手動啟動訂位服務：`.\.venv\Scripts\python.exe -m app.booking_server --port 8000`
 
 ## 測試報告
 
@@ -175,7 +189,7 @@ python -m venv .venv
 | API tests | `.github/workflows/tests.yml` | 每次推送、每次合併請求、每週排程、手動執行 | 工作 `Python 3.11` 與 `Python 3.13`（ubuntu-latest）：安裝相依套件、執行追溯工具、狀態頁工具與 `tools/explore_api.py` 之單元測試、以 JUnit 檔執行 pytest、寫入追溯摘要、上傳 HTML 報告與測試結果。工作 `Status page`：僅於 `main` 在測試之後執行，並以 GitHub Pages 發布狀態頁。工作 `Tool tests (observe)`：於 ubuntu-latest、Python 3.13 執行 `tools/alaakita` 之單元測試；僅供觀察，非必要檢查，測試失敗不使整體流程失敗 |
 | AlaAkita Gate | `.github/workflows/alaakita-gate.yml` | 合併請求、推送至 `main` 與手動執行 | 以基底提交為準執行 `tools/alaakita/gate.py`，並將變更與 `.alaakita/expect.txt` 比對 |
 
-`main` 僅接受經合併請求之變更。必要檢查為 `API tests / Python 3.11`、`API tests / Python 3.13` 及 `AlaAkita Gate / gate`。檔案、追溯摘要與狀態頁見[測試報告](#測試報告)。
+`main` 僅接受經合併請求之變更。必要檢查為 `API tests / Python 3.11`、`API tests / Python 3.13` 及 `AlaAkita Gate / gate`。檔案、追溯摘要與狀態頁見[測試報告](#測試報告)。變更如何由分支進入 `main`，見[專案導覽](docs/GUIDE.zh-TW.md)。
 
 ## 成果
 
@@ -234,6 +248,7 @@ JSONPlaceholder：
 
 ## 文件
 
+- [專案導覽](docs/GUIDE.zh-TW.md)：三層結構、目錄用途、變更流程與對外說明要點
 - [使用手冊](docs/USAGE.zh-TW.md)：安裝、執行、設定、失敗分析流程、維護、持續整合與程式碼導讀
 - [測試計畫](docs/test_plan.md)：範圍、優先級、測試案例及其依據
 - [API 探索筆記](docs/api_notes.md)：探索摘要與已知限制

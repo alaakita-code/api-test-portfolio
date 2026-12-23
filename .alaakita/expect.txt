@@ -8,11 +8,12 @@
 # = pytest.ini :: testpaths = tests
 #
 # While this file has no rules, submit is refused.
-# This change: add the project guide document
-+ docs/GUIDE.zh-TW.md :: # 專案導覽
-+ docs/GUIDE.zh-TW.md :: ## 二、三層結構
-+ docs/GUIDE.zh-TW.md :: ## 四、一次變更如何進行
-+ docs/GUIDE.zh-TW.md :: ## 八、限制與尚未執行
-+ docs/GUIDE.zh-TW.md :: cmd_submit
+# This change: link the project guide in both READMEs and align the setup sections of the Chinese README
++ README.md :: GUIDE.zh-TW.md
++ README.md :: test_explore_api.py
++ README.zh-TW.md :: GUIDE.zh-TW.md
++ README.zh-TW.md :: test_explore_api.py
++ README.zh-TW.md :: ## 安裝
 = README.md :: ## Project Structure
-= docs/USAGE.zh-TW.md :: ### 14.5 執行狀況
+= README.zh-TW.md :: ## 環境變數
+= README.zh-TW.md :: ## 快速開始
