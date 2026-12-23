@@ -8,7 +8,8 @@
 # = pytest.ini :: testpaths = tests
 #
 # 本檔沒有任何規則時,submit 會被擋下。
-# 本次:USAGE 第 13 節補記狀態頁之暫時性失敗(#78)與處置原則
-+ docs/USAGE.zh-TW.md :: 發布步驟之暫時性失敗
-+ docs/USAGE.zh-TW.md :: #78 之 `Status page` 暫時性失敗
-= docs/USAGE.zh-TW.md :: ### 狀態頁（2026-12-10 新增）
+# 本次:USAGE 14.4 與 14.5 補記 ship.py 之實際行為與執行紀錄
++ docs/USAGE.zh-TW.md :: 2026-12-23 補記（直接於終端機執行之觀察）
++ docs/USAGE.zh-TW.md :: 於終端機直接執行一次，成功
++ docs/USAGE.zh-TW.md :: 14.5 補記 `ship.py` 於終端機直接執行之紀錄
+= docs/USAGE.zh-TW.md :: ### 14.4 提交流程腳本與變更工作室
