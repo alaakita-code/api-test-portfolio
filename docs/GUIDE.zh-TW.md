@@ -1,6 +1,6 @@
 # 專案導覽
 
-版本 1.1（2026-12-24）。本文件說明本儲存庫的組成與運作方式。細節見 `README.md` 與 `docs/USAGE.zh-TW.md`。文件內不列會隨變更而改變的測試數量，數量以最近一次 CI 結果為準。
+版本 1.2（2026-12-24）。本文件說明本儲存庫的組成與運作方式。細節見 `README.md` 與 `docs/USAGE.zh-TW.md`。文件內不列會隨變更而改變的測試數量，數量以最近一次 CI 結果為準。
 
 ## 一、概要
 
@@ -97,6 +97,110 @@ flowchart TB
 | `studio.py` | `main`、`Studio` 類別 |
 
 `studio.py` 將 start、submit、finish 做成本機網頁，功能相同，沒有合併按鈕。
+
+### 各步驟的操作與畫面
+
+指令皆在專案根目錄的 PowerShell 執行，以 `.\.venv\Scripts\python.exe` 呼叫直譯器（`docs/USAGE.zh-TW.md` 第 4 節）。下列畫面為實際執行的輸出；`<分支名稱>`、`<編號>` 為依情形替換的部分。
+
+**1. `start`：開分支**
+
+```
+.\.venv\Scripts\python.exe tools/alaakita/ship.py start <分支名稱>
+```
+
+分支名稱例如 `docs/readme-update`。工作樹須乾淨（未追蹤的檔案也算）。成功時顯示：
+
+```
+已從最新 main 建立分支:<分支名稱>
+下一步:
+  1. 先在 .alaakita/expect.txt 寫下這次的預期
+  2. 修改內容
+  3. python tools/alaakita/ship.py submit "commit 訊息"
+```
+
+提示中的 `python` 在本專案以 `.\.venv\Scripts\python.exe` 呼叫。此時 `.alaakita/expect.txt` 只剩範本。
+
+**2. 寫下預期變更**
+
+編輯 `.alaakita/expect.txt`，在範本註解之後寫規則，格式與意義見第六章。沒有任何規則時，`submit` 會被擋下。
+
+**3. 修改檔案**
+
+依預期清單修改。修改後可用下列指令確認範圍：
+
+```
+git status --short
+git diff --numstat
+```
+
+`git status --short` 每個修改的檔案一行（` M` 開頭表示已修改）；`git diff --numstat` 每個檔案一行，第一欄為新增行數，第二欄為刪除行數，例如 `1       1       README.md`。
+
+**4. `submit`：送出**
+
+```
+.\.venv\Scripts\python.exe tools/alaakita/ship.py submit "<英文動詞開頭的提交訊息>"
+```
+
+提交訊息須加引號。以只改文件的變更為例，成功時顯示：
+
+```
+[1/4] 本機擋關(對照 main 分岔點 <提交代碼>)
+      通過
+[2/4] commit 並推送
+      commit:3 個檔案
+[3/4] 建立或更新 PR
+      已建立:https://github.com/alaakita-code/api-test-portfolio/pull/<編號>
+[4/4] 等待 GitHub 檢查
+  ⏭️ Status page
+  ⏭️ Status page
+  ✅ Tool tests (observe)
+  ✅ Python 3.11
+  ✅ Python 3.13
+  ✅ gate
+  ✅ Tool tests (observe)
+  ✅ Python 3.11
+  ✅ Python 3.13
+
+全部通過。請到 GitHub 看 Files changed,內容正確再按 Merge pull request:
+  https://github.com/alaakita-code/api-test-portfolio/pull/<編號>
+合併後執行:python tools/alaakita/ship.py finish
+```
+
+說明：
+
+- 同一項檢查出現兩次，是因為推送與合併請求各觸發一次工作流程；`gate` 只在合併請求觸發。
+- 只改文件時，`Status page` 顯示略過（⏭️），屬正常。
+- 輸出約需數分鐘；任一步失敗時的處理見第十章。
+
+**5. GitHub 自動檢查**
+
+由 `submit` 在 [4/4] 等待，不需另外操作。必要檢查為 `Python 3.11`、`Python 3.13`、`gate`，全部通過才可合併。
+
+**6. 檢視並合併**
+
+在 `submit` 輸出的連結開啟合併請求頁面：
+
+1. 開啟 **Files changed**，確認檔案數量與內容符合預期清單。
+2. 按綠色的 **Merge pull request**，再按 **Confirm merge**。
+3. 頁面顯示紫色的 **Merged**，並顯示遠端分支已刪除。
+
+合併後，`main` 上會再跑一次 `API tests` 與 `AlaAkita Gate`，可在 Actions 頁面查看。
+
+**7. `finish`：收尾**
+
+```
+.\.venv\Scripts\python.exe tools/alaakita/ship.py finish
+git status --short
+git log --oneline -1
+```
+
+成功時顯示：
+
+```
+已收尾:回到 main 並同步,分支 <分支名稱> 已刪除。
+```
+
+`git status --short` 沒有輸出，表示工作樹乾淨；`git log --oneline -1` 顯示該次合併提交，並帶有 `(HEAD -> main, origin/main, origin/HEAD)`，表示本機與遠端 `main` 一致。
 
 ### submit 的內部順序
 
@@ -279,7 +383,7 @@ flowchart TB
 
 ### 待確認
 
-- 第三方 API 暫時無法連線造成的紅燈，USAGE 8.2 與 13.3 的處置為重新執行確認；在 GitHub 畫面上重新執行的操作位置尚未記錄。
+- 第三方 API 暫時無法連線造成的紅燈，USAGE 8.2 與 13.3 的處置為重新執行確認；在 GitHub 畫面上重新執行的操作位置尚未記錄。2026-12-24 補記：全部成功的執行頁面，右上角有「Re-run all jobs」按鈕；失敗狀態下的畫面尚未觀察。
 - `Tool tests (observe)` 失敗時，合併請求是否仍可合併，尚未實際觀察。
 - `git push`、`gh pr create` 失敗的常見原因尚未遇過，未列入。
 - 在 `main` 上已經修改檔案才執行 `submit` 被停止時，如何把修改移到新分支並接回 `start` 流程，尚未實際操作。
@@ -290,3 +394,4 @@ flowchart TB
 |---|---|---|
 | 1.0 | 2026-12-23 | 初版 |
 | 1.1 | 2026-12-24 | 第四章新增 submit 的內部順序；新增第十章疑難排解與本章；第九章新增「合併請求」「分支」 |
+| 1.2 | 2026-12-24 | 第四章新增各步驟的操作與畫面；第十章待確認補記重新執行按鈕的位置 |

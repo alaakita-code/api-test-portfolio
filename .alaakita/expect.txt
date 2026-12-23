@@ -8,14 +8,12 @@
 # = pytest.ini :: testpaths = tests
 #
 # While this file has no rules, submit is refused.
-# This change: correct the Test ID counts in the READMEs to match the latest CI run
-- README.md :: 57 planned, 57 implemented, 57 passed
-+ README.md :: 59 planned, 59 implemented, 59 passed
-- README.md :: Traceability summary of the CI run on 2026-12-23
-+ README.md :: Traceability summary of the CI run on 2026-12-24
-- README.zh-TW.md :: 規劃 57、已實作 57、通過 57
-+ README.zh-TW.md :: 規劃 59、已實作 59、通過 59
-- README.zh-TW.md :: 2026-12-23 該次 CI 執行之追溯摘要
-+ README.zh-TW.md :: 2026-12-24 該次 CI 執行之追溯摘要
-= README.md :: 69 (27 JSONPlaceholder, 42 booking service)
-= README.zh-TW.md :: 69 個（JSONPlaceholder 27 個、訂位服務 42 個）
+# This change: add the step-by-step operations and actual screens to chapter four of the project guide
++ docs/GUIDE.zh-TW.md :: ### 各步驟的操作與畫面
++ docs/GUIDE.zh-TW.md :: 版本 1.2（2026-12-24）
+- docs/GUIDE.zh-TW.md :: 版本 1.1（2026-12-24）
++ docs/GUIDE.zh-TW.md :: | 1.2 | 2026-12-24 |
++ docs/GUIDE.zh-TW.md :: Re-run all jobs
+= docs/GUIDE.zh-TW.md :: ### submit 的內部順序
+= docs/GUIDE.zh-TW.md :: ## 十、疑難排解
+= docs/GUIDE.zh-TW.md :: | 1.1 | 2026-12-24 |
