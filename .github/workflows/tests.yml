@@ -57,6 +57,9 @@ jobs:
       - name: Check the status page tool
         run: python -m unittest discover -s tools/status_page -p "test_*.py"
 
+      - name: Check the exploration tool
+        run: python -m unittest discover -s tools -p "test_*.py"
+
       - name: Run tests
         run: python -m pytest --junitxml=reports/junit.xml
 

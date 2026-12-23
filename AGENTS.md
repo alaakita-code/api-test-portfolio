@@ -27,3 +27,4 @@ When a change makes a statement in `README.md`, `README.zh-TW.md` or `docs/USAGE
 
 - API tests: see the Testing section of `README.md`.
 - Tool tests: `python -m unittest discover -s tools/alaakita -p "test_*.py"`.
+- Exploration tool tests: `python -m unittest discover -s tools -p "test_*.py"`.

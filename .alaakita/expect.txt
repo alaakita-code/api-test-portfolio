@@ -8,12 +8,12 @@
 # = pytest.ini :: testpaths = tests
 #
 # While this file has no rules, submit is refused.
-# This change: produce English pull request descriptions from ship.py
-+ tools/alaakita/ship.py :: template_lines = set(TEMPLATE.splitlines())
-- tools/alaakita/ship.py :: 這次改動的預期
-= tools/alaakita/ship.py :: def cmd_submit
-+ tools/alaakita/test_ship.py :: def test_s07a_pr_body_is_english_without_template_lines
-- tools/alaakita/test_ship.py :: 先寫這裡
-- tools/alaakita/studio.py :: 本次：修改文件
-+ tools/alaakita/studio.py :: # This change: edit documents
-+ docs/USAGE.zh-TW.md :: 範本文字改為英文
+# This change: add unit tests for tools/explore_api.py and run them in CI
++ tools/test_explore_api.py :: class FindChangesTests
++ .github/workflows/tests.yml :: Check the exploration tool
++ README.md :: the status page tool and
++ README.zh-TW.md :: tools/explore_api.py
++ AGENTS.md :: Exploration tool tests
++ docs/USAGE.zh-TW.md :: tools/test_explore_api.py
+= tools/explore_api.py :: def find_changes
+= .github/workflows/tests.yml :: Tool tests (observe)
