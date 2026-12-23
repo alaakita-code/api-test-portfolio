@@ -3,7 +3,7 @@
 [![API tests](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/tests.yml)
 [![AlaAkita Gate](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/alaakita-gate.yml/badge.svg)](https://github.com/alaakita-code/api-test-portfolio/actions/workflows/alaakita-gate.yml)
 
-![Overview: two systems under test with 67 automated tests, traceability, and CI on Python 3.11 and 3.13](docs/overview_v3.png)
+![Overview: two systems under test with 69 automated tests, traceability, and CI on Python 3.11 and 3.13](docs/overview_v4.png)
 
 Automated API tests for the `/posts` resource of [JSONPlaceholder](https://jsonplaceholder.typicode.com), written with pytest and requests. Every expected value is traced to a recorded observation of the real API.
 
@@ -112,7 +112,8 @@ api-test-portfolio/
 │   ├── api_observed.md           Initial recorded responses
 │   ├── api_notes.md              Exploration summary and known limitations
 │   ├── observations/             Timestamped observation records and index
-│   ├── overview_v3.png           Overview diagram shown in the README
+│   ├── overview_v4.png           Overview diagram shown in the README
+│   ├── overview_v3.png           Earlier version, kept for reference (67 tests)
 │   ├── overview_v2.png           Earlier version, kept for reference (54 tests)
 │   ├── overview.png              Earlier version, kept for reference (25 tests)
 │   ├── GUIDE.zh-TW.md            Project guide (Traditional Chinese)
