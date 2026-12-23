@@ -39,16 +39,16 @@ VERSION = "1.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXPECT = ".alaakita/expect.txt"
 REQUIRED = ".alaakita/required_checks.txt"
-TEMPLATE = u"""# 這次改動的預期(先寫這裡,再改內容)
-# + 檔案 :: 標記   修改後次數必須比修改前多
-# - 檔案 :: 標記   修改前存在、修改後必須為 0
-# = 檔案 :: 標記   修改前後都必須存在(防誤刪)
+TEMPLATE = u"""# Expected changes for this change (write this first, then edit the files)
+# + file :: marker   the count must be higher after the change than before
+# - file :: marker   must exist before the change and be 0 after it
+# = file :: marker   must exist both before and after (guards against accidental deletion)
 #
-# 例:
-# + README.md :: 新增的那句話
+# Example:
+# + README.md :: the added sentence
 # = pytest.ini :: testpaths = tests
 #
-# 本檔沒有任何規則時,submit 會被擋下。
+# While this file has no rules, submit is refused.
 """
 
 
@@ -237,7 +237,9 @@ def cmd_submit(message):
     else:
         with io.open(EXPECT, encoding="utf-8-sig") as f:
             expect = f.read()
-        body = u"## Expected changes\n\n```\n{0}\n```\n\nLocal AlaAkita Gate: passed\n".format(expect.strip())
+        template_lines = set(TEMPLATE.splitlines())
+        rules = u"\n".join(l for l in expect.splitlines() if l not in template_lines)
+        body = u"## Expected changes\n\n```\n{0}\n```\n\nLocal AlaAkita Gate: passed\n".format(rules.strip())
         fd, path = tempfile.mkstemp(suffix=".md")
         with io.open(fd, "w", encoding="utf-8") as f:
             f.write(body)

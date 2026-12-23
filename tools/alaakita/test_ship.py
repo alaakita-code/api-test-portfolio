@@ -34,6 +34,8 @@ if a[:2] == ["pr", "view"]:
 if a[:2] == ["pr", "create"]:
     s["pr"] = {"url": "https://example.test/pull/1", "state": "OPEN"}
     s["created"] = s.get("created", 0) + 1
+    if "--body-file" in a:
+        s["body"] = open(a[a.index("--body-file") + 1], encoding="utf-8").read()
     save(); print(s["pr"]["url"]); sys.exit(0)
 if a[:2] == ["pr", "checks"]:
     seq = s.get("checks_seq", [])
@@ -131,7 +133,7 @@ class Start(ShipCase):
         self.assertEqual(code, 0, out)
         self.assertEqual(self.g("branch", "--show-current").strip(), "docs/x")
         with io.open(os.path.join(self.repo, ".alaakita/expect.txt"), encoding="utf-8") as f:
-            self.assertIn("先寫這裡", f.read())
+            self.assertIn("write this first", f.read())
 
     def test_s03_template_only_cannot_submit(self):
         """沒寫預期就送出 → 擋下,且沒有推送"""
@@ -171,6 +173,22 @@ class Submit(ShipCase):
         self.assertIn("https://example.test/pull/1", out)
         calls = self.gh_state()["calls"]
         self.assertFalse(any(c[:2] == ["pr", "merge"] for c in calls), "不可自動合併")
+
+    def test_s07a_pr_body_is_english_without_template_lines(self):
+        self.ship("start", "docs/x")
+        with io.open(os.path.join(self.repo, ".alaakita", "expect.txt"), encoding="utf-8") as f:
+            template = f.read()
+        self.w(".alaakita/expect.txt", template + u"# This change: add a line\n+ README.md :: line two\n= README.md :: line one\n")
+        self.w("README.md", u"# Demo\n\nline one\nline two\n")
+        out = self.ship("submit", "Add line")[1]
+        body = self.gh_state().get("body")
+        self.assertIsNotNone(body, out)
+        self.assertIn("## Expected changes", body)
+        self.assertIn("# This change: add a line", body)
+        self.assertIn("+ README.md :: line two", body)
+        self.assertIn("Local AlaAkita Gate: passed", body)
+        self.assertNotIn(template.splitlines()[0], body)
+        self.assertFalse(any(u"\u2e80" <= c <= u"\u9fff" for c in body))
 
     def test_s08_failed_check_blocks(self):
         bad = [dict(PASS3[0]), dict(PASS3[1], bucket="fail"), dict(PASS3[2])]

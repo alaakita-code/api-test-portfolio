@@ -45,10 +45,10 @@ PLACEHOLDER_RE = re.compile(r"^[+\-=] .*<[^>\n]+>", re.M)
 PR_RE = re.compile(r"https?://\S+/pull/\d+")
 
 TEMPLATES = [
-    {"key": "docs", "name": "改文件", "body": u"# 本次：修改文件\n+ README.md :: <新增的文字>\n= README.md :: <必須保留的標題>\n"},
-    {"key": "test", "name": "加測試", "body": u"# 本次：新增測試\n+ tests/<測試檔>.py :: def test_<新測試名稱>(\n= pytest.ini :: testpaths = tests\n"},
-    {"key": "bug", "name": "修 bug", "body": u"# 本次：修正錯誤\n- <檔案> :: <錯誤的寫法>\n+ <檔案> :: <修正後的寫法>\n+ tests/<測試檔>.py :: def test_<重現這個錯誤的測試>(\n"},
-    {"key": "config", "name": "改設定", "body": u"# 本次：修改設定\n+ <設定檔> :: <新的設定值>\n- <設定檔> :: <舊的設定值>\n"},
+    {"key": "docs", "name": "改文件", "body": u"# This change: edit documents\n+ README.md :: <新增的文字>\n= README.md :: <必須保留的標題>\n"},
+    {"key": "test", "name": "加測試", "body": u"# This change: add a test\n+ tests/<測試檔>.py :: def test_<新測試名稱>(\n= pytest.ini :: testpaths = tests\n"},
+    {"key": "bug", "name": "修 bug", "body": u"# This change: fix a bug\n- <檔案> :: <錯誤的寫法>\n+ <檔案> :: <修正後的寫法>\n+ tests/<測試檔>.py :: def test_<重現這個錯誤的測試>(\n"},
+    {"key": "config", "name": "改設定", "body": u"# This change: edit settings\n+ <設定檔> :: <新的設定值>\n- <設定檔> :: <舊的設定值>\n"},
 ]
 
 
