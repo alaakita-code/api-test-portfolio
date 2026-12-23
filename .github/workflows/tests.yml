@@ -61,7 +61,19 @@ jobs:
         run: python -m unittest discover -s tools -p "test_*.py"
 
       - name: Run tests
-        run: python -m pytest --junitxml=reports/junit.xml
+        run: python -m pytest --junitxml=reports/junit.xml --cov=app --cov-report=term-missing
+
+      # Observation only: the coverage table is written to the job summary and
+      # no minimum is enforced. A missing coverage file must not hide the test result.
+      - name: Coverage summary
+        if: always()
+        continue-on-error: true
+        run: |
+          {
+            echo "### Statement coverage of app/ (Python ${{ matrix.python-version }})"
+            echo
+            python -m coverage report --format=markdown
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # Compares the Test IDs in docs/test_plan.md with the Test IDs in tests/
       # and writes a summary table to the job summary. The step fails when a
