@@ -134,12 +134,12 @@ def check_es5_only(text, result):
     """檢查 3: ES5-only 掃描 — 禁止 ES6+ 語法"""
     scripts = extract_scripts(text)
     combined = "\n".join(scripts)
-    # 先移除字串與註解,降低誤判(簡化版,非完整 tokenizer)
+    # strip strings and comments first to reduce false positives (simplified, not a full tokenizer)
     no_comments = re.sub(r'//.*', '', combined)
     no_comments = re.sub(r'/\*.*?\*/', '', no_comments, flags=re.DOTALL)
     no_strings = re.sub(r"'(?:\\.|[^'\\])*'", "''", no_comments)
     no_strings = re.sub(r'"(?:\\.|[^"\\])*"', '""', no_strings)
-    # 剝除正則字面量:反引號常合法出現在 /^```/ 這類 regex 中,不剝除會誤報模板字面量
+    # strip regex literals: backticks often appear legitimately in regexes such as /^```/, and leaving them in would report false template literals
     no_comments = re.sub(
         r'/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n\[])+/[gimsuy]*',
         'RE', no_strings
@@ -214,7 +214,7 @@ def check_div_onclick(text, result):
         if re.search(r'\bthis\b', onclick_content):
             violations.append(onclick_content[:60])
 
-    # 額外檢查: onclick 與 ontouchend 同時存在(雙重執行風險)
+    # extra check: onclick and ontouchend present together (double execution risk)
     double_fire = re.findall(
         r'<(?:button|div)\b[^>]*\bonclick\s*=\s*["\'][^"\']*["\'][^>]*\bontouchend\s*=',
         text, re.IGNORECASE
@@ -274,7 +274,7 @@ def main():
     with open(path, "rb") as f:
         raw = f.read()
 
-    # 檔案大小異常檢查(對應 P-02 熔斷條款: 0 bytes 或明顯縮水)
+    # abnormal file size check (matches the P-02 circuit breaker: 0 bytes or an obvious shrink)
     size = len(raw)
 
     try:

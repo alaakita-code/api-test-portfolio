@@ -33,8 +33,8 @@ from urllib.parse import parse_qs, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import doctor  # noqa: E402  同資料夾的工具檢查(含遮蔽函式)
-import ship    # noqa: E402  同資料夾的流程(取用預期檔範本)
+import doctor  # noqa: E402  sibling module: tool checks (including the masking helpers)
+import ship    # noqa: E402  sibling module: the change flow (provides the expect file template)
 
 VERSION = "1.0"
 EXPECT = ".alaakita/expect.txt"
@@ -59,7 +59,7 @@ class Studio(object):
         self.lock = threading.Lock()
         self.job = {"running": False, "action": "", "lines": [], "code": None}
 
-    # ---------- 基本工具 ----------
+    # ---------- Basic helpers ----------
     def git(self, *args):
         r = subprocess.run(["git"] + list(args), cwd=self.root, capture_output=True,
                            text=True, encoding="utf-8", errors="replace")
@@ -85,7 +85,7 @@ class Studio(object):
         except IOError:
             return ""
 
-    # ---------- 紀錄 ----------
+    # ---------- History records ----------
     def record(self, action, ok, code, lines, branch="", message="", expect=None):
         os.makedirs(os.path.join(self.root, LOCAL), exist_ok=True)
         pr = ""
@@ -125,7 +125,7 @@ class Studio(object):
         code, _ = self.git("check-ignore", "-q", LOCAL + "/history.jsonl")
         return code == 0
 
-    # ---------- 動作 ----------
+    # ---------- Actions ----------
     def state(self):
         br = self.branch()
         _, st = self.git("status", "--porcelain")

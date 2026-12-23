@@ -38,7 +38,7 @@ import sys
 
 VERSION = "1.2"
 SEP = " :: "
-DEFAULT_SHRINK = 0.5  # 新版小於舊版 50% 視為異常縮水(P-02)
+DEFAULT_SHRINK = 0.5  # a new version smaller than 50% of the old one is treated as an abnormal shrink (P-02)
 
 
 class UsageError(Exception):
@@ -87,7 +87,7 @@ def parse_manifest(path):
     return rules
 
 
-# ---------- 讀取來源 ----------
+# ---------- Read sources ----------
 
 def is_url(s):
     return s.startswith("http://") or s.startswith("https://")
@@ -137,7 +137,7 @@ def git_show(repo, rev, rel):
     r = subprocess.run(["git", "-C", repo, "show", "{0}:{1}".format(rev, rel)],
                        capture_output=True)
     if r.returncode != 0:
-        return None  # 該版本沒有這個檔案 → 視為不存在
+        return None  # the file does not exist in that version -> treated as absent
     return r.stdout
 
 
@@ -153,7 +153,7 @@ def load_side(spec, rules, label):
     raise UsageError("找不到{0}:{1}".format(label, spec))
 
 
-# ---------- 檢查 ----------
+# ---------- Checks ----------
 
 class Report(object):
     def __init__(self):
@@ -205,7 +205,7 @@ def run(args):
     if b_kind != a_kind:
         raise UsageError("修改前與修改後的類型不同(一個是檔案、一個是資料夾)")
 
-    # 1. 有沒有真的改
+    # 1. Was anything actually changed
     if a_kind == "single":
         changed = before != after
         rep.add("內容確實有變動", changed,
@@ -219,7 +219,7 @@ def run(args):
                 "變動檔案:" + "、".join(diff[:8]) + (" 等 {0} 個".format(len(diff)) if len(diff) > 8 else "")
                 if diff else "沒有任何檔案變動")
 
-    # 2. 縮水檢查(P-02)
+    # 2. Shrink check (P-02)
     if a_kind == "single":
         bs, as_ = len(before), len(after)
         if bs == 0:
@@ -235,7 +235,7 @@ def run(args):
                 bad.append("{0}({1:.0%})".format(k, float(len(after[k])) / len(before[k])))
         rep.add("大小檢查(P-02)", not bad, "異常縮水:" + "、".join(bad) if bad else "無檔案異常縮水")
 
-    # 3. 逐條預期
+    # 3. Each expectation
     for r in rules:
         if a_kind == "single":
             if r["file"]:

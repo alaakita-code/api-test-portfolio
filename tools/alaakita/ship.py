@@ -210,7 +210,7 @@ def cmd_submit(message):
     branch = current_branch()
     if branch in ("main", "master", ""):
         raise Stop("目前在 {0},請先用 ship.py start 開分支".format(branch or "detached HEAD"), 1)
-    gh_cmd()  # 先確認 gh 存在,避免 commit 後才發現推不上去
+    gh_cmd()  # check that gh exists first, so a missing gh is not found only after the commit
 
     base = git("merge-base", "main", "HEAD").stdout.strip()
     say("[1/4] 本機擋關(對照 main 分岔點 {0})".format(base[:12]))
@@ -281,7 +281,7 @@ def cmd_finish():
     git("switch", "main")
     git("pull", "--ff-only")
     if git("branch", "-d", branch, check=False).returncode != 0:
-        git("branch", "-D", branch)  # squash／rebase 合併時本地看不出已合併;PR 已確認 MERGED
+        git("branch", "-D", branch)  # after a squash or rebase merge the local branch does not look merged; the PR is confirmed MERGED
     if git("ls-remote", "--exit-code", "--heads", "origin", branch, check=False).returncode == 0:
         git("push", "origin", "--delete", branch)
     git("fetch", "--prune", check=False)

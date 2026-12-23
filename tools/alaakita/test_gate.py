@@ -82,7 +82,7 @@ class GateCase(unittest.TestCase):
         r = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", env=e)
         return r.returncode, r.stdout + r.stderr
 
-    # ---- 攔得住 ----
+    # ---- Cases that must be caught ----
     def test_g01_clean_pr_passes(self):
         self.w("dist/index.html", NEW_HTML)
         self.w(".alaakita/expect.txt", EXPECT)
@@ -151,7 +151,7 @@ class GateCase(unittest.TestCase):
         self.w(".alaakita/gate.txt", u"verfy dist/*.html\n")
         self.assertEqual(self.gate()[0], 2)
 
-    # ---- 不誤判 ----
+    # ---- Cases that must not be flagged ----
     def test_g06_no_base_skips_path_only(self):
         code, out = self.gate("")
         self.assertEqual(code, 0, out)

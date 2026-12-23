@@ -83,7 +83,7 @@ def collect_journal(journal):
             if h:
                 current = h.group(1)
                 continue
-            tags = set(TAG_RE.findall(line))  # 同一行同類只算一次
+            tags = set(TAG_RE.findall(line))  # count each tag at most once per line
             for t in tags:
                 occ.setdefault(t, []).append((current, os.path.basename(path), no, line.strip()))
     return occ
