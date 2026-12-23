@@ -8,8 +8,8 @@
 # = pytest.ini :: testpaths = tests
 #
 # 本檔沒有任何規則時,submit 會被擋下。
-# This change: record the GitHub run result of the tool tests observation job in the usage manual
-+ docs/USAGE.zh-TW.md :: 驗證紀錄（2026-12-23 補記）
-+ docs/USAGE.zh-TW.md :: 補記驗證紀錄（PR #28 之執行結果）
-= docs/USAGE.zh-TW.md :: 工具測試觀察工作（2026-12-23 新增）
-= docs/USAGE.zh-TW.md :: 本項尚未於 GitHub 執行驗證
+# This change: add tests for the _fix_console copies and the language of code comments in tools/alaakita
++ tools/alaakita/test_conventions.py :: def test_copies_are_identical
++ tools/alaakita/test_conventions.py :: def test_comments_have_no_cjk_characters
+= tools/alaakita/gate.py :: def _fix_console
+= tools/alaakita/ship.py :: def _fix_console
