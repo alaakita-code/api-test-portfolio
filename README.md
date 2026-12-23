@@ -241,6 +241,7 @@ Candidates. None of them is scheduled.
 - Measure the code coverage of `app/`. No coverage tool is configured, so no coverage figure is reported.
 - Provide a Docker option for running the tests. The project has no Dockerfile.
 - Add screenshots of the HTML report and the status page to this README.
+- Run the unit tests of `tools/alaakita` in CI. They currently run only on a local machine; the CI workflow does not run them.
 
 ## Documentation
 

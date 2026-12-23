@@ -229,6 +229,7 @@ JSONPlaceholder：
 - 量測 `app/` 之程式碼覆蓋率。目前未設定覆蓋率工具，故不提供覆蓋率數字。
 - 提供以 Docker 執行測試之方式。專案目前沒有 Dockerfile。
 - 於本 README 補上 HTML 報告與狀態頁之截圖。
+- 於 CI 執行 `tools/alaakita` 之單元測試。該等測試目前僅於本機執行，CI 工作流程未包含。
 
 ## 文件
 
