@@ -8,10 +8,11 @@
 # = pytest.ini :: testpaths = tests
 #
 # While this file has no rules, submit is refused.
-# This change: document the manual trigger of both workflows in the READMEs
-+ README.md :: started by hand
-+ README.md :: weekly schedule, manual run
-+ README.md :: pushes to `main`, manual run
-+ README.zh-TW.md :: 手動執行
-= README.md :: Tool tests (observe)
-= README.zh-TW.md :: Tool tests (observe)
+# This change: add the project guide document
++ docs/GUIDE.zh-TW.md :: # 專案導覽
++ docs/GUIDE.zh-TW.md :: ## 二、三層結構
++ docs/GUIDE.zh-TW.md :: ## 四、一次變更如何進行
++ docs/GUIDE.zh-TW.md :: ## 八、限制與尚未執行
++ docs/GUIDE.zh-TW.md :: cmd_submit
+= README.md :: ## Project Structure
+= docs/USAGE.zh-TW.md :: ### 14.5 執行狀況
