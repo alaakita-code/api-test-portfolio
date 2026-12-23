@@ -8,8 +8,9 @@
 # = pytest.ini :: testpaths = tests
 #
 # 本檔沒有任何規則時,submit 會被擋下。
-# This change: add tests for the _fix_console copies and the language of code comments in tools/alaakita
-+ tools/alaakita/test_conventions.py :: def test_copies_are_identical
-+ tools/alaakita/test_conventions.py :: def test_comments_have_no_cjk_characters
-= tools/alaakita/gate.py :: def _fix_console
-= tools/alaakita/ship.py :: def _fix_console
+# This change: add AGENTS.md with rules for coding agents and list it in the project structure of both READMEs
++ AGENTS.md :: ## Change flow
++ README.md :: Rules for coding agents working in this repository
++ README.zh-TW.md :: 給程式代理使用之作業規則
+= README.md :: ## Project Structure
+= README.zh-TW.md :: ## 專案結構

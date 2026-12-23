@@ -114,6 +114,7 @@ api-test-portfolio/
 │   ├── overview_v2.png           Earlier version, kept for reference (54 tests)
 │   ├── overview.png              Earlier version, kept for reference (25 tests)
 │   └── USAGE.zh-TW.md            User manual (Traditional Chinese)
+├── AGENTS.md                     Rules for coding agents working in this repository
 ├── pytest.ini
 └── requirements.txt
 ```
