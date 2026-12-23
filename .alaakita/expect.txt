@@ -8,13 +8,13 @@
 # = pytest.ini :: testpaths = tests
 #
 # While this file has no rules, submit is refused.
-# This change: measure statement coverage of app/ in CI and report it in the READMEs
-+ requirements.txt :: pytest-cov==7.1.0
-+ .github/workflows/tests.yml :: --cov=app
-+ .github/workflows/tests.yml :: Coverage summary
-= .github/workflows/tests.yml :: python -m pytest --junitxml=reports/junit.xml
-+ .gitignore :: .coverage
-+ README.md :: Statement coverage of `app/`
-- README.md :: Measure the code coverage of `app/`
-+ README.zh-TW.md :: `app/` 之敘述句覆蓋率
-- README.zh-TW.md :: 量測 `app/` 之程式碼覆蓋率
+# This change: add a Dockerfile that runs the test suite in a container
++ Dockerfile :: FROM python:3.13-slim
++ Dockerfile :: CMD ["python", "-m", "pytest", "-p", "no:cacheprovider"]
++ .dockerignore :: observations_local
++ README.md :: Run all tests in a container
++ README.md :: Container image that runs the tests
+- README.md :: Provide a Docker option for running the tests
++ README.zh-TW.md :: 以容器執行全部測試
++ README.zh-TW.md :: 執行測試之容器映像
+- README.zh-TW.md :: 提供以 Docker 執行測試之方式

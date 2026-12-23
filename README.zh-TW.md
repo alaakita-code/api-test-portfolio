@@ -117,6 +117,8 @@ api-test-portfolio/
 │   ├── GUIDE.zh-TW.md            專案導覽（繁體中文）
 │   └── USAGE.zh-TW.md            使用手冊（繁體中文）
 ├── AGENTS.md                     給程式代理使用之作業規則
+├── Dockerfile                    執行測試之容器映像
+├── .dockerignore                 建置容器時排除之檔案
 ├── pytest.ini
 └── requirements.txt
 ```
@@ -155,6 +157,7 @@ python -m venv .venv
 | 目的 | 指令 |
 |---|---|
 | 執行全部測試 | `.\.venv\Scripts\python.exe -m pytest` |
+| 以容器執行全部測試 | 先執行 `docker build -t api-test-portfolio .`，再執行 `docker run --rm -v "${PWD}\reports:/work/reports" api-test-portfolio` |
 | 僅執行訂位測試 | `.\.venv\Scripts\python.exe -m pytest tests/test_booking_api.py tests/test_booking_rules.py tests/test_booking_db.py` |
 | 手動啟動訂位服務 | `.\.venv\Scripts\python.exe -m app.booking_server --port 8000` |
 | 僅執行冒煙測試 | `.\.venv\Scripts\python.exe -m pytest -m smoke` |
@@ -162,6 +165,8 @@ python -m venv .venv
 | 記錄目前 API 行為 | `.\.venv\Scripts\python.exe tools/explore_api.py` |
 | 比對測試計畫與測試之 Test ID | `.\.venv\Scripts\python.exe tools/traceability/trace_summary.py` |
 | 執行追溯工具之單元測試 | `.\.venv\Scripts\python.exe -m unittest discover -s tools/traceability -p "test_*.py"` |
+
+容器以 Python 3.13 執行與 `pytest` 相同之測試，並將 HTML 報告寫入掛載之 `reports` 資料夾。本項於 Windows 之 Docker Desktop 建置並執行過；CI 不建置映像，故 `Dockerfile` 若損壞，CI 不會偵測到。測試會呼叫 JSONPlaceholder，容器需要網路連線。
 
 全部通過時，最後一行之格式如下：
 
@@ -242,7 +247,6 @@ JSONPlaceholder：
 
 以下為候選項目，皆尚未排程。
 
-- 提供以 Docker 執行測試之方式。專案目前沒有 Dockerfile。
 - 於本 README 補上 HTML 報告與狀態頁之截圖。
 - 將 `tools/alaakita` 之單元測試列為必要檢查。該等測試現於 `Tool tests (observe)` 工作執行，僅供觀察，失敗不阻擋合併。
 
