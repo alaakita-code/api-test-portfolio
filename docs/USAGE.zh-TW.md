@@ -9,7 +9,7 @@
 |---|---|
 | 被測對象 | JSONPlaceholder 之 `/posts` 資源（REST API）；自建之會議室訂位服務（見第 16 節） |
 | 測試類型 | API 功能測試：正向、邊界、負向、錯誤處理、重複請求 |
-| 測試數量 | 67 個（JSONPlaceholder 25 個、訂位服務 42 個，見第 16 節） |
+| 測試數量 | 69 個（JSONPlaceholder 27 個、訂位服務 42 個，見第 16 節） |
 | 技術堆疊 | Python、pytest、requests、pytest-html、GitHub Actions |
 | 產出 | 單一檔案之 HTML 測試報告 |
 | 測試依據 | `docs/test_plan.md`；JSONPlaceholder 之預期值源自 `docs/api_observed.md`，訂位服務依訂位規則 |
@@ -55,7 +55,7 @@ python -m venv .venv
 全部通過時，終端機最後一行之格式如下，秒數依網路狀況而異：
 
 ```
-67 passed in ...s
+69 passed in ...s
 ```
 
 結束代碼（exit code）為 0 表示全部通過；非 0 表示有測試未通過或發生執行錯誤。

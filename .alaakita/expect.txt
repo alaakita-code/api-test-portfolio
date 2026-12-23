@@ -8,22 +8,37 @@
 # = pytest.ini :: testpaths = tests
 #
 # While this file has no rules, submit is refused.
-# This change: label every test with a layer (external or booking) and fail the run when a test has none
-+ pytest.ini :: --strict-markers
-+ pytest.ini :: external: calls the third-party JSONPlaceholder API
-+ pytest.ini :: booking: tests the booking service
-= pytest.ini :: testpaths = tests
-+ tests/conftest.py :: LAYER_MARKERS
-+ tests/conftest.py :: pytest_collection_modifyitems
-+ tests/test_smoke.py :: pytestmark = pytest.mark.external
-= tests/test_smoke.py :: @pytest.mark.smoke
-+ tests/test_posts_positive.py :: pytestmark = pytest.mark.external
-+ tests/test_posts_boundary.py :: pytestmark = pytest.mark.external
-+ tests/test_posts_negative.py :: pytestmark = pytest.mark.external
-+ tests/test_error_handling.py :: pytestmark = pytest.mark.external
-+ tests/test_repeat_requests.py :: pytestmark = pytest.mark.external
-+ tests/test_booking_api.py :: pytestmark = pytest.mark.booking
-+ tests/test_booking_rules.py :: pytestmark = pytest.mark.booking
-+ tests/test_booking_db.py :: pytestmark = pytest.mark.booking
-+ README.md :: Run only the tests that need no internet
-+ README.zh-TW.md :: 僅執行不需網路之測試
+# This change: add JSON Schema tests POS-10 and POS-11 for the /posts list
++ requirements.txt :: jsonschema==
++ data/post_schema.json :: "additionalProperties": false
++ tests/test_posts_schema.py :: POS-10 (P1)
++ tests/test_posts_schema.py :: POS-11 (P1)
++ tests/test_posts_schema.py :: pytestmark = pytest.mark.external
++ docs/test_plan.md :: | POS-10 |
++ docs/test_plan.md :: | POS-11 |
++ docs/test_plan.md :: | v2.4 |
++ docs/test_plan.md :: test_posts_schema.py
++ docs/test_plan.md :: post_schema.json
+= docs/test_plan.md :: | POS-09 |
++ README.md :: 69 passed in
+- README.md :: 67 passed in
++ README.md :: 69 (27 JSONPlaceholder, 42 booking service)
+- README.md :: 67 (25 JSONPlaceholder, 42 booking service)
++ README.md :: 69 / 69 on each
+- README.md :: 67 / 67 on each
++ README.md :: 27 tests: 26 planned test cases
+- README.md :: 25 tests: 24 planned test cases
++ README.md :: test_posts_schema.py
++ README.zh-TW.md :: 69 passed in
+- README.zh-TW.md :: 67 passed in
++ README.zh-TW.md :: 69 個（JSONPlaceholder 27 個
+- README.zh-TW.md :: 67 個（JSONPlaceholder 25 個
++ README.zh-TW.md :: 各為 69 / 69
+- README.zh-TW.md :: 各為 67 / 67
++ README.zh-TW.md :: 共 27 個測試，包含 26 個測試案例
+- README.zh-TW.md :: 共 25 個測試，包含 24 個測試案例
++ README.zh-TW.md :: test_posts_schema.py
++ docs/USAGE.zh-TW.md :: 69 個（JSONPlaceholder 27 個
+- docs/USAGE.zh-TW.md :: 67 個（JSONPlaceholder 25 個
++ docs/USAGE.zh-TW.md :: 69 passed in
+- docs/USAGE.zh-TW.md :: 67 passed in

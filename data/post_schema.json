@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A post returned by JSONPlaceholder /posts",
+  "type": "object",
+  "properties": {
+    "userId": { "type": "integer" },
+    "id": { "type": "integer" },
+    "title": { "type": "string" },
+    "body": { "type": "string" }
+  },
+  "required": ["userId", "id", "title", "body"],
+  "additionalProperties": false
+}

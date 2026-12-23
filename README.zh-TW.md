@@ -24,13 +24,13 @@ English: [README.md](README.md)
 
 ## 測試涵蓋範圍
 
-共 25 個測試，包含 24 個測試案例及 1 個冒煙測試。以上之被測對象為 JSONPlaceholder。
+共 27 個測試，包含 26 個測試案例及 1 個冒煙測試。以上之被測對象為 JSONPlaceholder。
 
 另有 42 個測試以本機訂位服務為被測對象（BKG-01 至 BKG-33），其預期值依訂位規則訂定。
 
 | 類別 | 數量 | 驗證內容 |
 |---|---|---|
-| 正向 | 9 | 正確之請求回傳預期之狀態碼、欄位、型別與內容 |
+| 正向 | 11 | 正確之請求回傳預期之狀態碼、欄位、型別與內容；清單中每筆文章皆符合 JSON Schema |
 | 邊界 | 6 | 有效範圍（1 至 100）之邊界及範圍外之 id |
 | 負向 | 5 | 不存在之路徑、無符合資料之篩選、空白之請求內容、不存在之 id |
 | 錯誤處理 | 2 | API 回應緩慢或無回應時，測試明確失敗而非停滯 |
@@ -89,6 +89,7 @@ api-test-portfolio/
 │   ├── conftest.py               共用設定：報告環境資訊過濾
 │   ├── test_smoke.py             冒煙測試
 │   ├── test_posts_positive.py    POS-01 至 POS-09
+│   ├── test_posts_schema.py      POS-10、POS-11
 │   ├── test_posts_boundary.py    BND-01 至 BND-06
 │   ├── test_posts_negative.py    NEG-01 至 NEG-05
 │   ├── test_error_handling.py    ERR-01、ERR-02
@@ -172,7 +173,7 @@ python -m venv .venv
 全部通過時，最後一行之格式如下：
 
 ```
-67 passed in ...s
+69 passed in ...s
 ```
 
 ## 測試報告
@@ -201,10 +202,10 @@ python -m venv .venv
 
 | 結果 | 數值 | 來源 |
 |---|---|---|
-| 自動化測試 | 67 個（JSONPlaceholder 25 個、訂位服務 42 個） | [測試涵蓋範圍](#測試涵蓋範圍) |
+| 自動化測試 | 69 個（JSONPlaceholder 27 個、訂位服務 42 個） | [測試涵蓋範圍](#測試涵蓋範圍) |
 | `app/` 之敘述句覆蓋率 | 87%（175 句中 152 句被執行） | CI 執行摘要中之覆蓋率表；未量測分支覆蓋率 |
 | 測試計畫之 Test ID | 規劃 57、已實作 57、通過 57、未通過 0；另有 1 個冒煙測試無 Test ID | 2026-12-23 該次 CI 執行之追溯摘要 |
-| Python 3.11 與 3.13 之通過率 | 各為 67 / 67 | [狀態頁](https://alaakita-code.github.io/api-test-portfolio/) |
+| Python 3.11 與 3.13 之通過率 | 各為 69 / 69 | [狀態頁](https://alaakita-code.github.io/api-test-portfolio/) |
 | 與參照模型比對之產生案例 | 500 組隨機訂位與 500 組隨機修改 | [測試涵蓋範圍](#測試涵蓋範圍) |
 | 每週排程執行 | 2026-12-14 與 2026-12-21 之執行，所有工作皆成功 | [Actions 頁面](https://github.com/alaakita-code/api-test-portfolio/actions) |
 | 單一 Python 工作之耗時 | 近期執行約 30 至 45 秒 | [Actions 頁面](https://github.com/alaakita-code/api-test-portfolio/actions) |
