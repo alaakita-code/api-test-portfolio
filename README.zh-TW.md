@@ -159,6 +159,7 @@ python -m venv .venv
 | 執行全部測試 | `.\.venv\Scripts\python.exe -m pytest` |
 | 以容器執行全部測試 | 先執行 `docker build -t api-test-portfolio .`，再執行 `docker run --rm -v "${PWD}\reports:/work/reports" api-test-portfolio` |
 | 僅執行訂位測試 | `.\.venv\Scripts\python.exe -m pytest tests/test_booking_api.py tests/test_booking_rules.py tests/test_booking_db.py` |
+| 僅執行不需網路之測試 | `.\.venv\Scripts\python.exe -m pytest -m "not external"` |
 | 手動啟動訂位服務 | `.\.venv\Scripts\python.exe -m app.booking_server --port 8000` |
 | 僅執行冒煙測試 | `.\.venv\Scripts\python.exe -m pytest -m smoke` |
 | 執行單一檔案 | `.\.venv\Scripts\python.exe -m pytest tests/test_posts_positive.py` |

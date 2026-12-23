@@ -15,6 +15,8 @@ import requests
 from utils.api_client import send_request
 from utils.config import TIMEOUT_SECONDS
 
+pytestmark = pytest.mark.external
+
 
 def test_request_with_extremely_short_read_timeout_raises_timeout_error():
     """ERR-01 (P1): a response that does not arrive in time raises Timeout.

@@ -8,13 +8,22 @@
 # = pytest.ini :: testpaths = tests
 #
 # While this file has no rules, submit is refused.
-# This change: add a Dockerfile that runs the test suite in a container
-+ Dockerfile :: FROM python:3.13-slim
-+ Dockerfile :: CMD ["python", "-m", "pytest", "-p", "no:cacheprovider"]
-+ .dockerignore :: observations_local
-+ README.md :: Run all tests in a container
-+ README.md :: Container image that runs the tests
-- README.md :: Provide a Docker option for running the tests
-+ README.zh-TW.md :: 以容器執行全部測試
-+ README.zh-TW.md :: 執行測試之容器映像
-- README.zh-TW.md :: 提供以 Docker 執行測試之方式
+# This change: label every test with a layer (external or booking) and fail the run when a test has none
++ pytest.ini :: --strict-markers
++ pytest.ini :: external: calls the third-party JSONPlaceholder API
++ pytest.ini :: booking: tests the booking service
+= pytest.ini :: testpaths = tests
++ tests/conftest.py :: LAYER_MARKERS
++ tests/conftest.py :: pytest_collection_modifyitems
++ tests/test_smoke.py :: pytestmark = pytest.mark.external
+= tests/test_smoke.py :: @pytest.mark.smoke
++ tests/test_posts_positive.py :: pytestmark = pytest.mark.external
++ tests/test_posts_boundary.py :: pytestmark = pytest.mark.external
++ tests/test_posts_negative.py :: pytestmark = pytest.mark.external
++ tests/test_error_handling.py :: pytestmark = pytest.mark.external
++ tests/test_repeat_requests.py :: pytestmark = pytest.mark.external
++ tests/test_booking_api.py :: pytestmark = pytest.mark.booking
++ tests/test_booking_rules.py :: pytestmark = pytest.mark.booking
++ tests/test_booking_db.py :: pytestmark = pytest.mark.booking
++ README.md :: Run only the tests that need no internet
++ README.zh-TW.md :: 僅執行不需網路之測試

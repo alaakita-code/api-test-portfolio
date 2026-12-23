@@ -13,7 +13,11 @@ Usage (run only this file):
     .\\.venv\\Scripts\\python.exe -m pytest tests/test_repeat_requests.py
 """
 
+import pytest
+
 from utils.api_client import send_request
+
+pytestmark = pytest.mark.external
 
 
 def test_same_get_request_sent_three_times_returns_identical_results():

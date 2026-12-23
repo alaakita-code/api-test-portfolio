@@ -11,6 +11,8 @@ import pytest
 
 from utils.api_client import send_request
 
+pytestmark = pytest.mark.external
+
 
 @pytest.mark.smoke
 def test_get_post_with_valid_id_returns_200_and_same_id():

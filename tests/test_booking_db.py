@@ -17,6 +17,8 @@ from app.booking_server import running_server
 from app.booking_service import BookingError, BookingStore
 from utils.api_client import send_request
 
+pytestmark = pytest.mark.booking
+
 BODY = {"room": "A", "start": "2027-01-04T10:00", "end": "2027-01-04T11:00"}
 
 # Every pair of bookings of one room that overlap. A healthy table has none.

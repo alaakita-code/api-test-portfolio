@@ -15,6 +15,8 @@ import requests
 
 from utils.api_client import send_request
 
+pytestmark = pytest.mark.booking
+
 
 def booking(start="10:00", end="11:00", room="A"):
     """Build a request body for one day; only the time of day varies."""
