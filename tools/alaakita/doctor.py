@@ -23,7 +23,7 @@ import sys
 VERSION = "1.0"
 OK, WARN, FAIL = "ok", "warn", "fail"
 MARK = {OK: "✅", WARN: "⚠️", FAIL: "❌"}
-CWD = None  # 變更工作室指定 repo 根目錄;單獨執行時為目前資料夾
+CWD = None  # repository root set by the change studio; the current folder when run standalone
 
 REPO_PLACEHOLDER = "<repo>"
 ROOT = None  # repository root registered for masking; None until set_root() is called
@@ -115,7 +115,7 @@ def check_gh():
                  "執行 winget install --id GitHub.cli -e --source winget，或到 cli.github.com 下載;裝完重開 PowerShell")]
     _, out = run(["gh", "--version"])
     rows = [(OK, "GitHub CLI(gh)", first_line(out).replace("gh version ", "").split(" ")[0], "")]
-    code, _ = run(["gh", "auth", "status"])  # 輸出不顯示，避免帶出帳號細節
+    code, _ = run(["gh", "auth", "status"])  # the output is not shown, to avoid exposing account details
     if code == 0:
         rows.append((OK, "GitHub 登入", "已登入", ""))
     else:

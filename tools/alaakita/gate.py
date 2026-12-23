@@ -84,8 +84,8 @@ def tail(text, n=25):
 
 
 def run_gate(root, base, config_rel, verify_py, path_py):
-    rows = []      # (類別, 項目, 狀態, 說明)
-    logs = []      # (標題, 輸出)
+    rows = []      # (category, item, status, note)
+    logs = []      # (title, output)
     cfg = parse_config(os.path.join(root, config_rel))
     py = sys.executable
 

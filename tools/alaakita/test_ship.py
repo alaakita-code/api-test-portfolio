@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SHIP = os.environ.get("SHIP_PY", os.path.join(HERE, "ship.py"))
 PY = sys.executable
 
-# 假 gh:狀態存在 FAKE_GH_STATE 指向的 JSON 檔
+# fake gh: its state is kept in the JSON file that FAKE_GH_STATE points to
 FAKE_GH = u'''import json, os, sys
 p = os.environ["FAKE_GH_STATE"]
 s = json.load(open(p, encoding="utf-8"))
@@ -233,7 +233,7 @@ class Finish(ShipCase):
         self.ship("start", "docs/x")
         self.good_change()
         self.ship("submit", "Add line")
-        # 模擬 GitHub 上合併:遠端 main 前進到分支內容
+        # simulate a merge on GitHub: the remote main advances to the branch content
         subprocess.run(["git", "--git-dir", self.remote, "update-ref", "refs/heads/main",
                         "refs/heads/docs/x"], check=True)
         st = self.gh_state()
