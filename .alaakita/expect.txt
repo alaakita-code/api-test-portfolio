@@ -8,8 +8,8 @@
 # = pytest.ini :: testpaths = tests
 #
 # 本檔沒有任何規則時,submit 會被擋下。
-# 本次:USAGE 14.4 與 14.5 補記 ship.py 之實際行為與執行紀錄
-+ docs/USAGE.zh-TW.md :: 2026-12-23 補記（直接於終端機執行之觀察）
-+ docs/USAGE.zh-TW.md :: 於終端機直接執行一次，成功
-+ docs/USAGE.zh-TW.md :: 14.5 補記 `ship.py` 於終端機直接執行之紀錄
-= docs/USAGE.zh-TW.md :: ### 14.4 提交流程腳本與變更工作室
+# 本次:README 之 Future Improvements 中英文各增列一項(tools/alaakita 之單元測試納入 CI)
++ README.md :: Run the unit tests of `tools/alaakita` in CI
++ README.zh-TW.md :: 於 CI 執行 `tools/alaakita` 之單元測試
+= README.md :: ## Future Improvements
+= README.zh-TW.md :: ## 未來改善
