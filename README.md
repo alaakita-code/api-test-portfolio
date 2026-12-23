@@ -205,7 +205,7 @@ The report keeps version information only. Details of the machine that ran the t
 |---|---|---|
 | Automated tests | 69 (27 JSONPlaceholder, 42 booking service) | [Test Coverage](#test-coverage) |
 | Statement coverage of `app/` | 87% (152 of 175 statements executed) | Coverage table in the job summary of the CI run; branch coverage is not measured |
-| Test IDs in the test plan | 57 planned, 57 implemented, 57 passed, 0 not passed; 1 further test (smoke) has no Test ID | Traceability summary of the CI run on 2026-12-23 |
+| Test IDs in the test plan | 59 planned, 59 implemented, 59 passed, 0 not passed; 1 further test (smoke) has no Test ID | Traceability summary of the CI run on 2026-12-24 |
 | Pass rate on Python 3.11 and 3.13 | 69 / 69 on each | [Status page](https://alaakita-code.github.io/api-test-portfolio/) |
 | Generated cases compared with a reference model | 500 generated bookings and 500 generated changes | [Test Coverage](#test-coverage) |
 | Scheduled weekly runs | The runs of 2026-12-14 and 2026-12-21 succeeded in all jobs | [Actions page](https://github.com/alaakita-code/api-test-portfolio/actions) |
