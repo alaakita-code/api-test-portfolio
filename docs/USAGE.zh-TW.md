@@ -461,7 +461,7 @@ test（3.11、3.13）→ junit 結果檔 → Status page：build_status.py → G
 
 ### 工具測試觀察工作（2026-12-23 新增）
 
-`tests.yml` 新增 `Tool tests (observe)` 工作，於 ubuntu-latest、Python 3.13 執行 `tools/alaakita` 之單元測試。該等測試先前僅於本機（Windows）執行。**本項尚未於 GitHub 執行驗證。**
+`tests.yml` 新增 `Tool tests (observe)` 工作，於 ubuntu-latest、Python 3.13 執行 `tools/alaakita` 之單元測試。該等測試先前僅於本機（Windows）執行。**本項尚未於 GitHub 執行驗證。**（新增當時之記載；2026-12-23 補記：已於 GitHub 執行，結果見下表「驗證紀錄（2026-12-23 補記）」列。）
 
 | 項目 | 設定 |
 |---|---|
@@ -471,6 +471,7 @@ test（3.11、3.13）→ junit 結果檔 → Status page：build_status.py → G
 | 必要檢查 | 否；未列入 `.alaakita/required_checks.txt` 與合併規則 |
 | 與 `Status page` 之關係 | 無；`Status page` 僅依賴 `test` 工作 |
 | 轉為必要檢查之條件 | 待確認 |
+| 驗證紀錄（2026-12-23 補記） | 合併請求 #28 之 API tests #98：`Tool tests (observe)` 於 ubuntu-latest、Python 3.13 執行 87 個測試，結果 OK（19.330 秒）；工作摘要記載 `success`。為單次執行紀錄，尚不足以決定是否轉為必要檢查 |
 
 ## 14. 治理與驗證工具
 
@@ -579,6 +580,7 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | 2026-12-23 | 第 13 節「狀態頁」驗證紀錄補記 `API tests` #78 之 `Status page` 暫時性失敗及處置原則。其餘內容未變更 |
 | 2026-12-23 | 第 14 節 14.4 補記 `ship.py start`、`submit` 之實際行為；14.5 補記 `ship.py` 於終端機直接執行之紀錄。其餘內容未變更 |
 | 2026-12-23 | 第 13 節新增「工具測試觀察工作」小節（尚未於 GitHub 執行驗證）；README 之 CI/CD 與未來改善配合更新。其餘內容未變更 |
+| 2026-12-23 | 第 13 節「工具測試觀察工作」補記驗證紀錄（PR #28 之執行結果）。其餘內容未變更 |
 
 ## 16. 會議室訂位服務
 

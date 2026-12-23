@@ -8,15 +8,8 @@
 # = pytest.ini :: testpaths = tests
 #
 # 本檔沒有任何規則時,submit 會被擋下。
-# This change: add an observation-only CI job for the tools/alaakita unit tests
-+ .github/workflows/tests.yml :: Tool tests (observe)
-+ .github/workflows/tests.yml :: tool-tests:
-= .github/workflows/tests.yml :: name: API tests
-= .github/workflows/tests.yml :: --versions 3.11 3.13
-+ docs/USAGE.zh-TW.md :: 工具測試觀察工作（2026-12-23 新增）
-+ README.md :: Job `Tool tests (observe)`
-- README.md :: Run the unit tests of `tools/alaakita` in CI
-+ README.md :: Make the unit tests of `tools/alaakita` a required check
-+ README.zh-TW.md :: 工作 `Tool tests (observe)`
-- README.zh-TW.md :: 於 CI 執行 `tools/alaakita` 之單元測試
-+ README.zh-TW.md :: 將 `tools/alaakita` 之單元測試列為必要檢查
+# This change: record the GitHub run result of the tool tests observation job in the usage manual
++ docs/USAGE.zh-TW.md :: 驗證紀錄（2026-12-23 補記）
++ docs/USAGE.zh-TW.md :: 補記驗證紀錄（PR #28 之執行結果）
+= docs/USAGE.zh-TW.md :: 工具測試觀察工作（2026-12-23 新增）
+= docs/USAGE.zh-TW.md :: 本項尚未於 GitHub 執行驗證
