@@ -158,7 +158,7 @@ python -m venv .venv
 ## 測試報告
 
 - **本機**：每次執行產生 `reports/report.html`，為可離線開啟之單一檔案。
-- **CI**：工作流程於每次推送、每次合併請求及每週排程時執行，並為各 Python 版本發布一份報告，可於 [Actions 頁面](https://github.com/alaakita-code/api-test-portfolio/actions)之 Artifacts 區塊下載。
+- **CI**：工作流程於每次推送、每次合併請求及每週排程時執行，亦可手動執行，並為各 Python 版本發布一份報告，可於 [Actions 頁面](https://github.com/alaakita-code/api-test-portfolio/actions)之 Artifacts 區塊下載。
 - **狀態頁**：`main` 分支執行測試後，產生最近一次執行之通過與未通過數量頁面，並以 GitHub Pages 發布；不含測試名稱、錯誤訊息與檔案路徑。
 - **追溯對照**：每次 CI 執行皆比對 `docs/test_plan.md` 與 `tests/` 所載之 Test ID，並將結果表寫入該次執行之摘要；任一編號僅存在於單邊時，該步驟判定為失敗。
 - **合併檢查**：`main` 僅接受經合併請求（pull request）之變更。合併請求須通過兩個 Python 版本之 API 測試及 AlaAkita 擋關，始得合併；擋關會確認各項變更確實發生於 `.alaakita/expect.txt` 所列之位置。
@@ -172,8 +172,8 @@ python -m venv .venv
 
 | 工作流程 | 檔案 | 觸發時機 | 內容 |
 |---|---|---|---|
-| API tests | `.github/workflows/tests.yml` | 每次推送、每次合併請求、每週排程 | 工作 `Python 3.11` 與 `Python 3.13`（ubuntu-latest）：安裝相依套件、執行追溯工具、狀態頁工具與 `tools/explore_api.py` 之單元測試、以 JUnit 檔執行 pytest、寫入追溯摘要、上傳 HTML 報告與測試結果。工作 `Status page`：僅於 `main` 在測試之後執行，並以 GitHub Pages 發布狀態頁。工作 `Tool tests (observe)`：於 ubuntu-latest、Python 3.13 執行 `tools/alaakita` 之單元測試；僅供觀察，非必要檢查，測試失敗不使整體流程失敗 |
-| AlaAkita Gate | `.github/workflows/alaakita-gate.yml` | 合併請求與推送至 `main` | 以基底提交為準執行 `tools/alaakita/gate.py`，並將變更與 `.alaakita/expect.txt` 比對 |
+| API tests | `.github/workflows/tests.yml` | 每次推送、每次合併請求、每週排程、手動執行 | 工作 `Python 3.11` 與 `Python 3.13`（ubuntu-latest）：安裝相依套件、執行追溯工具、狀態頁工具與 `tools/explore_api.py` 之單元測試、以 JUnit 檔執行 pytest、寫入追溯摘要、上傳 HTML 報告與測試結果。工作 `Status page`：僅於 `main` 在測試之後執行，並以 GitHub Pages 發布狀態頁。工作 `Tool tests (observe)`：於 ubuntu-latest、Python 3.13 執行 `tools/alaakita` 之單元測試；僅供觀察，非必要檢查，測試失敗不使整體流程失敗 |
+| AlaAkita Gate | `.github/workflows/alaakita-gate.yml` | 合併請求、推送至 `main` 與手動執行 | 以基底提交為準執行 `tools/alaakita/gate.py`，並將變更與 `.alaakita/expect.txt` 比對 |
 
 `main` 僅接受經合併請求之變更。必要檢查為 `API tests / Python 3.11`、`API tests / Python 3.13` 及 `AlaAkita Gate / gate`。檔案、追溯摘要與狀態頁見[測試報告](#測試報告)。
 
