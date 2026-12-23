@@ -117,6 +117,8 @@ api-test-portfolio/
 │   ├── GUIDE.zh-TW.md            Project guide (Traditional Chinese)
 │   └── USAGE.zh-TW.md            User manual (Traditional Chinese)
 ├── AGENTS.md                     Rules for coding agents working in this repository
+├── Dockerfile                    Container image that runs the tests
+├── .dockerignore                 Files left out of the container build
 ├── pytest.ini
 └── requirements.txt
 ```
@@ -155,6 +157,7 @@ All variables are optional.
 | Goal | Command |
 |---|---|
 | Run all tests | `.\.venv\Scripts\python.exe -m pytest` |
+| Run all tests in a container | `docker build -t api-test-portfolio .` then `docker run --rm -v "${PWD}\reports:/work/reports" api-test-portfolio` |
 | Run the booking tests only | `.\.venv\Scripts\python.exe -m pytest tests/test_booking_api.py tests/test_booking_rules.py tests/test_booking_db.py` |
 | Start the booking service by hand | `.\.venv\Scripts\python.exe -m app.booking_server --port 8000` |
 | Run the smoke test only | `.\.venv\Scripts\python.exe -m pytest -m smoke` |
@@ -162,6 +165,8 @@ All variables are optional.
 | Record current API behavior | `.\.venv\Scripts\python.exe tools/explore_api.py` |
 | Compare Test IDs in the test plan with the tests | `.\.venv\Scripts\python.exe tools/traceability/trace_summary.py` |
 | Run the unit tests of the traceability tool | `.\.venv\Scripts\python.exe -m unittest discover -s tools/traceability -p "test_*.py"` |
+
+The container runs the same tests as `pytest` on Python 3.13 and writes the HTML report to the mounted `reports` folder. It was built and run on Windows with Docker Desktop. CI does not build the image, so a change that breaks the `Dockerfile` is not detected by CI. The tests call JSONPlaceholder, so the container needs internet access.
 
 A successful run ends with a line like:
 
@@ -242,7 +247,6 @@ A passing run indicates that the covered behavior matches the recorded expectati
 
 Candidates. None of them is scheduled.
 
-- Provide a Docker option for running the tests. The project has no Dockerfile.
 - Add screenshots of the HTML report and the status page to this README.
 - Make the unit tests of `tools/alaakita` a required check. They currently run in the `Tool tests (observe)` job, which is for observation only and does not block a merge.
 

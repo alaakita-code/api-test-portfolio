@@ -1,0 +1,13 @@
+# Keep local and generated files out of the build context.
+.git
+.venv
+venv
+.env
+.alaakita/local
+reports
+observations_local
+__pycache__
+*.pyc
+.pytest_cache
+.coverage
+*.db
