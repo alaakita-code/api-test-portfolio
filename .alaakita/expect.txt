@@ -8,12 +8,6 @@
 # = pytest.ini :: testpaths = tests
 #
 # While this file has no rules, submit is refused.
-# This change: mask the one-time passcode in the startup output of studio.py and remove the --no-browser option
-- tools/alaakita/studio.py :: --no-browser
-+ tools/alaakita/studio.py :: def open_browser
-+ tools/alaakita/studio.py :: #t=****
-+ tools/alaakita/test_studio.py :: class StartupOutput
-+ tools/alaakita/README.zh-TW.md :: 終端機只顯示遮蔽後的網址
-+ docs/USAGE.zh-TW.md :: 啟動時之終端機輸出改為遮蔽
-= tools/alaakita/studio.py :: def main
-= docs/USAGE.zh-TW.md :: ### 14.5 執行狀況
+# This change: note in the tool README that the passcode stays visible in the browser address bar
++ tools/alaakita/README.zh-TW.md :: 避開網址列
+= tools/alaakita/README.zh-TW.md :: 終端機只顯示遮蔽後的網址
