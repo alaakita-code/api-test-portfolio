@@ -110,7 +110,7 @@ Remove-Item Env:REPORT_FULL_ENVIRONMENT
 | `utils/config.py` | 設定值：被測對象網址、逾時秒數 |
 | `utils/api_client.py` | 請求封裝：統一網址、逾時與請求紀錄 |
 | `data/` | 測試資料 |
-| `tools/explore_api.py` | 觀察工具：記錄 API 之實際回應並與前次比對；不屬於測試 |
+| `tools/explore_api.py` | 觀察工具：記錄 API 之實際回應並與前次比對；不屬於測試（2026-12-23 補記：不連網、不寫檔之函式另有單元測試 `tools/test_explore_api.py`，見第 13 節） |
 | `docs/test_plan.md` | 測試計畫：範圍、優先級、測試案例及其依據 |
 | `docs/api_observed.md` | 專案初期之觀察紀錄，為測試計畫預期值之原始依據 |
 | `docs/api_notes.md` | 探索摘要與已知限制 |
@@ -443,6 +443,8 @@ git push -u origin main
 
 與本節上述內容之差異：`test` 工作另增「檢查狀態頁工具」、「依 Python 版本命名結果檔」及「上傳測試結果」（保存 1 天）三個步驟。
 
+2026-12-23 補記：`test` 工作其後另增「檢查探索工具」步驟，執行 `python -m unittest discover -s tools -p "test_*.py"`，範圍為 `tools/test_explore_api.py`（`tools/explore_api.py` 中不連網、不寫檔之 5 個函式，共 24 個測試）。新增時於本機（Windows）執行，24 個測試通過。上一段記載予以保留。
+
 ```text
 test（3.11、3.13）→ junit 結果檔 → Status page：build_status.py → GitHub Pages
 ```
@@ -583,6 +585,7 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | 2026-12-23 | 第 13 節新增「工具測試觀察工作」小節（尚未於 GitHub 執行驗證）；README 之 CI/CD 與未來改善配合更新。其餘內容未變更 |
 | 2026-12-23 | 第 13 節「工具測試觀察工作」補記驗證紀錄（PR #28 之執行結果）。其餘內容未變更 |
 | 2026-12-23 | 第 14 節 14.4 補記 `ship.py` 之範本與合併請求描述改為英文。其餘內容未變更 |
+| 2026-12-23 | 第 6 節 `tools/explore_api.py` 列補記單元測試；第 13 節補記 `test` 工作新增「檢查探索工具」步驟及 `tools/test_explore_api.py`；README 之 CI/CD 與 `AGENTS.md` 之測試指令配合更新。其餘內容未變更 |
 
 ## 16. 會議室訂位服務
 
