@@ -132,4 +132,4 @@ python tools/alaakita/lesson_counter.py --journal journal --lessons lessons.md -
 - `lesson_counter` 只認得有加 `[錯誤:類別]` 的條目;沒標記的錯誤不會被計數。
 - `path_check` 只比對文字標記,無法判斷邏輯是否正確,這部分仍靠 verify 與測試。
 - 排程與手動執行沒有比較基準,會略過路徑檢查(報告中標示「略過」)。
-- Windows 本機尚未實測,待確認。2026-12-23 補記:`doctor.py`、擋關、`ship.py submit` 與 `finish` 已於 Windows 本機執行,結果見 `docs/USAGE.zh-TW.md` 14.5;`ship.py start` 與 `lesson_counter.py` 尚未於 Windows 本機執行。
+- Windows 本機尚未實測,待確認。2026-12-23 補記:`doctor.py`、擋關、`ship.py submit` 與 `finish` 已於 Windows 本機執行,結果見 `docs/USAGE.zh-TW.md` 14.5;`ship.py start` 與 `lesson_counter.py` 尚未於 Windows 本機執行。 同日再補記：`ship.py start` 已於 Windows 本機執行一次（PR #24，見 `docs/USAGE.zh-TW.md` 14.5），上句關於 `ship.py start` 之記載已不符；`lesson_counter.py` 仍未於 Windows 本機執行。
