@@ -183,7 +183,7 @@ The report keeps version information only. Details of the machine that ran the t
 
 | Workflow | File | Runs on | Content |
 |---|---|---|---|
-| API tests | `.github/workflows/tests.yml` | every push, every pull request, weekly schedule | Jobs `Python 3.11` and `Python 3.13` (ubuntu-latest): install dependencies, run the unit tests of the traceability and status page tools, run pytest with a JUnit file, write the traceability summary, upload the HTML report and the test results as artifacts. Job `Status page`: runs only on `main`, after the tests, and publishes the page with GitHub Pages |
+| API tests | `.github/workflows/tests.yml` | every push, every pull request, weekly schedule | Jobs `Python 3.11` and `Python 3.13` (ubuntu-latest): install dependencies, run the unit tests of the traceability and status page tools, run pytest with a JUnit file, write the traceability summary, upload the HTML report and the test results as artifacts. Job `Status page`: runs only on `main`, after the tests, and publishes the page with GitHub Pages. Job `Tool tests (observe)`: runs the unit tests of `tools/alaakita` (ubuntu-latest, Python 3.13); it is for observation only, is not a required check, and a failing test does not fail the run |
 | AlaAkita Gate | `.github/workflows/alaakita-gate.yml` | pull requests and pushes to `main` | Runs `tools/alaakita/gate.py` against the base commit and checks the change against `.alaakita/expect.txt` |
 
 `main` accepts changes only through pull requests. The required checks are `API tests / Python 3.11`, `API tests / Python 3.13` and `AlaAkita Gate / gate`. See [Reports](#reports) for the artifacts, the traceability summary and the status page.
@@ -241,7 +241,7 @@ Candidates. None of them is scheduled.
 - Measure the code coverage of `app/`. No coverage tool is configured, so no coverage figure is reported.
 - Provide a Docker option for running the tests. The project has no Dockerfile.
 - Add screenshots of the HTML report and the status page to this README.
-- Run the unit tests of `tools/alaakita` in CI. They currently run only on a local machine; the CI workflow does not run them.
+- Make the unit tests of `tools/alaakita` a required check. They currently run in the `Tool tests (observe)` job, which is for observation only and does not block a merge.
 
 ## Documentation
 

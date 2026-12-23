@@ -8,24 +8,15 @@
 # = pytest.ini :: testpaths = tests
 #
 # 本檔沒有任何規則時,submit 會被擋下。
-# This change: translate Chinese code comments in tools/alaakita to English
-- tools/alaakita/doctor.py :: # 輸出不顯示，避免帶出帳號細節
-+ tools/alaakita/doctor.py :: # the output is not shown, to avoid exposing account details
-- tools/alaakita/gate.py :: # (類別, 項目, 狀態, 說明)
-+ tools/alaakita/gate.py :: # (category, item, status, note)
-- tools/alaakita/lesson_counter.py :: # 同一行同類只算一次
-+ tools/alaakita/lesson_counter.py :: # count each tag at most once per line
-- tools/alaakita/path_check.py :: # 3. 逐條預期
-+ tools/alaakita/path_check.py :: # 3. Each expectation
-- tools/alaakita/ship.py :: # 先確認 gh 存在,避免 commit 後才發現推不上去
-+ tools/alaakita/ship.py :: # check that gh exists first, so a missing gh is not found only after the commit
-- tools/alaakita/studio.py :: # ---------- 基本工具 ----------
-+ tools/alaakita/studio.py :: # ---------- Basic helpers ----------
-- tools/alaakita/test_gate.py :: # ---- 攔得住 ----
-+ tools/alaakita/test_gate.py :: # ---- Cases that must be caught ----
-- tools/alaakita/test_ship.py :: # 模擬 GitHub 上合併:遠端 main 前進到分支內容
-+ tools/alaakita/test_ship.py :: # simulate a merge on GitHub: the remote main advances to the branch content
-- tools/alaakita/test_studio.py :: # 子程序會繼承此變數；移除以避免測試輸出寫入實際的作業摘要
-+ tools/alaakita/test_studio.py :: # child processes inherit this variable; remove it so that test output is not written to the real job summary
-- tools/alaakita/verify.py :: # 額外檢查: onclick 與 ontouchend 同時存在(雙重執行風險)
-+ tools/alaakita/verify.py :: # extra check: onclick and ontouchend present together (double execution risk)
+# This change: add an observation-only CI job for the tools/alaakita unit tests
++ .github/workflows/tests.yml :: Tool tests (observe)
++ .github/workflows/tests.yml :: tool-tests:
+= .github/workflows/tests.yml :: name: API tests
+= .github/workflows/tests.yml :: --versions 3.11 3.13
++ docs/USAGE.zh-TW.md :: 工具測試觀察工作（2026-12-23 新增）
++ README.md :: Job `Tool tests (observe)`
+- README.md :: Run the unit tests of `tools/alaakita` in CI
++ README.md :: Make the unit tests of `tools/alaakita` a required check
++ README.zh-TW.md :: 工作 `Tool tests (observe)`
+- README.zh-TW.md :: 於 CI 執行 `tools/alaakita` 之單元測試
++ README.zh-TW.md :: 將 `tools/alaakita` 之單元測試列為必要檢查

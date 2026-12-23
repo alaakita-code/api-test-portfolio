@@ -171,7 +171,7 @@ python -m venv .venv
 
 | 工作流程 | 檔案 | 觸發時機 | 內容 |
 |---|---|---|---|
-| API tests | `.github/workflows/tests.yml` | 每次推送、每次合併請求、每週排程 | 工作 `Python 3.11` 與 `Python 3.13`（ubuntu-latest）：安裝相依套件、執行追溯工具與狀態頁工具之單元測試、以 JUnit 檔執行 pytest、寫入追溯摘要、上傳 HTML 報告與測試結果。工作 `Status page`：僅於 `main` 在測試之後執行，並以 GitHub Pages 發布狀態頁 |
+| API tests | `.github/workflows/tests.yml` | 每次推送、每次合併請求、每週排程 | 工作 `Python 3.11` 與 `Python 3.13`（ubuntu-latest）：安裝相依套件、執行追溯工具與狀態頁工具之單元測試、以 JUnit 檔執行 pytest、寫入追溯摘要、上傳 HTML 報告與測試結果。工作 `Status page`：僅於 `main` 在測試之後執行，並以 GitHub Pages 發布狀態頁。工作 `Tool tests (observe)`：於 ubuntu-latest、Python 3.13 執行 `tools/alaakita` 之單元測試；僅供觀察，非必要檢查，測試失敗不使整體流程失敗 |
 | AlaAkita Gate | `.github/workflows/alaakita-gate.yml` | 合併請求與推送至 `main` | 以基底提交為準執行 `tools/alaakita/gate.py`，並將變更與 `.alaakita/expect.txt` 比對 |
 
 `main` 僅接受經合併請求之變更。必要檢查為 `API tests / Python 3.11`、`API tests / Python 3.13` 及 `AlaAkita Gate / gate`。檔案、追溯摘要與狀態頁見[測試報告](#測試報告)。
@@ -229,7 +229,7 @@ JSONPlaceholder：
 - 量測 `app/` 之程式碼覆蓋率。目前未設定覆蓋率工具，故不提供覆蓋率數字。
 - 提供以 Docker 執行測試之方式。專案目前沒有 Dockerfile。
 - 於本 README 補上 HTML 報告與狀態頁之截圖。
-- 於 CI 執行 `tools/alaakita` 之單元測試。該等測試目前僅於本機執行，CI 工作流程未包含。
+- 將 `tools/alaakita` 之單元測試列為必要檢查。該等測試現於 `Tool tests (observe)` 工作執行，僅供觀察，失敗不阻擋合併。
 
 ## 文件
 
