@@ -510,6 +510,11 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 
 使用 `ship.py submit` 前，應先以 `git status` 確認無不應提交之未追蹤檔案，因 `git add -A` 會一併加入。
 
+2026-12-23 補記（直接於終端機執行之觀察）：
+
+- `ship.py start` 將 `.alaakita/expect.txt` 整份改寫為範本（僅含註解，無規則），並非僅替換「本次」區段；範本註明沒有任何規則時，`submit` 會被擋下。
+- `ship.py submit` 建立合併請求時，標題為傳入之提交訊息；描述固定為「Expected changes」、`expect.txt` 全文及「Local AlaAkita Gate: passed」，`expect.txt` 為中文時描述即為中文。本專案之合併請求描述為英文，故建立後於 GitHub 頁面手動改寫。是否調整 `ship.py` 之描述產生方式：待確認。
+
 ### 14.5 執行狀況
 
 | 項目 | 備註 |
@@ -517,7 +522,8 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | 擋關（CI） | 已執行；合併請求之三項必要檢查均通過 |
 | 擋關（本機，Windows） | 受 14.3 所述之 PATH 長度影響；縮短 PATH 後通過 |
 | `ship.py submit`、`finish` | 2026-11-15 經變更工作室各執行一次，均成功（`ok=True`、代碼 0）；必要檢查之名稱比對於當時已啟用 |
-| `ship.py start` | 無執行紀錄 |
+| `ship.py start` | 無執行紀錄。2026-12-23 補記：於終端機直接執行一次，成功（PR #24 之分支 `docs/usage-status-page-note`）；實際行為見 14.4 |
+| `ship.py` 三個子命令（終端機直接執行） | 2026-12-23 以 PR #24 完整執行一次，均成功：本機擋關通過；必要檢查（gate、Python 3.11、Python 3.13）全數通過；合併提交 `1ca0a94`；`finish` 後本機回到 `main`，遠端僅剩 `main` |
 | 變更工作室 | 已執行（見上列之紀錄） |
 | `doctor.py` | 無對應之單元測試；原記載：實際執行紀錄待確認。2026-12-23 補記：於 Windows 本機執行一次（Python 3.13，`main` 無未提交修改），結束代碼 0；11 項檢查中 10 項通過、1 項提醒（`winget` 未安裝，工具說明為不影響使用） |
 | `lesson_counter.py` | 僅通過單元測試，未以實際資料執行。2026-12-23 補記：本儲存庫無 `journal` 與 `lessons.md`，故仍未以實際資料執行；未使用模擬資料充作實測 |
@@ -558,6 +564,7 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | 2026-12-23 | 第 14 節 `doctor.py` 之說明改為輸出遮蔽專案路徑（顯示為 `<repo>`）；原先專案位於使用者資料夾之外時，專案路徑以原值輸出。`doctor.py` 新增 `set_root`，`studio.py` 啟動時登記專案根目錄。其餘內容未變更 |
 | 2026-12-23 | 第 14 節 `doctor.py` 之 token 遮蔽規則：`sk-` 之前不得緊接英數字，避免一般字串（例如分支名稱 `mask-repo-path`）被誤遮蔽為 `****`。其餘內容未變更 |
 | 2026-12-23 | 第 13 節「狀態頁」驗證紀錄補記 `API tests` #78 之 `Status page` 暫時性失敗及處置原則。其餘內容未變更 |
+| 2026-12-23 | 第 14 節 14.4 補記 `ship.py start`、`submit` 之實際行為；14.5 補記 `ship.py` 於終端機直接執行之紀錄。其餘內容未變更 |
 
 ## 16. 會議室訂位服務
 
