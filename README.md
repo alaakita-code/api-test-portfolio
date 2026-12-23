@@ -196,6 +196,7 @@ The report keeps version information only. Details of the machine that ran the t
 | Result | Value | Source |
 |---|---|---|
 | Automated tests | 67 (25 JSONPlaceholder, 42 booking service) | [Test Coverage](#test-coverage) |
+| Statement coverage of `app/` | 87% (152 of 175 statements executed) | Coverage table in the job summary of the CI run; branch coverage is not measured |
 | Test IDs in the test plan | 57 planned, 57 implemented, 57 passed, 0 not passed; 1 further test (smoke) has no Test ID | Traceability summary of the CI run on 2026-12-23 |
 | Pass rate on Python 3.11 and 3.13 | 67 / 67 on each | [Status page](https://alaakita-code.github.io/api-test-portfolio/) |
 | Generated cases compared with a reference model | 500 generated bookings and 500 generated changes | [Test Coverage](#test-coverage) |
@@ -241,7 +242,6 @@ A passing run indicates that the covered behavior matches the recorded expectati
 
 Candidates. None of them is scheduled.
 
-- Measure the code coverage of `app/`. No coverage tool is configured, so no coverage figure is reported.
 - Provide a Docker option for running the tests. The project has no Dockerfile.
 - Add screenshots of the HTML report and the status page to this README.
 - Make the unit tests of `tools/alaakita` a required check. They currently run in the `Tool tests (observe)` job, which is for observation only and does not block a merge.

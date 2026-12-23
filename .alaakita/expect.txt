@@ -8,6 +8,13 @@
 # = pytest.ini :: testpaths = tests
 #
 # While this file has no rules, submit is refused.
-# This change: note in the tool README that the passcode stays visible in the browser address bar
-+ tools/alaakita/README.zh-TW.md :: 避開網址列
-= tools/alaakita/README.zh-TW.md :: 終端機只顯示遮蔽後的網址
+# This change: measure statement coverage of app/ in CI and report it in the READMEs
++ requirements.txt :: pytest-cov==7.1.0
++ .github/workflows/tests.yml :: --cov=app
++ .github/workflows/tests.yml :: Coverage summary
+= .github/workflows/tests.yml :: python -m pytest --junitxml=reports/junit.xml
++ .gitignore :: .coverage
++ README.md :: Statement coverage of `app/`
+- README.md :: Measure the code coverage of `app/`
++ README.zh-TW.md :: `app/` 之敘述句覆蓋率
+- README.zh-TW.md :: 量測 `app/` 之程式碼覆蓋率
