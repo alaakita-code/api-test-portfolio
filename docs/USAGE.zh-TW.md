@@ -445,6 +445,8 @@ git push -u origin main
 
 2026-12-23 補記：`test` 工作其後另增「檢查探索工具」步驟，執行 `python -m unittest discover -s tools -p "test_*.py"`，範圍為 `tools/test_explore_api.py`（`tools/explore_api.py` 中不連網、不寫檔之 5 個函式，共 24 個測試）。新增時於本機（Windows）執行，24 個測試通過。上一段記載予以保留。
 
+2026-12-23 補記（CI 驗證）：合併請求 #33 之 API tests #113，Python 3.11 與 Python 3.13 之「檢查探索工具」步驟均執行 24 個測試，結果 OK（各 0.001 秒）。Python 3.11 之 `discover` 於找不到測試時仍以結束代碼 0 結束，故以日誌之 `Ran 24 tests` 確認並非空跑。合併提交 `9e11ccd` 推送至 `main` 後，API tests #114 與 AlaAkita Gate #69 整體結果均成功（#114 之步驟日誌未逐步檢視）。
+
 ```text
 test（3.11、3.13）→ junit 結果檔 → Status page：build_status.py → GitHub Pages
 ```
@@ -586,6 +588,7 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | 2026-12-23 | 第 13 節「工具測試觀察工作」補記驗證紀錄（PR #28 之執行結果）。其餘內容未變更 |
 | 2026-12-23 | 第 14 節 14.4 補記 `ship.py` 之範本與合併請求描述改為英文。其餘內容未變更 |
 | 2026-12-23 | 第 6 節 `tools/explore_api.py` 列補記單元測試；第 13 節補記 `test` 工作新增「檢查探索工具」步驟及 `tools/test_explore_api.py`；README 之 CI/CD 與 `AGENTS.md` 之測試指令配合更新。其餘內容未變更 |
+| 2026-12-23 | 第 13 節補記「檢查探索工具」步驟之 CI 驗證結果（合併請求 #33 之 API tests #113）。其餘內容未變更 |
 
 ## 16. 會議室訂位服務
 
