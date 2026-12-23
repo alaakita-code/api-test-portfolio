@@ -92,6 +92,34 @@ jobs:
           if-no-files-found: warn
           retention-days: 1
 
+  # Observation only: the unit tests of tools/alaakita are run on a clean Linux
+  # runner to see whether they pass outside the development machine. The test
+  # step never fails the run and the job is not a required check. The outcome
+  # is written to the job summary.
+  tool-tests:
+    name: Tool tests (observe)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Run the unit tests of tools/alaakita
+        id: unit
+        continue-on-error: true
+        run: python -m unittest discover -s tools/alaakita -p "test_*.py"
+
+      - name: Record the outcome
+        if: always()
+        run: |
+          echo "Unit tests of tools/alaakita on Linux, Python 3.13: ${{ steps.unit.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+
   # Publishes counts of the latest run on main to GitHub Pages, also when tests
   # fail. Requires Settings > Pages > Source: "GitHub Actions".
   status-page:

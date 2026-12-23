@@ -459,6 +459,19 @@ test（3.11、3.13）→ junit 結果檔 → Status page：build_status.py → G
 | 未通過時之頁面 | 僅以單元測試與本機模擬驗證，未於 GitHub 上發生 |
 | 發布步驟之暫時性失敗 | 2026-12-23 補記：`API tests` #78（`main`，push，`b73edb7`）之 `Status page` 工作於部署步驟失敗（約 10 秒）；部署步驟回報找到 4 個 artifact，清單中尚無 `github-pages`。該 artifact 其後存在（約 1.6 KB），次一 push 之 #81（`4cce233`）全部成功，頁面顯示 67 / 67。判定為 GitHub 端 artifact 列出之時序問題。未重新執行 #78，因重新執行會以較舊之結果覆蓋較新之頁面；#78 保留為失敗紀錄。處置原則：單次發生不修改工作流程；若再次發生，於工作流程加入重試 |
 
+### 工具測試觀察工作（2026-12-23 新增）
+
+`tests.yml` 新增 `Tool tests (observe)` 工作，於 ubuntu-latest、Python 3.13 執行 `tools/alaakita` 之單元測試。該等測試先前僅於本機（Windows）執行。**本項尚未於 GitHub 執行驗證。**
+
+| 項目 | 設定 |
+|---|---|
+| 目的 | 觀察該等測試於未經任何設定之 Linux 環境是否通過 |
+| 執行條件 | 與同檔其他工作相同（push、pull request、每週排程、手動執行） |
+| 失敗之處理 | 測試步驟設定 `continue-on-error`，失敗不使整體流程失敗；結果以 `success` 或 `failure` 記載於該工作之摘要 |
+| 必要檢查 | 否；未列入 `.alaakita/required_checks.txt` 與合併規則 |
+| 與 `Status page` 之關係 | 無；`Status page` 僅依賴 `test` 工作 |
+| 轉為必要檢查之條件 | 待確認 |
+
 ## 14. 治理與驗證工具
 
 本節說明合併前之檢查機制與輔助工具。各工具之詳細用法見 `tools/alaakita/README.zh-TW.md`。
@@ -565,6 +578,7 @@ $env:PATH = (($env:PATH -split ';' | Where-Object { $_ -and -not $seen.ContainsK
 | 2026-12-23 | 第 14 節 `doctor.py` 之 token 遮蔽規則：`sk-` 之前不得緊接英數字，避免一般字串（例如分支名稱 `mask-repo-path`）被誤遮蔽為 `****`。其餘內容未變更 |
 | 2026-12-23 | 第 13 節「狀態頁」驗證紀錄補記 `API tests` #78 之 `Status page` 暫時性失敗及處置原則。其餘內容未變更 |
 | 2026-12-23 | 第 14 節 14.4 補記 `ship.py start`、`submit` 之實際行為；14.5 補記 `ship.py` 於終端機直接執行之紀錄。其餘內容未變更 |
+| 2026-12-23 | 第 13 節新增「工具測試觀察工作」小節（尚未於 GitHub 執行驗證）；README 之 CI/CD 與未來改善配合更新。其餘內容未變更 |
 
 ## 16. 會議室訂位服務
 
